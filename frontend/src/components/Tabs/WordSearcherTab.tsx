@@ -36,13 +36,13 @@ export const WordSearcherTab: React.FC<WordSearcherTabProps> = ({ index, initial
 
   return (
     <>
-      <Section title="Who says it?" note="Type a word to see who uses it, and when.">
+      <Section title="Search for a word" note="See who uses it and when.">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             setSubmitted(term);
           }}
-          className="flex max-w-xl border-b border-ink"
+          className="flex items-center gap-2 max-w-xl rounded-full bg-ink/[0.04] p-1.5 pl-5 ring-1 ring-inset ring-ink/[0.08] focus-within:ring-accent transition-shadow"
         >
           <input
             type="text"
@@ -50,17 +50,17 @@ export const WordSearcherTab: React.FC<WordSearcherTabProps> = ({ index, initial
             onChange={(e) => setTerm(e.target.value)}
             placeholder="coffee"
             aria-label="Word to search for"
-            className="flex-1 bg-transparent py-2 font-display text-2xl placeholder:text-rule focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent py-1.5 font-display text-xl placeholder:text-muted/60 focus:outline-none"
           />
           <button
             type="submit"
             disabled={!term.trim()}
-            className="px-4 text-sm font-medium hover:text-accent disabled:text-muted"
+            className="btn-solid !min-h-[2.5rem]"
           >
             Search
           </button>
         </form>
-        {outcome?.kind === 'error' && <p className="mt-4 text-sm text-accent">{outcome.message}</p>}
+        {outcome?.kind === 'error' && <p className="mt-4 text-sm text-danger">{outcome.message}</p>}
       </Section>
 
       {blocked && <p className="text-muted">That word is part of a hidden name, so the search is off while names are hidden.</p>}
@@ -83,7 +83,7 @@ export const WordSearcherTab: React.FC<WordSearcherTabProps> = ({ index, initial
 
             <div className="grid lg:grid-cols-2 gap-x-10">
               <Section title="By person">
-                <ul className="divide-y divide-rule border-y border-rule">
+                <ul className="divide-y divide-rule/70">
                   {result.by_sender.map((s) => (
                     <li key={s.sender} className="flex items-center gap-3 py-2 text-sm">
                       <span className="w-2.5 h-2.5" style={{ backgroundColor: color(s.sender) }} />
@@ -106,7 +106,7 @@ export const WordSearcherTab: React.FC<WordSearcherTabProps> = ({ index, initial
                   <ResponsiveContainer>
                     <BarChart
                       data={result.timeline.map((t) => ({ ...t, label: periodLabel(t.date) }))}
-                      margin={{ top: 4, right: 8, left: -16, bottom: 0 }}
+                      margin={{ top: 4, right: 28, left: -16, bottom: 0 }}
                     >
                       <CartesianGrid {...gridProps} vertical={false} />
                       <XAxis dataKey="label" {...axisProps} minTickGap={40} />

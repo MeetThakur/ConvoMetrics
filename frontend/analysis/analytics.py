@@ -15,8 +15,10 @@ def tokenize(text: str) -> List[str]:
     return str(text).lower().translate(_PUNCT).split()
 
 
-def build_word_index(df: pd.DataFrame) -> Dict[str, Any]:
-    """Every word with its counts per sender and per period, so the browser can search without re-uploading."""
+def build_word_index(df: pd.DataFrame, tokens: List[List[str]]) -> Dict[str, Any]:
+    """Every word with its counts per sender and per period, so the browser can search without re-uploading.
+
+    `tokens` holds tokenize(message) for each row of `df`, in order."""
     span_days = (df["timestamp"].max() - df["timestamp"].min()).days + 1
     granularity = "day" if span_days <= 90 else "month"
     period_of = df["date"] if granularity == "day" else df["date"].str.slice(0, 7)
@@ -27,9 +29,9 @@ def build_word_index(df: pd.DataFrame) -> Dict[str, Any]:
     period_code = {p: i for i, p in enumerate(periods)}
 
     triples: Counter = Counter()
-    for sender, period, message in zip(df["sender"], period_of, df["message"]):
+    for sender, period, words in zip(df["sender"], period_of, tokens):
         s, p = sender_code[str(sender)], period_code[period]
-        for word in tokenize(message):
+        for word in words:
             triples[(word, s, p)] += 1
 
     words: Dict[str, Any] = {}
@@ -256,19 +258,30 @@ def calculate_chat_analytics(df: pd.DataFrame, platform: str) -> Dict[str, Any]:
     ]
 
     # 6. Top Words (excluding stopwords and punctuation)
-    def extract_top_words(messages: pd.Series, top_n: int = 25) -> List[Dict[str, Any]]:
-        words = []
-        for text in messages:
-            clean = str(text).lower().translate(str.maketrans("", "", string.punctuation))
-            for w in clean.split():
-                if w not in COMBINED_STOPWORDS and len(w) > 2 and not w.isnumeric():
-                    words.append(w)
-        return [{"word": w, "count": c} for w, c in Counter(words).most_common(top_n)]
+    # Each message is tokenized once and shared by the top words and the word index.
+    tokens = [tokenize(m) for m in df["message"]]
+    kept: Dict[str, bool] = {}
 
-    top_words_overall = extract_top_words(df["message"], top_n=25)
+    def keep(w: str) -> bool:
+        ok = kept.get(w)
+        if ok is None:
+            ok = kept[w] = w not in COMBINED_STOPWORDS and len(w) > 2 and not w.isnumeric()
+        return ok
+
+    overall_words: Counter = Counter()
+    sender_words: Dict[Any, Counter] = {}
+    for sender, words in zip(df["sender"], tokens):
+        content = [w for w in words if keep(w)]
+        overall_words.update(content)
+        sender_words.setdefault(sender, Counter()).update(content)
+
+    def top_words(counts: Counter, top_n: int) -> List[Dict[str, Any]]:
+        return [{"word": w, "count": c} for w, c in counts.most_common(top_n)]
+
+    top_words_overall = top_words(overall_words, 25)
     words_by_sender: Dict[str, List[Dict[str, Any]]] = {}
-    for sender, group in df.groupby("sender"):
-        words_by_sender[str(sender)] = extract_top_words(group["message"], top_n=15)
+    for sender in df.groupby("sender").groups:  # same order as before: grouped keys, sorted
+        words_by_sender[str(sender)] = top_words(sender_words[sender], 15)
 
     # 7. Emojis Analytics
     def extract_top_emojis(emoji_lists: pd.Series, top_n: int = 15) -> List[Dict[str, Any]]:
@@ -311,7 +324,7 @@ def calculate_chat_analytics(df: pd.DataFrame, platform: str) -> Dict[str, Any]:
         },
         "participants": part_stats,
         "insights": insights,
-        "word_index": build_word_index(df),
+        "word_index": build_word_index(df, tokens),
         "timeline": {
             "daily": daily_timeline,
             "day_of_week": day_of_week,

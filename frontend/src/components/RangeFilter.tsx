@@ -19,20 +19,15 @@ export const RangeFilter: React.FC<RangeFilterProps> = ({ range, disabled, onApp
   }, [range]);
 
   const isAll = !range.start && !range.end;
-  const chip = (active: boolean) =>
-    `px-3 py-1 text-sm border ${
-      active ? 'bg-ink text-paper border-ink' : 'border-rule text-muted hover:text-ink hover:border-ink'
-    } disabled:opacity-50`;
-  const dateInput = 'bg-transparent border border-rule px-2 py-1 text-sm text-ink';
 
   return (
-    <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Date range">
-        <button
-          className={chip(isAll)}
-          disabled={disabled}
-          onClick={() => onApply({ start: null, end: null })}
-        >
+    <div className="flex flex-wrap items-center gap-2">
+      <div
+        className="flex flex-wrap gap-1 rounded-full bg-ink/[0.04] p-1 ring-1 ring-inset ring-ink/[0.06]"
+        role="group"
+        aria-label="Date range"
+      >
+        <button className="chip" aria-pressed={isAll} disabled={disabled} onClick={() => onApply({ start: null, end: null })}>
           All time
         </button>
         {range.years.length > 1 &&
@@ -42,7 +37,8 @@ export const RangeFilter: React.FC<RangeFilterProps> = ({ range, disabled, onApp
             return (
               <button
                 key={y.year}
-                className={chip(range.start === start && range.end === end)}
+                className="chip num"
+                aria-pressed={range.start === start && range.end === end}
                 disabled={disabled}
                 onClick={() => onApply({ start, end })}
               >
@@ -60,32 +56,31 @@ export const RangeFilter: React.FC<RangeFilterProps> = ({ range, disabled, onApp
         }}
       >
         <label className="flex items-center gap-2">
-          From
+          <span className="sr-only">From</span>
           <input
             type="date"
+            aria-label="From"
             value={from}
             min={range.full_start}
             max={range.full_end}
             onChange={(e) => setFrom(e.target.value)}
-            className={dateInput}
+            className="field num"
           />
         </label>
+        <span aria-hidden="true">→</span>
         <label className="flex items-center gap-2">
-          to
+          <span className="sr-only">to</span>
           <input
             type="date"
+            aria-label="To"
             value={to}
             min={range.full_start}
             max={range.full_end}
             onChange={(e) => setTo(e.target.value)}
-            className={dateInput}
+            className="field num"
           />
         </label>
-        <button
-          type="submit"
-          disabled={disabled || !from || !to}
-          className="px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-paper disabled:opacity-50"
-        >
+        <button type="submit" disabled={disabled || !from || !to} className="btn-solid !min-h-[2.25rem]">
           {disabled ? 'Updating…' : 'Apply'}
         </button>
       </form>

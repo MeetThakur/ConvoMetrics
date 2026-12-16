@@ -28,7 +28,7 @@ The screenshots below show the current light theme using the built-in fictional 
 
 - **On-device analysis.** The browser reads and decompresses your export, calculates analytics, and builds the word-search index locally.
 - **In-memory sessions.** Starting a new file or closing the page releases the selected file, calculated results, and analysis worker. Downloads and clipboard actions happen when you choose them.
-- **Static assets.** The first analysis loads the Python runtime and packages from the same origin as the app. Once the worker is loaded, analysis and date filtering can run offline in that session.
+- **Static assets.** The Python runtime and packages load from the same origin as the app. The start screen begins loading them in the background once the page is idle (skipped when the browser asks to save data), so the first file opens faster. Once the worker is loaded, analysis and date filtering can run offline in that session.
 
 ---
 
@@ -57,8 +57,9 @@ The screenshots below show the current light theme using the built-in fictional 
 - **Export** all stats as JSON, a people table as CSV, or messages per day as CSV. Exports follow what is on screen.
 
 **Interface**
-- **Light mode:** blush surfaces, plum text and cherry accents.
-- **Dark mode:** midnight-blue surfaces, apricot accents and aqua chart colours.
+- **Light mode:** white surfaces, graphite text and mint accents.
+- **Dark mode:** near-black surfaces with mint accents.
+- Geist and Geist Mono, bundled with the app.
 - Follows your system theme until you choose; your choice is saved in the browser.
 - Responsive layouts and motion that respects reduced-motion preferences.
 - Group chats: the top five people get their own colour and the rest are grouped as Others.

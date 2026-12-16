@@ -57,14 +57,14 @@ export const EmojiTab: React.FC<EmojiTabProps> = ({ emojis, participants }) => {
           <p className="text-muted">No emoji found.</p>
         ) : (
           <div ref={ref} className={seen ? 'is-in' : ''}>
-            <ol className="divide-y divide-rule border-y border-rule">
+            <ol className="divide-y divide-rule/70">
               {list.map((item, i) => (
                 <li key={item.emoji} className="grid grid-cols-[2rem_3rem_1fr_4rem] items-center gap-3 py-2">
                   <span className="text-sm text-muted">{i + 1}</span>
                   <span className="text-2xl leading-none">{item.emoji}</span>
                   <span className="h-2 bg-rule/60">
                     <span
-                      className="block h-full bg-ink grow-x"
+                      className="block h-full rounded-full bg-p1 grow-x"
                       style={{ width: `${(item.count / max) * 100}%`, transitionDelay: `${i * 50}ms` }}
                     />
                   </span>

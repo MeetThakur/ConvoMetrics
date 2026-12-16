@@ -5,25 +5,26 @@ import { useNames } from '../lib/names';
 
 export const ExportBar: React.FC<{ data: ChatAnalytics }> = ({ data }) => {
   const names = useNames();
-  const btn = 'px-3 py-1.5 border border-ink text-sm hover:bg-ink hover:text-paper';
 
   return (
-    <div>
-      <div className="flex flex-wrap gap-3">
-        <button className={btn} onClick={() => exportJson(data, names)}>
+    <div className="shell">
+      <div className="core p-6 sm:p-9">
+      <div className="flex flex-wrap gap-2">
+        <button className="btn-solid" onClick={() => exportJson(data, names)}>
           All stats (JSON)
         </button>
-        <button className={btn} onClick={() => exportPeopleCsv(data, names)}>
+        <button className="btn" onClick={() => exportPeopleCsv(data, names)}>
           People (CSV)
         </button>
-        <button className={btn} onClick={() => exportDailyCsv(data)}>
+        <button className="btn" onClick={() => exportDailyCsv(data)}>
           Messages per day (CSV)
         </button>
       </div>
-      <p className="mt-3 text-sm text-muted">
+      <p className="mt-4 text-sm text-muted max-w-2xl">
         Exports follow what is on screen: hidden or renamed people stay hidden or renamed.
         {names.hidden && ' Words and emoji lists can still contain names that people mentioned.'}
       </p>
+      </div>
     </div>
   );
 };

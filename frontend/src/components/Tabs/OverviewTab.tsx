@@ -43,7 +43,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ participants, share, o
 
   return (
     <>
-      <Section title="Who does the talking" note="Share of all messages">
+      <Section title="Message share" note="Each person's share of all messages">
         <div
           ref={barRef}
           className={`flex h-10 w-full ${barSeen ? 'is-in' : ''}`}
@@ -77,7 +77,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ participants, share, o
 
         {participants.length > 1 && (
           <div className="mt-8 grid sm:grid-cols-[auto_1fr] gap-x-8 gap-y-3 items-center">
-            <div className="font-display text-5xl leading-none">
+            <div className="num text-5xl leading-none !tracking-[-0.04em]">
               <Count value={balance} />
               <span className="text-xl text-muted">/100</span>
             </div>
@@ -99,7 +99,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ participants, share, o
             className="h-64 w-full"
           >
             <ResponsiveContainer>
-              <AreaChart data={data} stackOffset="expand" margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+              <AreaChart data={data} stackOffset="expand" margin={{ top: 8, right: 28, left: -16, bottom: 0 }}>
                 <CartesianGrid {...gridProps} vertical={false} />
                 <XAxis dataKey="label" {...axisProps} minTickGap={40} />
                 <YAxis
@@ -144,7 +144,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ participants, share, o
 
       {participants.length > 1 && (
         <Section
-          title="Who opens, who closes"
+          title="Who starts and ends conversations"
           note={`Across ${openers.conversations.toLocaleString()} conversations and ${openers.days.toLocaleString()} days`}
         >
           <div className="grid gap-8 sm:grid-cols-3">

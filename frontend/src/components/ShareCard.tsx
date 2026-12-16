@@ -8,9 +8,9 @@ import { Section } from './Section';
 type Theme = 'ink' | 'paper' | 'accent';
 
 const THEMES: Record<Theme, { bg: string; fg: string; dim: string; hi: string }> = {
-  ink: { bg: '#141b28', fg: '#f1f4f9', dim: '#a8b3c6', hi: '#ffb77e' },
-  paper: { bg: '#fff7f5', fg: '#392035', dim: '#77586a', hi: '#b82b50' },
-  accent: { bg: '#f8758f', fg: '#392035', dim: '#573047', hi: '#392035' },
+  ink: { bg: '#151515', fg: '#f5f5f5', dim: '#a4a4a4', hi: '#a1ffcb' },
+  paper: { bg: '#ffffff', fg: '#232323', dim: '#686868', hi: '#157a49' },
+  accent: { bg: '#a1ffcb', fg: '#232323', dim: '#2f5c45', hi: '#232323' },
 };
 
 interface Line {
@@ -53,7 +53,7 @@ export function summaryText(data: ChatAnalytics, label: (n: string) => string): 
   const body = summaryLines(data, label)
     .map((l) => `${l.label}: ${l.value}${l.detail ? ` (${l.detail})` : ''}`)
     .join('\n');
-  return `${head}\n\n${body}\n\nCounted with ConvoMetrics`;
+  return `${head}\n\n${body}\n\nMade with ConvoMetrics`;
 }
 
 /** Draws the card on a 1080x1350 canvas (a portrait post) and returns it as a PNG blob. */
@@ -66,12 +66,12 @@ async function renderPng(data: ChatAnalytics, label: (n: string) => string, them
   canvas.height = H;
   const ctx = canvas.getContext('2d')!;
   try {
-    await Promise.all([document.fonts.load('600 96px "Fraunces Variable"'), document.fonts.load('500 28px "Instrument Sans"')]);
+    await Promise.all([document.fonts.load('600 96px "Geist Variable"'), document.fonts.load('500 28px "Geist Variable"')]);
   } catch {
     // fall back to system fonts
   }
-  const serif = '"Fraunces Variable", Georgia, serif';
-  const sans = '"Instrument Sans", system-ui, sans-serif';
+  const serif = '"Geist Variable", system-ui, sans-serif';
+  const sans = '"Geist Variable", system-ui, sans-serif';
 
   ctx.fillStyle = t.bg;
   ctx.fillRect(0, 0, W, H);
@@ -129,7 +129,7 @@ async function renderPng(data: ChatAnalytics, label: (n: string) => string, them
 
   ctx.fillStyle = t.dim;
   ctx.font = `500 24px ${sans}`;
-  ctx.fillText('Counted with ConvoMetrics · nothing leaves your browser but this picture', pad, H - pad + 10);
+  ctx.fillText('Made with ConvoMetrics', pad, H - pad + 10);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not render the card.'))), 'image/png')
@@ -179,7 +179,7 @@ export const ShareCard: React.FC<{ data: ChatAnalytics }> = ({ data }) => {
     try {
       const blob = await renderPng(data, label, theme);
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      flash('Card copied. Paste it anywhere.');
+      flash('Card copied.');
     } catch {
       flash('This browser can’t copy images. Use Save PNG instead.');
     } finally {
@@ -198,7 +198,7 @@ export const ShareCard: React.FC<{ data: ChatAnalytics }> = ({ data }) => {
 
   const canCopyImage = typeof ClipboardItem !== 'undefined' && !!navigator.clipboard?.write;
   const swatch = (k: Theme) =>
-    `h-6 w-6 border transition-transform ${theme === k ? 'scale-110 border-ink' : 'border-rule hover:scale-105'}`;
+    `h-8 w-8 rounded-full ring-1 ring-ink/15 transition-transform duration-500 ease-fluid ${theme === k ? 'scale-110 outline outline-2 outline-offset-2 outline-ink' : 'hover:scale-105'}`;
 
   return (
     <Section
@@ -221,14 +221,14 @@ export const ShareCard: React.FC<{ data: ChatAnalytics }> = ({ data }) => {
     >
       <div className="grid lg:grid-cols-[minmax(0,26rem)_1fr] gap-x-10 gap-y-6 items-start">
         <Reveal
-          className="aspect-[4/5] w-full p-7 sm:p-8 flex flex-col shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] transition-colors duration-300"
+          className="aspect-[4/5] w-full rounded-[1.75rem] p-7 sm:p-8 flex flex-col ring-1 ring-ink/10 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] transition-colors duration-500"
           style={{ backgroundColor: t.bg, color: t.fg }}
         >
           <p className="text-[11px] uppercase tracking-[0.18em]" style={{ color: t.dim }}>
             {data.platform} · {formatDate(o.date_start)} – {formatDate(o.date_end)}
           </p>
           <p className="font-display text-2xl sm:text-3xl mt-3 leading-tight truncate">{who}</p>
-          <p className="font-display text-6xl sm:text-7xl mt-4 leading-none tracking-tight" style={{ color: t.hi }}>
+          <p className="num text-6xl sm:text-7xl mt-4 leading-none !tracking-[-0.05em]" style={{ color: t.hi }}>
             {o.total_messages.toLocaleString()}
           </p>
           <p className="text-sm mt-2" style={{ color: t.dim }}>
@@ -245,7 +245,7 @@ export const ShareCard: React.FC<{ data: ChatAnalytics }> = ({ data }) => {
             ))}
           </div>
           <p className="mt-auto pt-4 text-[11px]" style={{ color: t.dim }}>
-            Counted with ConvoMetrics
+            Made with ConvoMetrics
           </p>
         </Reveal>
 
@@ -271,7 +271,7 @@ export const ShareCard: React.FC<{ data: ChatAnalytics }> = ({ data }) => {
               ? 'Names are hidden, so the card says Person A and Person B. Switch them back on in the header if you want real names.'
               : 'Posting this somewhere public? Use Hide names in the header first and the card will say Person A and Person B instead.'}
           </p>
-          <pre className="mt-6 whitespace-pre-wrap font-sans text-sm text-muted border-l-2 border-rule pl-4 max-w-md">
+          <pre className="mt-6 whitespace-pre-wrap font-mono text-xs leading-relaxed text-muted tile p-5 max-w-md">
             {summaryText(data, label)}
           </pre>
         </div>

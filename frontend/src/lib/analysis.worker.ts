@@ -24,21 +24,34 @@ async function loadEngine() {
 }
 
 let engine: ReturnType<typeof loadEngine> | undefined;
+let ready = false;
+
+function start() {
+  if (!engine) {
+    engine = loadEngine();
+    engine.then(() => { ready = true; }, () => { engine = undefined; });
+  }
+  return engine;
+}
 
 function reply(message: AnalysisReply) {
   self.postMessage(message);
 }
 
-self.onmessage = async ({ data: { file, range } }: MessageEvent<AnalysisRequest>) => {
-  if (!engine) reply({ phase: 'preparing' });
-  engine ??= loadEngine();
+self.onmessage = async ({ data }: MessageEvent<AnalysisRequest | { warm: true }>) => {
+  // Warm-up: load the engine ahead of the first file, quietly. Failures surface on the real request.
+  if ('warm' in data) {
+    start().catch(() => {});
+    return;
+  }
+  const { file, range } = data;
+  if (!ready) reply({ phase: 'preparing' });
 
-  let analyze: Awaited<typeof engine>;
+  let analyze: Awaited<ReturnType<typeof loadEngine>>;
   try {
-    analyze = await engine;
+    analyze = await start();
   } catch (error) {
     console.error('Could not initialize local analysis.', error);
-    engine = undefined;
     reply({ error: 'Could not load the analysis engine. Check your connection and try again.', restart: true });
     return;
   }

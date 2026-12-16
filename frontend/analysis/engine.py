@@ -1,5 +1,6 @@
 """Parse and analyze chats without tying the engine to an HTTP server."""
 
+import hashlib
 import re
 from typing import Optional
 
@@ -11,6 +12,10 @@ from .sample import sample_df
 
 
 MAX_FILE_SIZE = 50 * 1024 * 1024
+
+
+# The last export parsed in this worker: (key, messages, platform). Released with the worker.
+_parsed = None
 
 
 class AnalysisError(ValueError):
@@ -69,13 +74,24 @@ def analyze_upload(contents: bytes, filename: Optional[str], start: Optional[str
             "File size exceeds the 50 MB in-memory safety limit.",
         )
 
-    try:
-        raw_df, platform = detect_and_parse(contents, filename=filename)
-        df = preprocess_messages(raw_df)
-    except Exception as e:
-        raise AnalysisError(
-            f"Failed to parse chat export: {str(e).rstrip('.')}. Please check the format.",
-        )
+    # Changing the date range re-sends the same file; reuse the parsed messages instead of reading it again.
+    global _parsed
+    key = (filename, len(contents), hashlib.blake2b(contents, digest_size=16).digest())
+    if _parsed and _parsed[0] == key:
+        df, platform = _parsed[1].copy(), _parsed[2]
+        df.attrs = dict(_parsed[1].attrs)
+    else:
+        _parsed = None
+        try:
+            raw_df, platform = detect_and_parse(contents, filename=filename)
+            df = preprocess_messages(raw_df)
+        except Exception as e:
+            raise AnalysisError(
+                f"Failed to parse chat export: {str(e).rstrip('.')}. Please check the format.",
+            )
+        if not df.empty:
+            _parsed = (key, df.copy(), platform)
+            _parsed[1].attrs = dict(df.attrs)
 
     if df.empty:
         raise AnalysisError(

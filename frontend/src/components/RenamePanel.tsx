@@ -9,20 +9,20 @@ export const RenamePanel: React.FC<{ people: string[] }> = ({ people }) => {
   const hasPhones = people.some(looksLikePhone);
 
   return (
-    <div className="mb-10 -mt-4 text-sm">
+    <div className="text-sm">
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        className="text-muted underline underline-offset-4 decoration-rule hover:text-ink"
+        className="chip !px-3 -ml-3 text-muted"
       >
         {open ? 'Done renaming' : 'Rename people'}
       </button>
       {hasPhones && !open && (
-        <span className="ml-3 text-muted">Some names look like phone numbers.</span>
+        <span className="ml-1 text-muted">Some names look like phone numbers.</span>
       )}
 
       {open && (
-        <div className="mt-4">
+        <div className="mt-3 shell"><div className="core p-5 sm:p-6">
           {hidden && (
             <p className="mb-3 text-muted">Names are hidden right now. Custom names show again when you show names.</p>
           )}
@@ -38,12 +38,12 @@ export const RenamePanel: React.FC<{ people: string[] }> = ({ people }) => {
                   onChange={(e) => rename(name, e.target.value)}
                   placeholder="Show as…"
                   aria-label={`Display name for ${name}`}
-                  className="flex-1 min-w-0 bg-transparent border-b border-rule py-1 focus:border-ink focus:outline-none"
+                  className="field flex-1 min-w-0"
                 />
               </li>
             ))}
           </ul>
-        </div>
+        </div></div>
       )}
     </div>
   );

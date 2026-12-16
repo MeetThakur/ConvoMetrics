@@ -57,7 +57,7 @@ export const StyleTab: React.FC<StyleTabProps> = ({ style, tone, vocabulary }) =
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead>
-              <tr className="text-xs uppercase tracking-wider text-muted border-b border-rule">
+              <tr className="text-[11px] uppercase tracking-[0.14em] text-muted border-b border-rule/70">
                 <th className="py-2 pr-4 font-medium">Name</th>
                 <th className="py-2 px-4 font-medium text-right">Words</th>
                 <th className="py-2 px-4 font-medium text-right">Different words</th>
@@ -84,7 +84,7 @@ export const StyleTab: React.FC<StyleTabProps> = ({ style, tone, vocabulary }) =
             <figcaption className="text-xs uppercase tracking-wider text-muted mb-2">
               Longest message · {label(longest.sender)}, {longest.date} · {longest.words.toLocaleString()} words
             </figcaption>
-            <blockquote className="font-display text-lg leading-snug border-l-2 border-accent pl-4 text-ink/90">
+            <blockquote className="font-display text-lg leading-snug tile px-5 py-4 text-ink/90">
               “{scrub(longest.preview)}
               {longest.preview.length >= 160 ? '…' : ''}”
             </blockquote>

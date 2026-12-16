@@ -47,7 +47,7 @@ const ReplySpread: React.FC<{ dist: Insights['reply_distribution'] }> = ({ dist 
                 <div className="font-medium truncate">{label(p.name)}</div>
                 <div className="text-muted">{p.fastest_share}% within a minute</div>
               </div>
-              <div className="flex h-4 w-full" aria-hidden="true">
+              <div className="flex h-4 w-full rounded-full overflow-hidden" aria-hidden="true">
                 {p.buckets.map((b, i) => (
                   <div
                     key={b.label}
@@ -113,7 +113,7 @@ export const ConversationsTab: React.FC<{ insights: Insights }> = ({ insights })
       </Section>
 
       {insights.reply_distribution.overall.some((b) => b.count > 0) && (
-        <Section title="How fast, usually" note="Where reply times fall">
+        <Section title="How long replies take" note="Share of replies in each time band">
           <ReplySpread dist={insights.reply_distribution} />
         </Section>
       )}

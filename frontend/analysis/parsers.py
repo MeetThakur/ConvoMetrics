@@ -30,6 +30,7 @@ MEDIA_RE = re.compile(
     re.IGNORECASE,
 )
 EDITED_RE = re.compile(r"\u200e?<This message was edited>\s*$", re.IGNORECASE)
+EMOJI_RUN_RE = re.compile(r"[0-9#*\u0080-\U0010FFFF]+")
 DELETED_RE = re.compile(r"^(?:this message was deleted|you deleted this message)\.?$", re.IGNORECASE)
 
 
@@ -163,6 +164,68 @@ def detect_and_parse(file_bytes: bytes, filename: str = "") -> Tuple[pd.DataFram
     return df, platform
 
 
+# Day, month and year in any order, then the time with optional seconds and AM/PM (a.m., PM, pm ...).
+_STAMP_RE = (
+    r"^\s*(?P<a>\d{1,4})[-./](?P<b>\d{1,2})[-./](?P<c>\d{1,4})(?:[T ,]\s*|,\s+)"
+    r"(?P<h>\d{1,2}):(?P<m>\d{2})(?::(?P<s>\d{2}))?\s*(?P<ap>[aApP])?\.?(?:[mM]\.?)?\s*$"
+)
+
+
+def _two_digit_year(years: pd.Series) -> pd.Series:
+    """Expand 2-digit years the way dateutil does: into the century that keeps them within 50 years of now."""
+    now = pd.Timestamp.now().year
+    full = years + (now // 100) * 100
+    full = full.where(full < now + 50, full - 100)
+    return full.where(full >= now - 50, full + 100)
+
+
+def _parse_timestamps(raw: pd.Series, dayfirst: bool) -> pd.Series:
+    """Parse export timestamps quickly with one vectorised pass.
+
+    Rows the fast path cannot read exactly (unusual layouts, impossible dates) go through pandas'
+    flexible parser, which is what every row used before, so results match it."""
+    text = raw.astype("string")
+    parts = text.str.extract(_STAMP_RE)
+    nums = parts[["a", "b", "c", "h", "m", "s"]].apply(pd.to_numeric, errors="coerce").astype("float64")
+    a_len = parts["a"].str.len().astype("float64")
+    c_len = parts["c"].str.len().astype("float64")
+
+    iso = a_len == 4
+    year = nums["a"].where(iso, nums["c"])
+    first, second = (nums["b"], nums["a"]) if dayfirst else (nums["a"], nums["b"])
+    month = nums["b"].where(iso, first)
+    day = nums["c"].where(iso, second)
+    # Only 2- or 4-digit years are certain; anything else is left to the flexible parser.
+    short_year = ~iso & (c_len <= 2)
+    year = year.where(~short_year, _two_digit_year(year))
+    year = year.where(iso | c_len.isin([2, 4]))
+    year = year.where(~iso | (c_len <= 2))
+    if dayfirst:
+        year = year.where(~iso)  # pandas reads ISO dates day-first here too; keep its answer
+
+    hour = nums["h"]
+    ap = parts["ap"].str.lower().astype(object)
+    has_ap = ap.notna()
+    hour = hour.where(~has_ap | ((hour >= 1) & (hour <= 12)))  # "13:00 PM" is left to the flexible parser
+    hour = hour.where(~has_ap, (hour % 12) + (ap == "p").astype(int) * 12)
+
+    fast = pd.to_datetime(
+        pd.DataFrame({
+            "year": year, "month": month, "day": day,
+            "hour": hour, "minute": nums["m"], "second": nums["s"].fillna(0),
+        }),
+        errors="coerce",
+    )
+
+    slow_rows = fast.isna() & raw.notna()
+    if not slow_rows.any():
+        return fast
+    slow = pd.to_datetime(raw[slow_rows], format="mixed", dayfirst=dayfirst, errors="coerce")
+    fast = fast.astype(slow.dtype) if fast.dtype != slow.dtype else fast
+    fast[slow_rows] = slow
+    return fast
+
+
 def preprocess_messages(df: pd.DataFrame) -> pd.DataFrame:
     """Preprocess, validate timestamps, and extract conversational features."""
     if df.empty:
@@ -175,9 +238,7 @@ def preprocess_messages(df: pd.DataFrame) -> pd.DataFrame:
     second_is_day = bool((parts[1] > 12).any())
     dayfirst = first_is_day and not second_is_day
 
-    df["timestamp"] = pd.to_datetime(
-        df["timestamp"], format="mixed", dayfirst=dayfirst, errors="coerce"
-    )
+    df["timestamp"] = _parse_timestamps(df["timestamp"], dayfirst)
     df = df.dropna(subset=["timestamp"]).copy()
     if df.empty:
         return df
@@ -204,9 +265,24 @@ def preprocess_messages(df: pd.DataFrame) -> pd.DataFrame:
     df["char_count"] = df["message"].apply(lambda x: len(str(x).replace(" ", "")))
     df["word_count"] = df["message"].apply(lambda x: len(str(x).split()))
 
-    # Robust compound Emoji extraction (ZWJ, skin tones, flags)
-    df["emojis"] = df["message"].apply(
-        lambda x: [e["emoji"] for e in emoji.emoji_list(str(x))]
-    )
+    # Robust compound Emoji extraction (ZWJ, skin tones, flags). An emoji is made of non-ASCII code points
+    # plus, for keycaps, a digit, # or *; so only runs of those characters are handed to the emoji library,
+    # plain-ASCII messages are skipped, and repeated messages are looked up once.
+    cache: dict = {}
+
+    def emojis_in(text: str) -> list:
+        if text.isascii():
+            return []
+        found = cache.get(text)
+        if found is None:
+            found = cache[text] = [
+                e["emoji"]
+                for run in EMOJI_RUN_RE.findall(text)
+                if not run.isascii()
+                for e in emoji.emoji_list(run)
+            ]
+        return list(found)
+
+    df["emojis"] = [emojis_in(str(x)) for x in df["message"]]
 
     return df

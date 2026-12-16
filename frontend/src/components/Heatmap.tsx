@@ -15,29 +15,31 @@ export const Heatmap: React.FC<{ data: Insights['heatmap'] }> = ({ data }) => {
       <div
         role="img"
         aria-label={`Messages by weekday and hour. Busiest: ${data.peak.day} at ${hourLabel(data.peak.hour)} with ${data.peak.count.toLocaleString()} messages.`}
-        className="grid gap-x-2 text-xs text-muted"
+        className="grid gap-x-2 gap-y-[3px] text-xs text-muted"
         style={{ gridTemplateColumns: '2.5rem 1fr' }}
         onMouseLeave={() => setHover(null)}
       >
         {data.days.map((day, d) => (
           <React.Fragment key={day}>
             <div className="flex items-center h-5 sm:h-6">{day.slice(0, 3)}</div>
-            <div className="grid gap-px h-5 sm:h-6" style={{ gridTemplateColumns: 'repeat(24, minmax(0, 1fr))' }}>
+            <div className="grid gap-[3px] h-5 sm:h-6" style={{ gridTemplateColumns: 'repeat(24, minmax(0, 1fr))' }}>
               {data.rows[d].map((v, h) => {
                 const isPeak = day === data.peak.day && h === data.peak.hour;
                 const t = v / max;
-                const alpha = v === 0 ? 0.06 : 0.12 + Math.pow(t, 0.6) * 0.88;
+                const alpha = v === 0 ? 0.05 : 0.1 + Math.pow(t, 0.6) * 0.9;
                 return (
                   <div
                     key={h}
                     onMouseEnter={() => setHover({ d, h })}
                     title={`${day} ${hourLabel(h)} · ${v.toLocaleString()} messages`}
-                    className="h-full"
+                    className="h-full rounded-[4px]"
                     style={{
-                      backgroundColor: isPeak ? 'rgb(var(--accent))' : `rgb(var(--ink) / ${alpha})`,
+                      backgroundColor: isPeak ? 'rgb(var(--mint))' : v === 0 ? `rgb(var(--ink) / ${alpha})` : `rgb(var(--p1) / ${alpha})`,
+                      boxShadow: isPeak ? 'inset 0 0 0 1.5px rgb(var(--p1))' : undefined,
                       opacity: seen ? 1 : 0,
-                      transition: `opacity 500ms ease ${(d * 24 + h) * 4}ms`,
-                      outline: hover && hover.d === d && hover.h === h ? '1px solid rgb(var(--ink))' : 'none',
+                      transition: `opacity 600ms cubic-bezier(0.32,0.72,0,1) ${(d * 24 + h) * 4}ms`,
+                      outline: hover && hover.d === d && hover.h === h ? '1.5px solid rgb(var(--ink))' : 'none',
+                      outlineOffset: 1,
                     }}
                   />
                 );

@@ -2,41 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colours are space-separated RGB channels so Tailwind can apply opacity. */
-/* Cherry Studio: blush canvas, plum ink, cherry actions, distinct data hues. */
+/*
+ * ConvoMetrics design system.
+ * Palette: white and mint, from the taste skill's software deal (white-mint-tiles), with a near-black
+ * dark mode. Type: Geist + Geist Mono, bundled locally so the app makes no third-party requests.
+ * Colours are space-separated RGB channels so Tailwind can apply opacity.
+ */
 :root {
-  --paper: 255 247 245;
-  --ink: 57 32 53;
-  --muted: 119 88 106;
-  --rule: 232 209 216;
-  --accent: 184 43 80;
-  --signal: 248 117 143;
-  --surface: 255 233 234;
-  --surface-hover: 255 222 225;
-  --p1: 184 43 80;
-  --p2: 36 121 129;
-  --p3: 162 96 33;
-  --p4: 115 82 162;
-  --p5: 59 112 165;
-  --p6: 112 122 49;
+  --paper: 255 255 255;
+  --card: 255 255 255;
+  --surface: 243 243 243;
+  --ink: 35 35 35;
+  --muted: 104 104 104;
+  --rule: 229 229 229;
+  --accent: 21 122 73; /* mint deepened for text and lines on white */
+  --mint: 161 255 203; /* fills only, always with ink text */
+  --on-mint: 35 35 35;
+  --danger: 190 52 52;
+  --glow: 161 255 203;
+  --p1: 31 157 95;
+  --p2: 47 91 234;
+  --p3: 217 130 43;
+  --p4: 224 86 91;
+  --p5: 26 155 176;
+  --p6: 138 143 42;
+  --bezel-hi: 255 255 255;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --paper: 20 27 40;
-  --ink: 241 244 249;
-  --muted: 168 179 198;
-  --rule: 54 66 86;
-  --accent: 255 183 126;
-  --signal: 255 183 126;
-  --surface: 29 40 57;
-  --surface-hover: 36 49 68;
-  --p1: 255 183 126;
-  --p2: 117 207 204;
-  --p3: 228 208 138;
-  --p4: 173 181 239;
-  --p5: 144 188 232;
-  --p6: 195 207 132;
+  --paper: 13 13 13;
+  --card: 23 23 23;
+  --surface: 33 33 33;
+  --ink: 245 245 245;
+  --muted: 164 164 164;
+  --rule: 48 48 48;
+  --accent: 161 255 203;
+  --mint: 161 255 203;
+  --on-mint: 20 20 20;
+  --danger: 255 138 128;
+  --glow: 64 190 128;
+  --p1: 161 255 203;
+  --p2: 143 176 255;
+  --p3: 255 194 122;
+  --p4: 255 154 154;
+  --p5: 127 216 230;
+  --p6: 214 220 122;
+  --bezel-hi: 255 255 255;
   color-scheme: dark;
 }
 
@@ -45,52 +58,219 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased min-h-screen;
+    @apply bg-paper text-ink font-sans antialiased;
+    min-height: 100dvh;
     font-variant-numeric: tabular-nums;
-    transition: background-color 300ms ease, color 300ms ease;
+    font-feature-settings: 'ss01', 'cv11';
+    transition: background-color 500ms var(--ease), color 500ms var(--ease);
+  }
+  /* A soft mint glow pinned behind the top of the page; fixed and inert so scrolling never repaints it. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 28rem at 85% -10%, rgb(var(--glow) / 0.28), transparent 70%),
+      radial-gradient(40rem 22rem at -10% 10%, rgb(var(--p2) / 0.07), transparent 70%);
   }
   ::selection {
-    @apply bg-ink text-paper;
+    background: rgb(var(--mint));
+    color: rgb(var(--on-mint));
   }
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-accent;
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
   }
 }
 
 @layer components {
-  .upload-zone {
-    background: rgb(var(--surface));
-    border: 1px solid rgb(var(--accent) / 0.4);
-    border-radius: 12px;
+  /* Double bezel: a tinted tray (shell) holding a raised plate (core) with concentric corners. */
+  .shell {
+    padding: 6px;
+    border-radius: 2rem;
+    background: rgb(var(--ink) / 0.035);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.06);
   }
-  .upload-zone:hover { background: rgb(var(--surface-hover)); }
-  .upload-icon {
+  .core {
+    border-radius: calc(2rem - 6px);
+    background: rgb(var(--card));
+    box-shadow:
+      inset 0 1px 0 rgb(var(--bezel-hi) / 0.07),
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 28px 56px -36px rgb(0 0 0 / 0.22);
+  }
+  :root:not([data-theme='dark']) .core {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255),
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 28px 56px -36px rgb(0 0 0 / 0.16);
+  }
+  .core-mint {
+    background: rgb(var(--mint));
+    color: rgb(var(--on-mint));
+  }
+
+  /* Flat tile inside a card: the second and last level of nesting. */
+  .tile {
+    border-radius: 1.25rem;
+    background: rgb(var(--surface));
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em];
+    background: rgb(var(--ink) / 0.05);
+    color: rgb(var(--muted));
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.06);
+  }
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(var(--p1));
+    box-shadow: 0 0 0 3px rgb(var(--p1) / 0.18);
+  }
+
+  .num {
+    font-family: 'Geist Mono Variable', ui-monospace, monospace;
+    font-feature-settings: 'zero' 0;
+    letter-spacing: -0.02em;
+  }
+
+  /* Buttons: pills that lift a pixel on hover and press on click. */
+  .btn,
+  .btn-solid,
+  .btn-mint {
+    @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium select-none;
+    min-height: 2.5rem;
+    padding: 0.5rem 1.1rem;
+    transition:
+      transform 500ms var(--ease),
+      background-color 300ms var(--ease),
+      color 300ms var(--ease),
+      box-shadow 300ms var(--ease);
+  }
+  .btn {
+    background: rgb(var(--ink) / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.08);
+    color: rgb(var(--ink));
+  }
+  .btn:hover:not(:disabled) {
+    background: rgb(var(--ink) / 0.09);
+    transform: translateY(-1px);
+  }
+  .btn-solid {
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+  }
+  .btn-solid:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -12px rgb(var(--ink) / 0.55);
+  }
+  .btn-mint {
+    background: rgb(var(--mint));
+    color: rgb(var(--on-mint));
+  }
+  .btn-mint:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -12px rgb(var(--p1) / 0.7);
+  }
+  .btn:active:not(:disabled),
+  .btn-solid:active:not(:disabled),
+  .btn-mint:active:not(:disabled) {
+    transform: scale(0.98);
+    transition-duration: 120ms;
+  }
+  .btn:disabled,
+  .btn-solid:disabled,
+  .btn-mint:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-lg {
+    min-height: 3.25rem;
+    padding: 0.4rem 0.45rem 0.4rem 1.5rem;
+    font-size: 0.95rem;
+  }
+  /* Trailing icon nested in its own circle, flush with the pill's right padding. */
+  .btn-icon {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-bottom: 20px;
-    border-radius: 50%;
-    background: rgb(var(--signal));
-    color: #30283a;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    background: rgb(var(--paper) / 0.14);
+    transition: transform 500ms var(--ease);
   }
-  .brand-mark {
-    background: rgb(var(--signal));
-    border-radius: 5px 5px 1px 5px;
+  .btn-mint .btn-icon {
+    background: rgb(var(--on-mint) / 0.1);
   }
-  .feature-list { border-top: 1px solid rgb(var(--rule)); }
-  .feature-list li { border-bottom: 1px solid rgb(var(--rule)); }
-  .feature-list h2 { color: rgb(var(--accent)); }
-  .stat-row > :first-child dd:first-of-type { color: rgb(var(--accent)); }
-  .stat-row > :nth-child(2) dd:first-of-type { color: rgb(var(--p2)); }
-  .stat-row > :nth-child(3) dd:first-of-type { color: rgb(var(--p3)); }
+  .group:hover .btn-icon {
+    transform: translate(3px, -1px) scale(1.05);
+  }
 
-  /* Scroll-in reveal. Elements start slightly low and transparent, then settle. */
+  /* Segmented chips and fields. */
+  .chip {
+    @apply inline-flex items-center rounded-full px-3.5 text-sm;
+    min-height: 2.25rem;
+    color: rgb(var(--muted));
+    transition: background-color 300ms var(--ease), color 300ms var(--ease), transform 400ms var(--ease);
+  }
+  .chip:hover:not(:disabled) {
+    color: rgb(var(--ink));
+    background: rgb(var(--ink) / 0.06);
+  }
+  .chip:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .chip[aria-pressed='true'],
+  .chip.is-active {
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+  }
+  .chip:disabled {
+    opacity: 0.5;
+  }
+  .field {
+    @apply rounded-full px-3.5 text-sm;
+    min-height: 2.25rem;
+    background: rgb(var(--ink) / 0.04);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.08);
+    color: rgb(var(--ink));
+    transition: box-shadow 300ms var(--ease);
+  }
+  .field:hover {
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.2);
+  }
+  .field:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1.5px rgb(var(--accent));
+  }
+
+  .link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 500ms var(--ease), color 300ms var(--ease);
+  }
+  .link:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Scroll-in reveal for section-level blocks. */
   .reveal {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
+    transform: translateY(28px);
+    transition: opacity 900ms var(--ease), transform 1000ms var(--ease);
   }
   .reveal.is-in {
     opacity: 1;
@@ -101,83 +281,49 @@
   .grow-x {
     transform-origin: left center;
     transform: scaleX(0);
-    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 1100ms var(--ease);
   }
   .is-in .grow-x,
   .grow-x.is-in {
     transform: scaleX(1);
   }
-  /* Vertical bars rise from the baseline. */
   .grow-y {
     transform-origin: center bottom;
     transform: scaleY(0);
-    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 1000ms var(--ease);
   }
   .is-in .grow-y {
     transform: scaleY(1);
   }
 
   .rise-in {
-    animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rise 1000ms var(--ease) both;
   }
   .fade-in {
-    animation: fade 500ms ease both;
-  }
-
-  /* Underline that draws in from the left on the active nav link. */
-  .nav-link {
-    position: relative;
-    transition: color 200ms ease;
-  }
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background: rgb(var(--accent));
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .nav-link.is-active::after,
-  .nav-link:hover::after {
-    transform: scaleX(1);
-  }
-
-  /* The dropzone's dashed border marches while a file is dragged over it. */
-  .marching {
-    background-image: linear-gradient(90deg, rgb(var(--accent)) 50%, transparent 50%),
-      linear-gradient(90deg, rgb(var(--accent)) 50%, transparent 50%),
-      linear-gradient(0deg, rgb(var(--accent)) 50%, transparent 50%),
-      linear-gradient(0deg, rgb(var(--accent)) 50%, transparent 50%);
-    background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-    background-size: 12px 1px, 12px 1px, 1px 12px, 1px 12px;
-    background-position: 0 0, 0 100%, 0 0, 100% 0;
-    animation: march 600ms linear infinite;
+    animation: fade 600ms var(--ease) both;
   }
 
   .shimmer {
-    background: linear-gradient(90deg, rgb(var(--accent)) 0%, rgb(var(--accent) / 0.55) 50%, rgb(var(--accent)) 100%);
+    background: linear-gradient(90deg, rgb(var(--p1)) 0%, rgb(var(--mint)) 50%, rgb(var(--p1)) 100%);
     background-size: 200% 100%;
-    animation: shimmer 1.4s linear infinite;
+    animation: shimmer 1.6s linear infinite;
   }
 
-  .btn {
-    @apply inline-flex items-center gap-2 px-3 py-1.5 border border-ink text-sm transition-colors duration-200;
-    @apply hover:bg-ink hover:text-paper disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-ink;
-  }
-  .btn-solid {
-    @apply inline-flex items-center gap-2 px-3 py-1.5 border border-ink bg-ink text-paper text-sm transition-colors duration-200;
-    @apply hover:bg-accent hover:border-accent disabled:opacity-50;
+  .dropzone-ring {
+    background-image: repeating-linear-gradient(90deg, rgb(var(--accent)) 0 10px, transparent 10px 18px),
+      repeating-linear-gradient(90deg, rgb(var(--accent)) 0 10px, transparent 10px 18px),
+      repeating-linear-gradient(0deg, rgb(var(--accent)) 0 10px, transparent 10px 18px),
+      repeating-linear-gradient(0deg, rgb(var(--accent)) 0 10px, transparent 10px 18px);
+    background-size: 100% 1.5px, 100% 1.5px, 1.5px 100%, 1.5px 100%;
+    background-position: 0 0, 0 100%, 0 0, 100% 0;
+    background-repeat: no-repeat;
   }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(32px);
   }
   to {
     opacity: 1;
@@ -192,11 +338,6 @@
     opacity: 1;
   }
 }
-@keyframes march {
-  to {
-    background-position: 12px 0, -12px 100%, 0 -12px, 100% 12px;
-  }
-}
 @keyframes shimmer {
   to {
     background-position: -200% 0;
@@ -204,16 +345,151 @@
 }
 @keyframes blink {
   50% {
-    opacity: 0.25;
+    opacity: 0.3;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+}
+@keyframes burst {
+  0% {
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  60% {
+    transform: translate(calc(var(--dx) * 0.8), var(--dy)) scale(var(--s)) rotate(calc(var(--r) * 0.7));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), calc(var(--dy) + 140px)) scale(calc(var(--s) * 0.9)) rotate(var(--r));
+    opacity: 0;
+  }
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+@keyframes highlight {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-4px) scale(1.15);
+  }
+}
+@keyframes spin-in {
+  from {
+    transform: rotate(-90deg) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes progress {
+  0% {
+    transform: translateX(-100%) scaleX(0.3);
+  }
+  60% {
+    transform: translateX(40%) scaleX(0.6);
+  }
+  100% {
+    transform: translateX(110%) scaleX(0.3);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
   }
 }
 .blink {
-  animation: blink 1.2s ease-in-out infinite;
+  animation: blink 1.2s var(--ease) infinite;
+}
+.burst-particle {
+  position: absolute;
+  left: var(--x);
+  bottom: -2rem;
+  font-size: var(--size);
+  line-height: 1;
+  animation: burst var(--t) cubic-bezier(0.2, 0.7, 0.3, 1) var(--d) both;
+  will-change: transform, opacity;
+}
+.typing-dot {
+  animation: typing 1.2s var(--ease) infinite;
+}
+.highlight {
+  position: relative;
+  white-space: nowrap;
+}
+.highlight::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.08em;
+  height: 0.32em;
+  border-radius: 0.12em;
+  background: rgb(var(--mint) / 0.55);
+  transform-origin: left center;
+  animation: highlight 900ms var(--ease) 700ms both;
+}
+.group:hover .heat-cell {
+  animation: wave 900ms var(--ease) both;
+  animation-delay: calc(var(--i) * 22ms);
+}
+.spin-in {
+  animation: spin-in 600ms var(--ease) both;
+}
+.top-progress {
+  animation: progress 1.4s var(--ease) infinite;
+  transform-origin: left center;
+}
+.float {
+  animation: float 4s var(--ease) infinite;
+}
+.pulse-dot {
+  animation: pulse-dot 2.8s var(--ease) infinite;
 }
 
-/* Recharts tooltips should not fight the editorial look. */
 .recharts-tooltip-wrapper {
   outline: none !important;
+}
+.recharts-text {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -229,9 +505,35 @@
   }
   .rise-in,
   .fade-in,
-  .marching,
   .shimmer,
-  .blink {
+  .blink,
+  .pulse-dot,
+  .typing-dot,
+  .highlight::after,
+  .group:hover .heat-cell,
+  .spin-in,
+  .float {
     animation: none !important;
+  }
+  .burst-layer {
+    display: none;
+  }
+  .top-progress {
+    animation-duration: 4s !important;
+  }
+  .btn,
+  .btn-solid,
+  .btn-mint,
+  .btn-icon,
+  .chip {
+    transition: none !important;
+  }
+}
+
+@layer utilities {
+  /* Geist set as display: medium weight, tight tracking. */
+  .font-display {
+    font-weight: 500;
+    letter-spacing: -0.035em;
   }
 }

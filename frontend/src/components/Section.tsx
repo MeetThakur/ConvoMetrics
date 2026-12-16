@@ -10,17 +10,19 @@ interface SectionProps {
   className?: string;
 }
 
-/** A ruled block with a small label on the left, used instead of cards. Fades in as it scrolls into view. */
+/** A double-bezel card: a tinted tray holding a raised plate. Fades in as it scrolls into view. */
 export const Section: React.FC<SectionProps> = ({ title, note, aside, children, className = '' }) => (
-  <Reveal as="section" className={`border-t border-ink pt-3 mb-12 ${className}`}>
-    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-6">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h3 className="font-display text-xl">{title}</h3>
-        {note && <p className="text-sm text-muted">{note}</p>}
+  <Reveal as="section" className={`shell mb-4 ${className}`}>
+    <div className="core p-6 sm:p-9">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 mb-8">
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl">{title}</h3>
+          {note && <p className="mt-1 text-sm text-muted max-w-xl">{note}</p>}
+        </div>
+        {aside}
       </div>
-      {aside}
+      {children}
     </div>
-    {children}
   </Reveal>
 );
 
@@ -38,7 +40,7 @@ export const UserSelect: React.FC<UserSelectProps> = ({ value, names, onChange }
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="bg-transparent border border-ink px-2 py-1 text-sm text-ink cursor-pointer transition-colors hover:bg-ink/5"
+        className="field cursor-pointer appearance-none pr-8 bg-[length:12px] bg-[right_0.8rem_center] bg-no-repeat bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2012%2012%22%3E%3Cpath%20d=%22M3%204.5%206%207.5%209%204.5%22%20fill=%22none%22%20stroke=%22%23888%22%20stroke-width=%221.3%22/%3E%3C/svg%3E')]"
       >
         <option value="All">Everyone</option>
         {names.map((n) => (
@@ -58,9 +60,9 @@ export const RankedList: React.FC<{ children: React.ReactNode; ordered?: boolean
   className = '',
 }) => {
   const Tag = ordered ? 'ol' : 'ul';
-  return <Tag className={`divide-y divide-rule border-y border-rule ${className}`}>{children}</Tag>;
+  return <Tag className={`divide-y divide-rule/70 ${className}`}>{children}</Tag>;
 };
 
 /** Short table styles, shared so every table in the app lines up. */
 export const th = 'py-2 font-medium';
-export const thead = 'text-xs uppercase tracking-wider text-muted border-b border-rule';
+export const thead = 'text-[11px] uppercase tracking-[0.14em] text-muted border-b border-rule/70';

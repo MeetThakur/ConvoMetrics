@@ -43,11 +43,13 @@ export const axisProps = {
   stroke: RULE,
   tickLine: false,
   tick: { fill: MUTED, fontSize: 11 },
+  axisLine: false,
 } as const;
 
 export const gridProps = {
   stroke: RULE,
-  strokeDasharray: '2 4',
+  strokeDasharray: '2 6',
+  vertical: false,
 } as const;
 
 interface TipProps {
@@ -56,11 +58,11 @@ interface TipProps {
   render: (row: any) => React.ReactNode;
 }
 
-/** Recharts tooltip body: a small ink label, no glass or glow. */
+/** Recharts tooltip body: a small rounded ink label. */
 export const ChartTip: React.FC<TipProps> = ({ active, payload, render }) => {
   if (!active || !payload || !payload.length) return null;
   return (
-    <div className="bg-ink text-paper px-3 py-2 text-xs leading-snug">
+    <div className="rounded-xl bg-ink text-paper px-3 py-2 text-xs leading-snug shadow-[0_12px_28px_-14px_rgb(0_0_0/0.5)]">
       {render(payload[0].payload)}
     </div>
   );

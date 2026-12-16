@@ -23,7 +23,7 @@ import { Heatmap } from '../Heatmap';
 import { StatGrid } from '../StatGrid';
 import { Section, RankedList } from '../Section';
 
-const margin = { top: 8, right: 8, left: -16, bottom: 0 };
+const margin = { top: 8, right: 28, left: -16, bottom: 0 };
 const isWeekend = (d: string) => d === 'Saturday' || d === 'Sunday';
 const isNight = (h: string) => parseInt(h, 10) < 5;
 
@@ -161,7 +161,7 @@ export const ActivityTab: React.FC<{ timeline: TimelineData; insights: Insights 
       </Section>
 
       <div className="grid lg:grid-cols-2 gap-x-10">
-        <Section title="By weekday" note="Weekends in red">
+        <Section title="By weekday" note="Weekends in green">
           <ChartFrame
             label="Messages by weekday"
             summary={`${topDay.day} is the busiest weekday with ${topDay.count.toLocaleString()} messages.`}
@@ -281,9 +281,9 @@ export const ActivityTab: React.FC<{ timeline: TimelineData; insights: Insights 
           <RankedList ordered={false}>
             {yearly.map((y) => (
               <li key={y.year} className="grid grid-cols-[4rem_1fr_auto] items-center gap-4 py-3 text-sm">
-                <span className="font-display text-xl">{y.year}</span>
+                <span className="num text-xl">{y.year}</span>
                 <span className="h-2.5 bg-rule/60">
-                  <span className="block h-full bg-ink grow-x is-in" style={{ width: `${(y.count / yearMax) * 100}%` }} />
+                  <span className="block h-full rounded-full bg-p1 grow-x is-in" style={{ width: `${(y.count / yearMax) * 100}%` }} />
                 </span>
                 <span className="text-right whitespace-nowrap">
                   <span className="font-medium">{y.count.toLocaleString()}</span>
@@ -321,7 +321,7 @@ export const ActivityTab: React.FC<{ timeline: TimelineData; insights: Insights 
         </Section>
 
         <Section title="Streaks and milestones">
-          <dl className="divide-y divide-rule border-y border-rule text-sm">
+          <dl className="divide-y divide-rule/70 text-sm">
             {streaks.top.slice(0, 3).map((s, i) => (
               <div key={s.start} className="grid grid-cols-[8rem_1fr] gap-3 py-2">
                 <dt className="text-muted">{i === 0 ? 'Longest streak' : `Streak ${i + 1}`}</dt>

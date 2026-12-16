@@ -70,7 +70,7 @@ export const WordsTab: React.FC<WordsTabProps> = ({ words, participants, vocabul
                         <button
                           onClick={() => onSelectWord(s.word)}
                           title={`${s.count.toLocaleString()} times, ${s.lift}× more than others`}
-                          className="border border-rule px-2.5 py-1 text-sm transition-colors hover:border-ink hover:bg-ink/[0.04]"
+                          className="rounded-full bg-surface px-3 py-1.5 text-sm transition-[transform,background-color] duration-500 ease-fluid hover:bg-mint hover:text-[rgb(var(--on-mint))] hover:-translate-y-px active:scale-95"
                         >
                           {s.word} <span className="text-muted">{s.lift}×</span>
                         </button>
@@ -125,7 +125,7 @@ export const WordsTab: React.FC<WordsTabProps> = ({ words, participants, vocabul
         </Section>
 
         {common.length > 0 && (
-          <Section title="Said on repeat" note="Exact messages sent again and again">
+          <Section title="Repeated messages" note="The same exact text, sent many times">
             <RankedList>
               {common.map((m, i) => (
                 <li key={m.text} className="grid grid-cols-[2rem_1fr_auto] gap-3 py-2 text-sm items-baseline">

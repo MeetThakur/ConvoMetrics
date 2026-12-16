@@ -49,7 +49,7 @@ export const Calendar: React.FC<{ daily: DailyPoint[] }> = ({ daily }) => {
     return { weeks, max, years };
   }, [daily]);
 
-  const cell = 'h-[9px] w-[9px] sm:h-[11px] sm:w-[11px]';
+  const cell = 'h-[9px] w-[9px] sm:h-[11px] sm:w-[11px] rounded-[2.5px]';
 
   return (
     <div ref={ref}>
@@ -81,9 +81,9 @@ export const Calendar: React.FC<{ daily: DailyPoint[] }> = ({ daily }) => {
                     title={`${formatDate(d.iso)} · ${d.count.toLocaleString()} messages`}
                     className={`${cell}`}
                     style={{
-                      backgroundColor: `rgb(var(--ink) / ${alpha})`,
+                      backgroundColor: d.count === 0 ? `rgb(var(--ink) / ${alpha})` : `rgb(var(--p1) / ${alpha})`,
                       opacity: seen ? 1 : 0,
-                      transition: `opacity 400ms ease ${Math.min(wi * 8, 1200)}ms`,
+                      transition: `opacity 500ms cubic-bezier(0.32,0.72,0,1) ${Math.min(wi * 8, 1200)}ms`,
                     }}
                   />
                 );
@@ -106,7 +106,7 @@ export const Calendar: React.FC<{ daily: DailyPoint[] }> = ({ daily }) => {
         <div aria-hidden="true" className="flex items-center gap-1 text-xs shrink-0">
           Less
           {[0.06, 0.3, 0.55, 0.8, 1].map((a) => (
-            <span key={a} className={cell} style={{ backgroundColor: `rgb(var(--ink) / ${a})` }} />
+            <span key={a} className={cell} style={{ backgroundColor: `rgb(var(--p1) / ${a})` }} />
           ))}
           More
         </div>

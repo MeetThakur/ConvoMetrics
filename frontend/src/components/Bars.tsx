@@ -19,17 +19,17 @@ export const Bars: React.FC<{ items: BarItem[]; suffix?: string }> = ({ items, s
       {items.map((item, i) => (
         <li key={item.label} className="grid grid-cols-[minmax(5rem,9rem)_1fr_auto] items-center gap-3 text-sm">
           <span className="truncate">{item.label}</span>
-          <span className="h-2.5 bg-rule/60">
+          <span className="h-2.5 rounded-full bg-ink/[0.06] overflow-hidden">
             <span
-              className="block h-full grow-x"
+              className="block h-full rounded-full grow-x"
               style={{
                 width: `${(item.value / max) * 100}%`,
-                backgroundColor: item.color ?? 'rgb(var(--ink))',
+                backgroundColor: item.color ?? 'rgb(var(--p1))',
                 transitionDelay: `${i * 50}ms`,
               }}
             />
           </span>
-          <span className="text-right whitespace-nowrap">
+          <span className="num text-right whitespace-nowrap">
             {item.display ?? item.value.toLocaleString()}
             {item.display ? '' : suffix}
             {item.detail && <span className="text-muted"> {item.detail}</span>}
