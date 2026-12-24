@@ -3,7 +3,7 @@ import string
 from typing import Any, Dict, List
 import pandas as pd
 from .insights import compute_insights
-from .parsers import COMBINED_STOPWORDS
+from .parsers import COMBINED_STOPWORDS, say_date
 from .signals import balance_score
 
 
@@ -48,12 +48,30 @@ def build_word_index(df: pd.DataFrame, tokens: List[List[str]]) -> Dict[str, Any
     }
 
 
-def _top(rows: List[Dict[str, Any]], key: str, minimum: int = 1):
-    """Row with the highest `key`, or None if nobody reaches `minimum`."""
-    if not rows:
+def _winner(scores: List[Any]):
+    """Key with the highest score in (key, score) pairs, or None when there is a tie: a title needs one clear winner."""
+    ranked = sorted(scores, key=lambda s: s[1], reverse=True)
+    if not ranked or (len(ranked) > 1 and ranked[0][1] == ranked[1][1]):
         return None
-    best = max(rows, key=lambda r: r[key])
-    return best if best[key] >= minimum else None
+    return ranked[0][0]
+
+
+def _top(rows: List[Dict[str, Any]], key: str, minimum: int = 1):
+    """Row alone at the highest `key`, or None if nobody is or it falls short of `minimum`."""
+    at = _winner([(i, r[key]) for i, r in enumerate(rows)])
+    return rows[at] if at is not None and rows[at][key] >= minimum else None
+
+
+def _say_minutes(minutes: float) -> str:
+    """A usual reply time, rounded exactly as the report shows it (formatReply in src/lib/format.ts)."""
+    if minutes < 1:
+        return "under a minute"
+    if minutes < 9.95:
+        return f"{int(minutes * 10 + 0.5) / 10:g} min"
+    whole = int(minutes + 0.5)
+    if whole < 60:
+        return f"{whole} min"
+    return f"{whole // 60} h {whole % 60} min" if whole % 60 else f"{whole // 60} h"
 
 
 def _insight_awards(ins: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -67,11 +85,11 @@ def _insight_awards(ins: Dict[str, Any]) -> List[Dict[str, Any]]:
 
     replies = [r for r in ins["responsiveness"]["per_sender"] if r["replies"] >= 10]
     if len(replies) > 1:
-        quick = min(replies, key=lambda r: r["median_minutes"])
-        median = quick["median_minutes"]
-        duration = "under a minute" if median < 1 else f"{median:.1f}".rstrip("0").rstrip(".") + " min"
-        awards.append({"title": "Quick Draw", "recipient": quick["name"],
-                       "description": f"Fastest measured replies, median {duration}"})
+        quick, slower = sorted(replies, key=lambda r: r["median_minutes"])[:2]
+        duration = _say_minutes(quick["median_minutes"])
+        if duration != _say_minutes(slower["median_minutes"]):
+            awards.append({"title": "Quick Draw", "recipient": quick["name"],
+                           "description": f"Fastest measured replies, median {duration}"})
 
     comedian = _top(ins["tone"], "laughs", minimum=5)
     if comedian:
@@ -95,9 +113,10 @@ def _insight_awards(ins: Dict[str, Any]) -> List[Dict[str, Any]]:
 
     writers = [r for r in ins["vocabulary"]["per_sender"] if r["words"] >= 300]
     if len(writers) > 1:
-        wordsmith = max(writers, key=lambda r: r["richness"])
-        awards.append({"title": "The Wordsmith", "recipient": wordsmith["name"],
-                       "description": f"Widest vocabulary, {wordsmith['unique_words']:,} different words"})
+        wordsmith = _top(writers, "richness", minimum=0)
+        if wordsmith:
+            awards.append({"title": "The Wordsmith", "recipient": wordsmith["name"],
+                           "description": f"Widest vocabulary, {wordsmith['unique_words']:,} different words"})
 
     linker = _top(ins["media"]["per_sender"], "links", minimum=5)
     if linker:
@@ -144,10 +163,10 @@ def calculate_chat_analytics(df: pd.DataFrame, platform: str) -> Dict[str, Any]:
         longest_id = streak_lengths.idxmax()
         matching_dates = date_series[streak_groups == longest_id]
         if not matching_dates.empty:
-            streak_start_str = matching_dates.iloc[0].strftime("%b %d, %Y")
-            streak_end_str = matching_dates.iloc[-1].strftime("%b %d, %Y")
+            streak_start_str = say_date(matching_dates.iloc[0])
+            streak_end_str = say_date(matching_dates.iloc[-1])
 
-    first_date_str = df["timestamp"].iloc[0].strftime("%b %d, %Y")
+    first_date_str = say_date(df["timestamp"].iloc[0])
     first_sender = str(df["sender"].iloc[0])
     first_msg = str(df["message"].iloc[0])[:140]
 
@@ -155,7 +174,7 @@ def calculate_chat_analytics(df: pd.DataFrame, platform: str) -> Dict[str, Any]:
     daily_grouped = df.groupby("date").size()
     busiest_date = str(daily_grouped.idxmax()) if not daily_grouped.empty else ""
     busiest_count = int(daily_grouped.max()) if not daily_grouped.empty else 0
-    busiest_date_formatted = pd.to_datetime(busiest_date).strftime("%B %d, %Y") if busiest_date else ""
+    busiest_date_formatted = say_date(pd.to_datetime(busiest_date)) if busiest_date else ""
 
     # Peak hour
     hour_grouped = df.groupby("hour").size()
@@ -168,30 +187,32 @@ def calculate_chat_analytics(df: pd.DataFrame, platform: str) -> Dict[str, Any]:
         # Night Owl (midnight - 5am)
         night_df = df[df["hour"].isin([0, 1, 2, 3, 4])]
         if not night_df.empty:
-            night_owl = night_df["sender"].value_counts().index[0]
-            awards.append({
-                "title": "The Night Owl",
-                "recipient": str(night_owl),
-                "description": "Most messages between midnight and 5 AM",
-            })
+            night_owl = _winner(list(night_df["sender"].value_counts().items()))
+            if night_owl is not None:
+                awards.append({
+                    "title": "The Night Owl",
+                    "recipient": str(night_owl),
+                    "description": "Most messages between midnight and 5 AM",
+                })
 
         # Early Bird (5am - 9am)
         morning_df = df[df["hour"].isin([5, 6, 7, 8])]
         if not morning_df.empty:
-            early_bird = morning_df["sender"].value_counts().index[0]
-            awards.append({
-                "title": "The Early Bird",
-                "recipient": str(early_bird),
-                "description": "Most messages between 5 AM and 9 AM",
-            })
+            early_bird = _winner(list(morning_df["sender"].value_counts().items()))
+            if early_bird is not None:
+                awards.append({
+                    "title": "The Early Bird",
+                    "recipient": str(early_bird),
+                    "description": "Most messages between 5 AM and 9 AM",
+                })
 
         # Emoji Champion (highest emoji count per message)
         emoji_ratios = []
         for sender, grp in df.groupby("sender"):
             tot_emojis = sum(len(e) for e in grp["emojis"])
             emoji_ratios.append((sender, tot_emojis / max(len(grp), 1)))
-        if emoji_ratios:
-            top_emoji_user = max(emoji_ratios, key=lambda x: x[1])[0]
+        top_emoji_user = _winner(emoji_ratios)
+        if top_emoji_user is not None and dict(emoji_ratios)[top_emoji_user] > 0:
             awards.append({
                 "title": "Emoji Enthusiast",
                 "recipient": str(top_emoji_user),
@@ -200,8 +221,8 @@ def calculate_chat_analytics(df: pd.DataFrame, platform: str) -> Dict[str, Any]:
 
         # Novelist (highest avg words per message)
         sender_lengths = df.groupby("sender")["word_count"].mean()
-        if not sender_lengths.empty:
-            novelist = sender_lengths.idxmax()
+        novelist = _winner(list(sender_lengths.round(1).items()))
+        if novelist is not None and sender_lengths.max() > 0:
             awards.append({
                 "title": "The Novelist",
                 "recipient": str(novelist),
@@ -209,11 +230,12 @@ def calculate_chat_analytics(df: pd.DataFrame, platform: str) -> Dict[str, Any]:
             })
 
         # Conversation Starter
-        awards.append({
-            "title": "The Icebreaker",
-            "recipient": str(top_starter),
-            "description": "Most often sends first after 8+ hours of quiet",
-        })
+        if _winner(list(starters.items())) is not None:
+            awards.append({
+                "title": "The Icebreaker",
+                "recipient": str(top_starter),
+                "description": "Most often sends first after 8+ hours of quiet",
+            })
 
     insights = compute_insights(df, deleted=deleted)
     awards.extend(_insight_awards(insights))

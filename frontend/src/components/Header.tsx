@@ -1,6 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTheme } from '../lib/theme';
 import { useNames } from '../lib/names';
+import { Mark } from './tide/Mark';
+import { IconClose, IconEye, IconEyeOff, IconGithub, IconMenu, IconMoon, IconSun } from './tide/icons';
+
+export { Mark };
 
 interface HeaderProps {
   onLoadSample: () => void;
@@ -11,161 +15,166 @@ interface HeaderProps {
 
 const REPO = 'https://github.com/MeetThakur/ConvoMetrics';
 
-const Sun = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" />
-  </svg>
-);
-const Moon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-  </svg>
-);
-
-/** The brand mark: two speech tiles, the second in mint. */
-export const Mark: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
-  <svg viewBox="0 0 28 28" className={className} aria-hidden="true">
-    <rect x="1" y="3" width="17" height="14" rx="5" fill="rgb(var(--ink))" />
-    <rect x="10" y="11" width="17" height="14" rx="5" fill="rgb(var(--mint))" />
-    <path d="M15 21v-4m4 4v-6m4 6v-3" stroke="rgb(var(--on-mint))" strokeWidth="1.8" strokeLinecap="round" />
-  </svg>
-);
-
 export const Header: React.FC<HeaderProps> = ({ onLoadSample, onReset, hasData, isLoading }) => {
   const [theme, toggleTheme] = useTheme();
   const { hidden, setHidden } = useNames();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const sheet = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    // Turning a phone on its side brings the full bar back, so the sheet goes.
+    const wide = window.matchMedia('(min-width: 768px)');
+    const onWide = () => wide.matches && setOpen(false);
     document.addEventListener('keydown', onKey);
+    wide.addEventListener('change', onWide);
     document.body.style.overflow = 'hidden';
+    // The page under the sheet rests; the bar stays reachable to close it.
+    const page = document.querySelectorAll('[data-page]');
+    page.forEach((el) => el.setAttribute('inert', ''));
+    sheet.current?.querySelector<HTMLElement>('button, a')?.focus({ preventScroll: true });
     return () => {
       document.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onWide);
       document.body.style.overflow = '';
+      page.forEach((el) => el.removeAttribute('inert'));
+      toggle.current?.focus({ preventScroll: true });
     };
   }, [open]);
 
-  const close = (fn?: () => void) => () => {
+  const then = (fn: () => void) => () => {
     setOpen(false);
-    fn?.();
+    fn();
   };
-
-  const item = 'chip whitespace-nowrap';
-  const themeLabel = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
-
-  // Shared between the desktop island and the mobile overlay.
-  const actions: { key: string; node: (cls: string, after?: () => void) => React.ReactNode }[] = [
-    ...(hasData
-      ? [{ key: 'new', node: (c: string, a?: () => void) => <button onClick={close(() => { a?.(); onReset(); })} className={c}>New file</button> }]
-      : []),
-    {
-      key: 'sample',
-      node: (c, a) => (
-        <button onClick={close(() => { a?.(); onLoadSample(); })} disabled={isLoading} className={c}>
-          Sample chat
-        </button>
-      ),
-    },
-    ...(hasData
-      ? [
-          {
-            key: 'hide',
-            node: (c: string) => (
-              <button
-                onClick={() => setHidden(!hidden)}
-                aria-pressed={hidden}
-                title="Swap names for Person A, Person B… so screenshots are safe to share"
-                className={c}
-              >
-                {hidden ? 'Show names' : 'Hide names'}
-              </button>
-            ),
-          },
-        ]
-      : []),
-    {
-      key: 'gh',
-      node: (c) => (
-        <a href={REPO} target="_blank" rel="noopener noreferrer" className={c}>
-          GitHub
-        </a>
-      ),
-    },
-  ];
+  const themeLabel = `Switch to ${theme === 'dark' ? 'day' : 'night'} chart`;
+  const solid = (scrolled && !hasData) || open;
 
   return (
     <>
-      <header className="fixed inset-x-0 top-4 z-30 mx-auto max-w-6xl px-4 sm:px-8 pointer-events-none">
-        <div className="pointer-events-auto w-full flex items-center justify-between gap-3 rounded-full bg-paper/75 backdrop-blur-xl pl-2 pr-2 py-1.5 shadow-[0_12px_32px_-20px_rgb(0_0_0/0.35)] ring-1 ring-ink/[0.07]">
-          <button
-            onClick={close(onReset)}
-            className="group flex items-center gap-2.5 rounded-full pl-1.5 pr-3 min-h-[2.5rem] transition-transform duration-500 ease-fluid active:scale-[0.97]"
-          >
-            <Mark className="w-7 h-7 transition-transform duration-500 ease-fluid group-hover:-rotate-6" />
-            <span className="font-display text-[1.05rem]">ConvoMetrics</span>
-          </button>
-
-          <nav aria-label="Main" className="hidden md:flex items-center gap-1">
-            {actions.map((a) => (
-              <React.Fragment key={a.key}>{a.node(item)}</React.Fragment>
-            ))}
-            <button onClick={toggleTheme} className="chip !px-2.5" aria-label={themeLabel}>
-              <span key={theme} className="spin-in inline-flex">{theme === 'dark' ? <Sun /> : <Moon />}</span>
-            </button>
-          </nav>
-
-          <div className="flex md:hidden items-center gap-1">
-            <button onClick={toggleTheme} className="chip !px-3 min-w-[2.75rem] min-h-[2.75rem] justify-center" aria-label={themeLabel}>
-              <span key={theme} className="spin-in inline-flex">{theme === 'dark' ? <Sun /> : <Moon />}</span>
-            </button>
-            <button
-              onClick={() => setOpen(!open)}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              className="relative w-11 h-11 rounded-full bg-ink/[0.06] transition-transform duration-500 ease-fluid active:scale-95"
-            >
-              <span
-                className={`absolute left-1/2 top-1/2 h-[1.5px] w-4 -translate-x-1/2 bg-ink transition-transform duration-500 ease-fluid ${
-                  open ? 'rotate-45' : '-translate-y-[4px]'
-                }`}
-              />
-              <span
-                className={`absolute left-1/2 top-1/2 h-[1.5px] w-4 -translate-x-1/2 bg-ink transition-transform duration-500 ease-fluid ${
-                  open ? '-rotate-45' : 'translate-y-[4px]'
-                }`}
-              />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div
-        id="mobile-menu"
-        className={`md:hidden fixed inset-0 z-20 bg-paper/85 backdrop-blur-3xl transition-[opacity,visibility] duration-500 ease-fluid ${
-          open ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
-        }`}
+    <header
+      // Over the report it scrolls away and the chapter bar takes its place.
+      className={`${hasData && !open ? 'absolute' : 'fixed'} inset-x-0 top-0 z-40 transition-[background-color,border-color] duration-200 ${
+        solid ? 'bg-paper/95 backdrop-blur-md border-b border-rule' : 'border-b border-transparent'
+      }`}
+    >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 btn-solid"
       >
-        <nav aria-label="Menu" className="flex flex-col gap-2 px-6 pt-32">
-          {actions.map((a, i) => (
-            <div
-              key={a.key}
-              className={`overflow-hidden transition-all duration-700 ease-fluid ${
-                open ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-              }`}
-              style={{ transitionDelay: open ? `${100 + i * 60}ms` : '0ms' }}
+        Skip to content
+      </a>
+      <div className="wrap flex items-center justify-between gap-4 h-14 md:h-16">
+        <button
+          onClick={then(onReset)}
+          aria-label={hasData ? 'ConvoMetrics, back to the start' : 'ConvoMetrics'}
+          className="flex items-center gap-2.5 min-h-[2.75rem] -ml-1 pl-1 pr-2 rounded-md"
+        >
+          <Mark className="w-7 h-7" />
+          <span className="text-[1.05rem] font-semibold tracking-[-0.01em]">ConvoMetrics</span>
+        </button>
+
+        <nav aria-label="Main" className="hidden md:flex items-center gap-1">
+          {hasData && (
+            <button onClick={onReset} className="chip">
+              New file
+            </button>
+          )}
+          <button onClick={onLoadSample} disabled={isLoading} className="chip">
+            Sample chat
+          </button>
+          {hasData && (
+            <button
+              onClick={() => setHidden(!hidden)}
+              aria-pressed={hidden}
+              title="Swap names for Person A, Person B… so screenshots are safe to share"
+              className="chip gap-2"
             >
-              {a.node(
-                'font-display text-4xl py-2 text-left disabled:opacity-40 aria-pressed:text-accent',
-                () => setOpen(false)
-              )}
-            </div>
-          ))}
+              {hidden ? <IconEyeOff className="w-4 h-4" /> : <IconEye className="w-4 h-4" />}
+              {hidden ? 'Show names' : 'Hide names'}
+            </button>
+          )}
+          <a href={REPO} target="_blank" rel="noopener noreferrer" className="chip gap-2">
+            <IconGithub className="w-4 h-4" />
+            GitHub
+          </a>
+          <button
+            onClick={toggleTheme}
+            className="chip !px-2.5 min-w-[2.5rem] justify-center"
+            aria-label={themeLabel}
+            title={themeLabel}
+          >
+            {theme === 'dark' ? <IconSun className="w-[1.15rem] h-[1.15rem]" /> : <IconMoon className="w-[1.15rem] h-[1.15rem]" />}
+          </button>
         </nav>
+
+        <div className="flex md:hidden items-center gap-1">
+          {hasData && (
+            <button
+              onClick={() => setHidden(!hidden)}
+              aria-pressed={hidden}
+              aria-label={hidden ? 'Show names' : 'Hide names'}
+              className="chip !px-0 w-11 h-11 justify-center"
+            >
+              {hidden ? <IconEyeOff /> : <IconEye />}
+            </button>
+          )}
+          <button onClick={toggleTheme} className="chip !px-0 w-11 h-11 justify-center" aria-label={themeLabel}>
+            {theme === 'dark' ? <IconSun /> : <IconMoon />}
+          </button>
+          <button
+            ref={toggle}
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="menu-sheet"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="chip !px-0 w-11 h-11 justify-center"
+          >
+            {open ? <IconClose /> : <IconMenu />}
+          </button>
+        </div>
       </div>
+
+    </header>
+      {open && (
+        <div id="menu-sheet" ref={sheet} className="md:hidden fixed inset-x-0 top-14 bottom-0 z-40 bg-paper fade-in overflow-y-auto">
+          <nav aria-label="Menu" className="wrap py-4">
+            <ul className="border-t border-ink/80">
+              {hasData && (
+                <li>
+                  <button onClick={then(onReset)} className="w-full text-left title text-2xl py-5 border-b border-rule">
+                    New file
+                  </button>
+                </li>
+              )}
+              <li>
+                <button
+                  onClick={then(onLoadSample)}
+                  disabled={isLoading}
+                  className="w-full text-left title text-2xl py-5 border-b border-rule disabled:opacity-40"
+                >
+                  Sample chat
+                </button>
+              </li>
+              <li>
+                <a href={REPO} target="_blank" rel="noopener noreferrer" className="block title text-2xl py-5 border-b border-rule">
+                  GitHub
+                </a>
+              </li>
+            </ul>
+            <p className="mt-6 text-sm text-muted">Everything runs in this browser tab. Your chat is never uploaded.</p>
+          </nav>
+        </div>
+      )}
     </>
   );
 };

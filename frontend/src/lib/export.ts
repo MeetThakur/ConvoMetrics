@@ -1,4 +1,5 @@
 import { ChatAnalytics } from '../types';
+import { seriesOf, sliceDays } from './tide';
 
 function download(filename: string, mime: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: mime }));
@@ -20,23 +21,36 @@ const toCsv = (rows: unknown[][]) => rows.map((r) => r.map(csvCell).join(',')).j
 interface Names {
   label: (n: string) => string;
   scrub: (t: string) => string;
+  isNameWord: (w: string) => boolean;
 }
 
-/** Rewrites every name, in values and in object keys, so exports match what's on screen. */
-function mapNames(value: unknown, names: Names, key?: string): unknown {
-  if (typeof value === 'string') return key === 'first_msg' ? names.scrub(value) : names.label(value);
-  if (Array.isArray(value)) return value.map((v) => mapNames(v, names));
+/** Fields that quote a message, where a name can sit in the middle of a sentence. */
+const MESSAGE = new Set(['first_msg', 'text', 'preview']);
+
+/**
+ * Rewrites every name, in values, in object keys and inside quoted messages, so a file never says more than
+ * the screen does. While names are hidden, words that are part of a name are dropped from word lists.
+ */
+function mapNames(value: unknown, names: Names, key = ''): unknown {
+  if (typeof value === 'string') {
+    const shown = names.label(value);
+    return MESSAGE.has(key) ? names.scrub(value) : shown;
+  }
+  if (Array.isArray(value)) {
+    return value
+      .filter((v) => !(v && typeof v === 'object' && 'word' in v && names.isNameWord(String(v.word))))
+      .map((v) => mapNames(v, names));
+  }
   if (value && typeof value === 'object') {
-    return Object.fromEntries(
-      Object.entries(value).map(([k, v]) => [names.label(k), mapNames(v, names, k)])
-    );
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [names.label(k), mapNames(v, names, k)]));
   }
   return value;
 }
 
 export function exportJson(data: ChatAnalytics, names: Names) {
-  // The word index is for in-browser search and would bloat the file.
-  const { word_index: _omit, ...rest } = data;
+  // The word index is for in-browser search and would bloat the file. The title comes from the file's name,
+  // which can be a person's, so it stays out too.
+  const { word_index: _omit, title: _title, ...rest } = data;
   const body = mapNames(rest, names);
   download('convometrics-stats.json', 'application/json', JSON.stringify(body, null, 2));
 }
@@ -65,6 +79,8 @@ export function exportPeopleCsv(data: ChatAnalytics, names: Names) {
 }
 
 export function exportDailyCsv(data: ChatAnalytics) {
-  const rows: unknown[][] = [['date', 'messages'], ...data.timeline.daily.map((d) => [d.date, d.count])];
+  // Every day from first to last, with 0 for the ones nobody wrote on.
+  const s = seriesOf(data.timeline.daily);
+  const rows: unknown[][] = [['date', 'messages'], ...(s ? sliceDays(s, s.start, Infinity).map((d) => [d.date, d.count]) : [])];
   download('convometrics-daily.csv', 'text/csv', toCsv(rows));
 }

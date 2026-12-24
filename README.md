@@ -1,26 +1,18 @@
 # ConvoMetrics
 
-**ConvoMetrics** turns a WhatsApp or Telegram export into message counts, streaks, activity charts, word and emoji stats.
+**ConvoMetrics** turns a WhatsApp or Telegram export into a report on your chat: when you talk, who starts, how fast replies come and the words you lean on. It draws the chat as a tide that rises on busy days and falls when nobody writes.
 
-ConvoMetrics runs Python analytics in a browser Web Worker using Pyodide. The app is a static site, and chat files and results stay on your device.
+It is a static site. The analysis is Python, running in the browser through Pyodide, so the chat and the results never leave your device.
 
-[![ConvoMetrics launch video: the upload screen, the sample dashboard, a word search, then Hide names and dark mode](docs/images/launch-poster.jpg)](docs/media/convometrics-launch.mp4)
+**Try it:** [convometricsapp.vercel.app](https://convometricsapp.vercel.app/)
 
-*A 24-second launch tour, recorded before the current theme refresh. Click the image to open or download the MP4.*
+![The start screen: the sample chat's messages per day drawn as a tide, with high and low water marked](docs/images/start.jpg)
 
-## A look inside
-
-The screenshots below show the current light theme using the built-in fictional chat (Sam and Alex). The launch video shows an earlier design. No real conversation is shown.
-
-![The dashboard for the fictional chat: 13,350 messages, a date filter and the first-message highlight](docs/images/dashboard.jpg)
-
-| Upload an export | Search a word |
+| The moments | The report |
 | --- | --- |
-| ![The upload screen: drop a WhatsApp .txt, Telegram result.json or a .zip](docs/images/upload.jpg) | ![Word search for "pizza": who says it and when](docs/images/word-search.jpg) |
-| **Messages over time** | **Who does the talking** |
-| ![Chart of messages per day across the fictional chat](docs/images/activity.jpg) | ![Participant message shares, balance score and share over time](docs/images/people.jpg) |
-| **Weekly activity patterns** | **Made to share** |
-| ![Weekday and hour heatmap showing when the chat is busiest](docs/images/heatmap.jpg) | ![A share card summarizing the fictional chat](docs/images/share-card.jpg) |
+| ![Full-screen story moments: busiest day, longest silence, busiest hour](docs/images/moments.jpg) | ![The report on desktop: the chat's tide, its longest silence and its busiest day](docs/images/report.jpg) |
+
+Every picture here shows the built-in sample chat between two made-up people. The [24-second launch video](docs/media/convometrics-launch.mp4) shows an earlier design.
 
 ---
 
@@ -28,7 +20,8 @@ The screenshots below show the current light theme using the built-in fictional 
 
 - **On-device analysis.** The browser reads and decompresses your export, calculates analytics, and builds the word-search index locally.
 - **In-memory sessions.** Starting a new file or closing the page releases the selected file, calculated results, and analysis worker. Downloads and clipboard actions happen when you choose them.
-- **Static assets.** The Python runtime and packages load from the same origin as the app. The start screen begins loading them in the background once the page is idle (skipped when the browser asks to save data), so the first file opens faster. Once the worker is loaded, analysis and date filtering can run offline in that session.
+- **Static assets.** The Python runtime and packages load from the same origin as the app. The start screen begins loading them in the background once the page is idle (skipped when the browser asks to save data), so the first file opens faster.
+- **Works offline.** A service worker keeps the app's files and the Python runtime in the browser's cache after the first visit, so later visits open faster and work with no connection. It caches only the app's own files; chat exports are read from disk and never stored.
 
 ---
 
@@ -40,30 +33,33 @@ The screenshots below show the current light theme using the built-in fictional 
 - A date filter: all time, one calendar year, or any custom range, re-analysed from the same file.
 - A built-in sample chat to try the app without an export.
 
-**What it shows**
-- **Highlights:** longest daily streak, first message, length of the chat in printed pages, and superlatives (Night Owl, Early Bird, Emoji Enthusiast, Novelist, Icebreaker, Inquisitor).
-- **People:** share of messages (a stacked bar and a share-over-time chart), words, average message length, emoji.
-- **Activity:** messages per day, weekday, hour and month; time-of-day buckets; busiest days; message milestones (the 100th, 1,000th, 10,000th message).
-- **Conversations:** reply speed per person, how many conversations there were and how long, longest silence, longest run of messages with no reply.
-- **Style:** questions, exclamations and late-night messages per person.
-- **Words and emoji:** most-used words (English and Hinglish filler removed) and emoji, per person or overall.
-- **Word search:** who says a word, and when. The browser searches the index built during analysis.
-- **Links and media:** photos, videos and stickers, links by site and domain, deleted messages.
+**The moments**
+
+A new chat opens on its biggest readings, one full screen each: the whole tide, high water (busiest day), low water (longest silence), who carries the chat, the busiest hour, the longest streak, the top word, the top emoji and the first message. Step with a tap, a swipe or the arrow keys, save any of them as a 1080×1920 picture, or skip straight to the report.
+
+**The report**
+
+| Chapter | What is in it |
+| --- | --- |
+| The tides (days) | Messages a day, busiest day, longest silence and streak, every day of each year with the week around it; milestones, other streaks and yearly totals |
+| Currents (people) | Each person's messages over time, who starts, who has the last word, usual reply time, titles such as Night Owl; reply bands, long conversations, rallies, double-texting |
+| The tide clock (hours) | A 24-hour dial, each person's own day, the whole week hour by hour; weekdays, months, parts of the day |
+| Your words | Most used words, a search for any word, signature words, emoji; writing habits, vocabulary, repeated messages |
+| Photos and links | Photos, videos, stickers, links by person and site, deleted messages |
+| Share it | The card, names, downloads |
 
 **Sharing and privacy**
-- **Hide names** swaps every name for Person A, Person B, and so on, for a cleaner view when sharing. Names mentioned in free text can still identify people.
-- **Rename people** (useful when WhatsApp shows phone numbers).
-- **Share cards:** save a 1080×1350 PNG, copy the image or copy a text summary. Choose ink, paper or accent colours; cards follow hidden and renamed people.
-- **Export** all stats as JSON, a people table as CSV, or messages per day as CSV. Exports follow what is on screen.
+- **Hide names** swaps every name for Person A, Person B and so on, in the report, the pictures and the downloads, including inside quoted messages. Nicknames and other details people write can still identify them.
+- **Rename people**, useful when WhatsApp shows phone numbers.
+- **The card** is a 1080×1350 picture of the whole chat in three colours. Names stay off it until you switch them on.
+- **Downloads:** all stats as JSON, a people table as CSV, or messages per day as CSV. They follow what is on screen.
 
 **Interface**
-- **Light mode:** white surfaces, graphite text and mint accents.
-- **Dark mode:** near-black surfaces with mint accents.
-- Geist and Geist Mono, bundled with the app.
-- Follows your system theme until you choose; your choice is saved in the browser.
-- Responsive layouts and motion that respects reduced-motion preferences.
-- Group chats: the top five people get their own colour and the rest are grouped as Others.
-- Charts come with a text description and data table for screen readers.
+- A day chart and a night chart. It follows your system theme until you choose.
+- Built for phones first. Any chart can be read by touch, mouse or arrow keys, and has its figures as a table for screen readers.
+- Motion respects the reduced-motion setting.
+- In groups, the top five people get their own colour and the rest are gathered as Others. WhatsApp groups take their name from the export's file name.
+- Source Serif 4 and Schibsted Grotesk, bundled with the app.
 
 ---
 
@@ -79,7 +75,7 @@ npm run dev
 
 Open `http://localhost:5173`. The dev and build scripts prepare pinned WebAssembly assets and check package checksums.
 
-Run the browser privacy test with `npx playwright install chromium` followed by `npm run test:browser`.
+Run `npm test` for everything: `npm run test:engine` checks the engine's output and speed under Pyodide against recorded fingerprints, and `npm run test:browser` (after `npx playwright install chromium`) checks privacy, offline use and the phone layout in Chromium. After changing the sample chat or the engine's output, run `npm run sample` to refresh the start screen's previews.
 
 ## Deployment
 
@@ -115,7 +111,7 @@ docker run --rm -p 8000:80 convometrics
 
 ## Tech Stack
 - **Browser analysis:** Pyodide, pandas, Emoji, and the English stopword list from the NLTK stopwords corpus
-- **Frontend:** React 18, Vite, Tailwind CSS, Recharts
+- **Frontend:** React 18, Vite, Tailwind CSS, Motion. The charts are drawn by hand in SVG and canvas.
 - **Deployment:** Static hosting or Nginx in Docker
 
 ---

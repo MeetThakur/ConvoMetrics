@@ -1,116 +1,148 @@
 import React, { useMemo, useState } from 'react';
 import { DailyPoint } from '../types';
-import { useInView } from '../lib/motion';
-import { formatDate } from '../lib/format';
+import { DAY_NAMES, longDate, monthName, seriesOf, toUtc } from '../lib/tide';
+import { DayTable } from './tide/DataTable';
+import { plural } from '../lib/format';
+import { ScrubArea, Stepper } from './tide/ScrubArea';
 
 const DAY = 86_400_000;
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-const toUtc = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
-const toIso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+/** How deep a count goes, 1 to 6: shallows for a few messages, deep water for many. */
+const deep = (v: number, max: number) => Math.min(6, 1 + Math.floor(Math.pow(v / max, 0.7) * 5.99));
+export const tint = (v: number, max: number) => (v ? `rgb(var(--d${deep(v, max)}))` : 'rgb(var(--ink) / 0.05)');
 
-interface Week {
-  start: number;
-  days: { iso: string; count: number | null }[];
-  monthLabel?: string;
+interface Year {
+  year: number;
+  /** UTC midnight of the Monday on or before 1 January. */
+  origin: number;
+  weeks: number;
+  /** Days with a reading, first to last. */
+  days: { t: number; count: number; week: number; dow: number }[];
 }
 
-/** A contribution-style calendar: one square per day, a column per week, a row per weekday. */
+/** Every day of the chat, one strip a year: weeks across, Monday to Sunday down. */
 export const Calendar: React.FC<{ daily: DailyPoint[] }> = ({ daily }) => {
-  const [ref, seen] = useInView<HTMLDivElement>();
-  const [hover, setHover] = useState<{ iso: string; count: number } | null>(null);
-
-  const { weeks, max, years } = useMemo(() => {
-    const counts = new Map(daily.map((d) => [d.date, d.count]));
+  const series = useMemo(() => seriesOf(daily), [daily]);
+  const { years, max } = useMemo(() => {
+    const counts = new Map(daily.map((d) => [toUtc(d.date), d.count]));
     const first = toUtc(daily[0].date);
     const last = toUtc(daily[daily.length - 1].date);
-    // Start on the Monday on or before the first day.
-    const firstDow = (new Date(first).getUTCDay() + 6) % 7;
-    const start = first - firstDow * DAY;
-    const weeks: Week[] = [];
-    let lastMonth = -1;
-    for (let w = start; w <= last; w += 7 * DAY) {
-      const days = Array.from({ length: 7 }, (_, i) => {
-        const ms = w + i * DAY;
-        const iso = toIso(ms);
-        const inRange = ms >= first && ms <= last;
-        return { iso, count: inRange ? counts.get(iso) ?? 0 : null };
-      });
-      const month = new Date(w).getUTCMonth();
-      const week: Week = { start: w, days };
-      if (month !== lastMonth) {
-        week.monthLabel = MONTHS[month];
-        lastMonth = month;
+    const years: Year[] = [];
+    for (let y = new Date(first).getUTCFullYear(); y <= new Date(last).getUTCFullYear(); y++) {
+      const jan1 = Date.UTC(y, 0, 1);
+      const dec31 = Date.UTC(y, 11, 31);
+      const origin = jan1 - ((new Date(jan1).getUTCDay() + 6) % 7) * DAY;
+      const days: Year['days'] = [];
+      for (let t = Math.max(first, jan1); t <= Math.min(last, dec31); t += DAY) {
+        const k = Math.round((t - origin) / DAY);
+        days.push({ t, count: counts.get(t) ?? 0, week: Math.floor(k / 7), dow: k % 7 });
       }
-      weeks.push(week);
+      years.push({ year: y, origin, weeks: Math.floor((dec31 - origin) / DAY / 7) + 1, days });
     }
-    const max = Math.max(...daily.map((d) => d.count), 1);
-    const years = new Set(daily.map((d) => d.date.slice(0, 4))).size;
-    return { weeks, max, years };
+    return { years, max: Math.max(...daily.map((d) => d.count), 1) };
   }, [daily]);
 
-  const cell = 'h-[9px] w-[9px] sm:h-[11px] sm:w-[11px] rounded-[2.5px]';
+  // One reading for the whole calendar, so it can be stepped from year to year. It starts on the busiest day.
+  const all = useMemo(() => years.flatMap((y) => y.days), [years]);
+  const busiest = useMemo(() => all.reduce((b, d, i) => (d.count > all[b].count ? i : b), 0), [all]);
+  const [picked, setPicked] = useState<number | null>(null);
+  const at = Math.min(picked ?? busiest, all.length - 1);
+  const day = all[at];
+  const said = (d: Year['days'][number]) => (d.count ? plural(d.count, 'message') : 'No messages');
+
+  // The seven days around it, large enough to tap.
+  const monday = day.t - ((new Date(day.t).getUTCDay() + 6) % 7) * DAY;
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const k = Math.round((monday + i * DAY - all[0].t) / DAY);
+    return { t: monday + i * DAY, k, d: all[k] as Year['days'][number] | undefined };
+  });
 
   return (
-    <div ref={ref}>
-      <div className="overflow-x-auto pb-2 -mx-1 px-1">
-        <div
-          role="img"
-          aria-label={`Calendar of messages per day across ${years} ${years === 1 ? 'year' : 'years'}.`}
-          className="inline-flex flex-col gap-[3px]"
-          onMouseLeave={() => setHover(null)}
-        >
-          <div className="flex gap-[3px] text-[10px] text-muted h-3 leading-3">
-            {weeks.map((w) => (
-              <div key={w.start} className={`${cell} relative`}>
-                {w.monthLabel && <span className="absolute left-0 whitespace-nowrap">{w.monthLabel}</span>}
+    <div>
+      <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-x-10 gap-y-5">
+        <Stepper unit="day" atStart={at === 0} atEnd={at === all.length - 1} onStep={(by) => setPicked(at + by)}>
+          <span className="block font-medium">{longDate(day.t)}</span>
+          <span className="block text-muted">
+            {said(day)}
+            {day.count === max && (series && series.peaks > 1 ? `, one of the ${series.peaks} busiest days` : ', the busiest day')}
+          </span>
+        </Stepper>
+        <div role="group" aria-label="That week" className="grid grid-cols-7 gap-1 md:w-[26rem]">
+          {week.map(({ t, k, d }, i) => (
+            <button
+              key={t}
+              disabled={!d}
+              aria-pressed={k === at}
+              aria-label={d ? `${longDate(t)}, ${said(d)}` : undefined}
+              onClick={() => setPicked(k)}
+              className={`week-day ${d && d.count && deep(d.count, max) > 4 ? 'is-deep' : ''}`}
+              style={{ backgroundColor: k === at ? undefined : d ? tint(d.count, max) : 'transparent' }}
+            >
+              <span className="block text-xs">{DAY_NAMES[i]}</span>
+              <span className="water block text-lg leading-none mt-0.5">{d ? d.count.toLocaleString() : ''}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className={`grid gap-x-12 gap-y-6 ${years.length > 1 ? 'lg:grid-cols-2' : ''}`}>
+        {years.map((y) => {
+          const first = Math.round((y.days[0].t - all[0].t) / DAY);
+          return (
+            <div key={y.year}>
+              <p className="water text-xl leading-none mb-2">{y.year}</p>
+              <div className="relative">
+                <svg
+                  viewBox={`0 0 ${y.weeks * 10} 70`}
+                  className="block w-full h-auto"
+                  role="img"
+                  aria-label={`Messages a day in ${y.year}: ${y.days.filter((d) => d.count).length} of ${y.days.length} days had messages.`}
+                >
+                  {y.days.map((d, i) => (
+                    <rect
+                      key={d.t}
+                      x={d.week * 10 + 0.5}
+                      y={d.dow * 10 + 0.5}
+                      width={9}
+                      height={9}
+                      fill={first + i === at ? 'rgb(var(--accent))' : tint(d.count, max)}
+                    />
+                  ))}
+                </svg>
+                <ScrubArea
+                  count={y.days.length}
+                  index={at >= first && at < first + y.days.length ? at - first : null}
+                  home={0}
+                  keep
+                  onIndex={(i) => i !== null && setPicked(first + i)}
+                  pick={(x, v) => {
+                    const t = y.origin + (Math.floor(x * y.weeks) * 7 + Math.min(6, Math.floor(v * 7))) * DAY;
+                    const i = Math.round((t - y.days[0].t) / DAY);
+                    return i < 0 || i >= y.days.length ? null : i;
+                  }}
+                  say={(i) => `${longDate(y.days[i].t)}, ${said(y.days[i])}`}
+                  label={`Read a day in ${y.year}`}
+                />
               </div>
-            ))}
-          </div>
-          {Array.from({ length: 7 }, (_, dow) => (
-            <div key={dow} className="flex gap-[3px]">
-              {weeks.map((w, wi) => {
-                const d = w.days[dow];
-                if (d.count === null) return <div key={w.start} className={cell} />;
-                const t = d.count / max;
-                const alpha = d.count === 0 ? 0.06 : 0.15 + Math.pow(t, 0.55) * 0.85;
-                return (
-                  <div
-                    key={w.start}
-                    onMouseEnter={() => setHover({ iso: d.iso, count: d.count! })}
-                    title={`${formatDate(d.iso)} · ${d.count.toLocaleString()} messages`}
-                    className={`${cell}`}
-                    style={{
-                      backgroundColor: d.count === 0 ? `rgb(var(--ink) / ${alpha})` : `rgb(var(--p1) / ${alpha})`,
-                      opacity: seen ? 1 : 0,
-                      transition: `opacity 500ms cubic-bezier(0.32,0.72,0,1) ${Math.min(wi * 8, 1200)}ms`,
-                    }}
-                  />
-                );
-              })}
+              <div aria-hidden="true" className="relative h-4 mt-1.5 text-xs text-muted">
+                {[0, 2, 4, 6, 8, 10].map((m) => (
+                  <span key={m} className="absolute" style={{ left: `${((Date.UTC(y.year, m, 1) - y.origin) / DAY / 7 / y.weeks) * 100}%` }}>
+                    {monthName(m)}
+                  </span>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
-      <div className="mt-2 flex items-center justify-between gap-4 text-sm text-muted">
-        <p className="min-h-[1.5rem]" aria-live="polite">
-          {hover ? (
-            <>
-              <span className="text-ink font-medium">{formatDate(hover.iso)}</span>:{' '}
-              <span className="text-ink font-medium">{hover.count.toLocaleString()}</span> messages
-            </>
-          ) : (
-            <>Each square is a day. Hover to see the count.</>
-          )}
-        </p>
-        <div aria-hidden="true" className="flex items-center gap-1 text-xs shrink-0">
-          Less
-          {[0.06, 0.3, 0.55, 0.8, 1].map((a) => (
-            <span key={a} className={cell} style={{ backgroundColor: `rgb(var(--p1) / ${a})` }} />
-          ))}
-          More
-        </div>
-      </div>
+      {series && <DayTable caption="Messages a day, week by week" series={series} />}
+      <p aria-hidden="true" className="mt-5 flex items-center gap-1 text-sm text-muted">
+        <span className="mr-1">Quiet</span>
+        {[0, 0.02, 0.2, 0.4, 0.65, 1].map((v) => (
+          <span key={v} className="w-3 h-3" style={{ backgroundColor: tint(v, 1) }} />
+        ))}
+        <span className="ml-1">Busy</span>
+      </p>
     </div>
   );
 };

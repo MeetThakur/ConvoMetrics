@@ -6,7 +6,7 @@ from typing import Any, Dict, List
 
 import pandas as pd
 
-from .parsers import COMBINED_STOPWORDS
+from .parsers import COMBINED_STOPWORDS, say_date
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
@@ -172,7 +172,7 @@ def vocabulary(df: pd.DataFrame, text: pd.Series) -> Dict[str, Any]:
                 {
                     "chars": int(own_longest["char_count"]),
                     "words": int(own_longest["word_count"]),
-                    "date": own_longest["timestamp"].strftime("%b %d, %Y"),
+                    "date": say_date(own_longest["timestamp"]),
                     "preview": str(own_longest["message"])[:160],
                 }
                 if own_longest is not None and int(own_longest["char_count"]) > 0
@@ -188,7 +188,7 @@ def vocabulary(df: pd.DataFrame, text: pd.Series) -> Dict[str, Any]:
                 "sender": str(longest["sender"]),
                 "chars": int(longest["char_count"]),
                 "words": int(longest["word_count"]),
-                "date": longest["timestamp"].strftime("%b %d, %Y"),
+                "date": say_date(longest["timestamp"]),
                 "preview": str(longest["message"])[:160],
             }
             if longest is not None and int(longest["char_count"]) > 0
@@ -247,7 +247,7 @@ def streaks(df: pd.DataFrame, min_days: int = 7) -> Dict[str, Any]:
     return {
         "count_over_week": int((runs["size"] >= min_days).sum()),
         "top": [
-            {"days": int(r["size"]), "start": r["min"].strftime("%b %d, %Y"), "end": r["max"].strftime("%b %d, %Y")}
+            {"days": int(r["size"]), "start": say_date(r["min"]), "end": say_date(r["max"])}
             for _, r in runs.head(5).iterrows()
         ],
     }

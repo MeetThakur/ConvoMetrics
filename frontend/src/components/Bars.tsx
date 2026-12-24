@@ -10,30 +10,31 @@ export interface BarItem {
   display?: string;
 }
 
-/** Plain horizontal bars: label, bar scaled to the largest value, number. Bars grow in when first seen. */
+/** Level bars: the name and its figure on one line, the bar under them. Reads the same at any width. */
 export const Bars: React.FC<{ items: BarItem[]; suffix?: string }> = ({ items, suffix = '' }) => {
   const max = Math.max(...items.map((i) => i.value), 1);
   const [ref, seen] = useInView<HTMLUListElement>();
   return (
-    <ul ref={ref} className={`space-y-3 ${seen ? 'is-in' : ''}`}>
+    <ul ref={ref} className={`space-y-4 ${seen ? 'is-in' : ''}`}>
       {items.map((item, i) => (
-        <li key={item.label} className="grid grid-cols-[minmax(5rem,9rem)_1fr_auto] items-center gap-3 text-sm">
-          <span className="truncate">{item.label}</span>
-          <span className="h-2.5 rounded-full bg-ink/[0.06] overflow-hidden">
-            <span
-              className="block h-full rounded-full grow-x"
+        <li key={i}>
+          <div className="flex items-baseline gap-4">
+            <span className={`[overflow-wrap:anywhere] ${item.detail ? 'shrink-0 max-w-[50%]' : 'min-w-0'}`}>{item.label}</span>
+            {item.detail && <span className="ml-auto text-sm text-muted text-right">{item.detail}</span>}
+            <span className={`water text-xl leading-none whitespace-nowrap ${item.detail ? '' : 'ml-auto'}`}>
+              {item.display ?? `${item.value.toLocaleString()}${suffix}`}
+            </span>
+          </div>
+          <div className="mt-1.5 h-2 bg-d1/70">
+            <div
+              className="h-full grow-x"
               style={{
                 width: `${(item.value / max) * 100}%`,
-                backgroundColor: item.color ?? 'rgb(var(--p1))',
-                transitionDelay: `${i * 50}ms`,
+                backgroundColor: item.color ?? 'rgb(var(--d5))',
+                transitionDelay: `${Math.min(i, 10) * 45}ms`,
               }}
             />
-          </span>
-          <span className="num text-right whitespace-nowrap">
-            {item.display ?? item.value.toLocaleString()}
-            {item.display ? '' : suffix}
-            {item.detail && <span className="text-muted"> {item.detail}</span>}
-          </span>
+          </div>
         </li>
       ))}
     </ul>

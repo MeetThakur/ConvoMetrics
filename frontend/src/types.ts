@@ -88,6 +88,8 @@ export interface EmojisData {
 }
 
 export interface ChatAnalytics {
+  /** The group's name, when the export's file name carries it. Added in the browser, never by the engine. */
+  title?: string;
   platform: string;
   wrapped: WrappedData;
   overview: OverviewData;

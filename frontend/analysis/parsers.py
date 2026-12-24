@@ -34,6 +34,11 @@ EMOJI_RUN_RE = re.compile(r"[0-9#*\u0080-\U0010FFFF]+")
 DELETED_RE = re.compile(r"^(?:this message was deleted|you deleted this message)\.?$", re.IGNORECASE)
 
 
+def say_date(when) -> str:
+    """A date as people write it: 5 Mar 2024."""
+    return f"{when.day} {when:%b} {when.year}"
+
+
 def parse_telegram(file_bytes: bytes) -> pd.DataFrame:
     """Parse Telegram JSON export in-memory without disk storage."""
     data = json.loads(file_bytes.decode("utf-8", errors="replace"))

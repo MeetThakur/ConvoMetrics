@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 import pandas as pd
 
 from . import signals
+from .parsers import say_date
 
 SESSION_GAP = pd.Timedelta(hours=1)   # quiet time that ends a conversation
 REPLY_CUTOFF = pd.Timedelta(hours=6)  # slower than this is a new conversation, not a reply
@@ -56,14 +57,14 @@ def _conversations(df: pd.DataFrame, gap: pd.Series) -> Dict[str, Any]:
     if gap.notna().any():
         idx = gap.idxmax()
         silence_days = round(gap[idx].total_seconds() / 86400, 1)
-        silence_end = df["timestamp"][idx].strftime("%b %d, %Y")
+        silence_end = say_date(df["timestamp"][idx])
 
     return {
         "total": int(len(sessions)),
         "avg_minutes": round(float(multi["minutes"].mean()), 1) if len(multi) else 0.0,
         "longest": [
             {
-                "date": row["min"].strftime("%b %d, %Y"),
+                "date": say_date(row["min"]),
                 "minutes": round(float(row["minutes"])),
                 "messages": int(row["size"]),
             }
@@ -78,7 +79,7 @@ def _double_texting(df: pd.DataFrame) -> List[Dict[str, Any]]:
     runs = df.groupby(run_id).agg(sender=("sender", "first"), length=("sender", "size"), when=("timestamp", "first"))
     best = runs.loc[runs.groupby("sender")["length"].idxmax()].sort_values("length", ascending=False)
     return [
-        {"name": str(r["sender"]), "run": int(r["length"]), "date": r["when"].strftime("%b %d, %Y")}
+        {"name": str(r["sender"]), "run": int(r["length"]), "date": say_date(r["when"])}
         for _, r in best.iterrows()
     ]
 
@@ -198,7 +199,7 @@ def _chain_summaries(df: pd.DataFrame, link: pd.Series, top_n: int) -> List[Dict
         start, end = part["timestamp"].iloc[0], part["timestamp"].iloc[-1]
         out.append({
             "messages": int(row["size"]),
-            "date": start.strftime("%b %d, %Y"),
+            "date": say_date(start),
             "time": start.strftime("%H:%M"),
             "minutes": round((end - start).total_seconds() / 60, 1),
             "people": [str(n) for n in part["sender"].value_counts().index],
@@ -252,7 +253,7 @@ def _busiest_days(df: pd.DataFrame, top_n: int = 10) -> List[Dict[str, Any]]:
 
     return [
         {
-            "date": pd.to_datetime(r["date"]).strftime("%b %d, %Y"),
+            "date": say_date(pd.to_datetime(r["date"])),
             "count": int(r["count"]),
             "top_sender": leader(r["date"]),
         }
@@ -291,7 +292,7 @@ def _milestones(df: pd.DataFrame) -> Dict[str, Any]:
     messages = [
         {
             "number": n,
-            "date": df["timestamp"].iloc[n - 1].strftime("%b %d, %Y"),
+            "date": say_date(df["timestamp"].iloc[n - 1]),
             "sender": str(df["sender"].iloc[n - 1]),
         }
         for n in MILESTONES
