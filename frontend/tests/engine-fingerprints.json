@@ -1,15 +1,15 @@
 {
-  "_about": "sha256 of the engine output for each case in tests/engine-harness.mjs. Recorded from the engine at commit ab19626 (before the speed work) and matched by every later version. If an intended change alters the output, check the new output by hand, then run: node tests/engine.test.mjs --update",
+  "_about": "sha256 of the engine output for each case in tests/engine-harness.mjs. If an intended change alters the output, compare it with the old output by hand, then run: node tests/engine.test.mjs --update",
   "cases": {
-    "sample": "42545c21c2771091de24e1465cf3f24093db0ece4a2a6dac9a3debb4c72f3df1",
-    "sample 2024": "d5ab09a08664f38fdbed9f2573648dc644653632e3befe4012208384f6127005",
-    "whatsapp-us.txt": "01f960936576a50d100392326d41c7c8065a67288f635cf060574f47cff3a20b",
-    "whatsapp-us.txt 2022 H1": "77a693d35571607fe5d5c3ab145da741ee1abc717490d25f00dafe0b054c5c39",
-    "whatsapp-eu.txt": "6a9bb5e93d2b22b0338ff8fd97372f35563d7a29d20f9a9c863135b385e9c06e",
-    "whatsapp-eu.txt 2022 H1": "874151913f84a43388f9231f033bc91f937b6950d4d05a2f4c170509b07fabfc",
-    "result.json": "f2ba3f62b99e067e249fb166f8809cda3e8ef4e2cfea91bc73ab50a5ad4be2b1",
-    "result.json 2022 H1": "e947a046b2273d984eba649cbc9b6c1f7d7578340e12a1c4bd460c9e7902a6f7",
-    "whatsapp-50k.txt": "b52498d2020fb38735c8be42a5a6cfac221dec54b9d976769fae98b465e7c504",
-    "whatsapp-50k.txt 2022 H1": "729a88771f0360f2a5f5294a7ede44b84284f36c529bc748143478a2373c259b"
+    "sample": "90fbefc418d7743ce4001b5897155c125116d561f5927c3c856f94d567429c9b",
+    "sample 2024": "144e68dc957e9f65230f51dce32df0556c52e850725f33e8e6def38e7cf28490",
+    "whatsapp-us.txt": "97f1f1430adfe11516bac8118b7b49c8020f5e737173c457379ed244f7339f35",
+    "whatsapp-us.txt 2022 H1": "0fdbc1e9c102405a008600d5d819c04d7bb2ee95c2353e68baebebbf7d45f8e0",
+    "whatsapp-eu.txt": "2a45b5920a33d3bd0c83db6d99abd2c8a12b4405e43ae0ed496e83083c5a1782",
+    "whatsapp-eu.txt 2022 H1": "af42c678c49e6c4a9581bf74849e41e1112c7936c9b6d218c0e28ce9c9ab9658",
+    "result.json": "84267a709a778401d43c5a95ce4f59acd91f4d6ac4573dacb0cebfbc7a9e99f2",
+    "result.json 2022 H1": "ce23fa6d2ce793915f9f1e1c6b01645fdd592a88d1763422009a18d95e1c8718",
+    "whatsapp-50k.txt": "617a05efb97dc80cc557d0f15eba0491171697748ff2f52933cf8970d6109fc9",
+    "whatsapp-50k.txt 2022 H1": "43a3571996cfebc5fcd7de713c64cdd645fd58eae24755ba56cc88b720fe9071"
   }
 }

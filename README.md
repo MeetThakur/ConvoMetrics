@@ -1,71 +1,87 @@
 # ConvoMetrics
 
-**ConvoMetrics** turns a WhatsApp or Telegram export into a report on your chat: when you talk, who starts, how fast replies come and the words you lean on. It draws the chat as a tide that rises on busy days and falls when nobody writes.
+ConvoMetrics turns a WhatsApp or Telegram export into a report on your chat: who writes most, who starts, how fast replies come, when you talk and the words you lean on.
 
-It is a static site. The analysis is Python, running in the browser through Pyodide, so the chat and the results never leave your device.
+It runs entirely in your browser. There is no server, no account and no upload, so the chat never leaves your device.
 
-**Try it:** [convometricsapp.vercel.app](https://convometricsapp.vercel.app/)
+**Try it:** [convometricsapp.vercel.app](https://convometricsapp.vercel.app/). There is a sample chat if you don't have an export to hand.
 
-![The start screen: the sample chat's messages per day drawn as a tide, with high and low water marked](docs/images/start.jpg)
+![The start page, with the sample chat's report under the headline](docs/images/start.jpg)
 
-| The moments | The report |
+| Overview | Activity |
 | --- | --- |
-| ![Full-screen story moments: busiest day, longest silence, busiest hour](docs/images/moments.jpg) | ![The report on desktop: the chat's tide, its longest silence and its busiest day](docs/images/report.jpg) |
+| ![The overview: 13,350 messages, a bar for every month in two colours, and what stands out](docs/images/report.jpg) | ![The activity page: days with messages, the longest streak, and every day of two years on a calendar](docs/images/activity.jpg) |
+| **Replies** | **Story** |
+| ![The replies page: the usual time to reply, the longest silence, and who replies faster](docs/images/replies.jpg) | ![The story page: twelve cards, one figure on each](docs/images/story.jpg) |
 
-Every picture here shows the built-in sample chat between two made-up people. The [24-second launch video](docs/media/convometrics-launch.mp4) shows an earlier design.
+On a phone:
 
----
+| Overview | Words | People, in dark colours |
+| --- | --- | --- |
+| ![The overview on a phone](docs/images/phone-overview.jpg) | ![The words page on a phone, with a search for any word](docs/images/phone-words.jpg) | ![The people page on a phone in dark colours: Sam 51.2%, Alex 48.8%](docs/images/phone-people.jpg) |
 
-## Privacy & Architecture Guarantee
+All the pictures show the sample chat, between two made-up people.
 
-- **On-device analysis.** The browser reads and decompresses your export, calculates analytics, and builds the word-search index locally.
-- **In-memory sessions.** Starting a new file or closing the page releases the selected file, calculated results, and analysis worker. Downloads and clipboard actions happen when you choose them.
-- **Static assets.** The Python runtime and packages load from the same origin as the app. The start screen begins loading them in the background once the page is idle (skipped when the browser asks to save data), so the first file opens faster.
-- **Works offline.** A service worker keeps the app's files and the Python runtime in the browser's cache after the first visit, so later visits open faster and work with no connection. It caches only the app's own files; chat exports are read from disk and never stored.
+## Getting your chat
 
----
+**WhatsApp**, on your phone:
 
-## Key Features
+1. Open the chat and tap the contact or group name.
+2. Choose **Export chat**, then **Without media**.
+3. Save it to your files, then open the `.txt` or `.zip` in ConvoMetrics.
 
-**Input**
-- WhatsApp `.txt`, Telegram `result.json`, or a `.zip` of either (unzipped in memory, no need to extract first).
-- File type and size checks, with a 50 MB limit for the file and the chat export inside a ZIP.
-- A date filter: all time, one calendar year, or any custom range, re-analysed from the same file.
-- A built-in sample chat to try the app without an export.
+**Telegram**, on a computer (the phone app can't export):
 
-**The moments**
+1. Open the chat in Telegram Desktop.
+2. Open the three-dot menu, choose **Export chat history** and untick the media.
+3. Set the format to **Machine-readable JSON**, then open `result.json` in ConvoMetrics.
 
-A new chat opens on its biggest readings, one full screen each: the whole tide, high water (busiest day), low water (longest silence), who carries the chat, the busiest hour, the longest streak, the top word, the top emoji and the first message. Step with a tap, a swipe or the arrow keys, save any of them as a 1080×1920 picture, or skip straight to the report.
+Files can be up to 50 MB, zipped or not. A `.zip` doesn't need unpacking first.
 
-**The report**
+## What's in the report
 
-| Chapter | What is in it |
+| Page | What it shows |
 | --- | --- |
-| The tides (days) | Messages a day, busiest day, longest silence and streak, every day of each year with the week around it; milestones, other streaks and yearly totals |
-| Currents (people) | Each person's messages over time, who starts, who has the last word, usual reply time, titles such as Night Owl; reply bands, long conversations, rallies, double-texting |
-| The tide clock (hours) | A 24-hour dial, each person's own day, the whole week hour by hour; weekdays, months, parts of the day |
-| Your words | Most used words, a search for any word, signature words, emoji; writing habits, vocabulary, repeated messages |
-| Photos and links | Photos, videos, stickers, links by person and site, deleted messages |
-| Share it | The card, names, downloads |
+| Overview | The total, every month in one chart, and what stands out |
+| People | Each person's share, how they compare, who wrote when, everyone's totals, and titles such as Night Owl |
+| Activity | Every day on a calendar, the week hour by hour, busiest days, streaks, milestones and years |
+| Replies | How long each person takes to answer, who starts and who ends, the longest conversations and the fastest back-and-forth |
+| Words | The most used words, words only one person says, laughter, repeated messages, and a search for any word |
+| Emoji | The favourites, for the chat and for each person |
+| Links and media | Who sends photos, videos, stickers and links, and which sites the links go to |
+| Save and share | A picture of the whole chat, and the downloads |
+| Story | The best of it on up to twelve full-screen cards, to play, step through or save as pictures |
 
-**Sharing and privacy**
-- **Hide names** swaps every name for Person A, Person B and so on, in the report, the pictures and the downloads, including inside quoted messages. Nicknames and other details people write can still identify them.
-- **Rename people**, useful when WhatsApp shows phone numbers.
-- **The card** is a 1080×1350 picture of the whole chat in three colours. Names stay off it until you switch them on.
-- **Downloads:** all stats as JSON, a people table as CSV, or messages per day as CSV. They follow what is on screen.
+You can count the whole chat, one year, or any two dates.
 
-**Interface**
-- A day chart and a night chart. It follows your system theme until you choose.
-- Built for phones first. Any chart can be read by touch, mouse or arrow keys, and has its figures as a table for screen readers.
-- Motion respects the reduced-motion setting.
-- In groups, the top five people get their own colour and the rest are gathered as Others. WhatsApp groups take their name from the export's file name.
-- Source Serif 4 and Schibsted Grotesk, bundled with the app.
+**Play it back** on the overview runs through the chat month by month, with a note for each person. The sounds are made on your device and can be turned off from any page.
 
----
+**Hide names** changes everyone to Person A, Person B and so on, in the report, the pictures and the downloads, including inside quoted messages. Nicknames and other details in the messages can still give people away, so look before you share. You can also rename people, which helps when WhatsApp shows phone numbers.
 
-## Local development
+**Downloads** are all the figures as JSON, a table of people as CSV, or messages per day as CSV.
 
-Use Node.js 22 or newer.
+It works on phones and computers, in light and dark, by touch, mouse or keyboard. Charts have their figures as tables for screen readers, and movement stops if your system asks for less of it.
+
+## How things are counted
+
+- A **conversation** ends after an hour of quiet. The next message starts a new one.
+- A **reply** is a message from someone other than the last person to write. Gaps over six hours are left out.
+- The **usual** reply time is the median, so a few very slow answers don't move it.
+- Many WhatsApp exports have no seconds. Replies with the same timestamp as the message before are counted apart, because their exact timing is unknown.
+- **Fast back-and-forth** means at least four messages, with no gap over five minutes.
+- A **title** needs one clear winner. If two people tie, nobody gets it.
+- Common filler words in English and Hinglish are left out of the most used words. In other languages, filler words will show up there.
+
+## Privacy
+
+- Your export is opened, unzipped and counted in the browser tab. The browser is told to connect only to the site the app came from, and a test fails if the app requests anything beyond its own files.
+- Nothing about the chat is stored. Close the tab or open another file and it is gone.
+- The app's own files are cached after the first visit (about 15 MB), so it opens faster and works offline.
+- Your settings for sound and colours are kept in the browser.
+
+## Running it yourself
+
+You need Node.js 22 or newer.
 
 ```bash
 cd frontend
@@ -73,56 +89,48 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`. The dev and build scripts prepare pinned WebAssembly assets and check package checksums.
+Then open `http://localhost:5173`. The first run fetches the pinned Python packages and checks them against their checksums.
 
-Run `npm test` for everything: `npm run test:engine` checks the engine's output and speed under Pyodide against recorded fingerprints, and `npm run test:browser` (after `npx playwright install chromium`) checks privacy, offline use and the phone layout in Chromium. After changing the sample chat or the engine's output, run `npm run sample` to refresh the start screen's previews.
+The engine is Python (pandas), run in a web worker by [Pyodide](https://pyodide.org). The interface is React, Vite and Tailwind CSS, with charts drawn in SVG and canvas.
 
-## Deployment
+| Folder | What's there |
+| --- | --- |
+| `frontend/analysis/` | The engine: reading exports and counting |
+| `frontend/src/components/pages/` | One file for each page of the report |
+| `frontend/src/components/charts/` | The charts |
+| `frontend/src/components/story/` | The story cards and their viewer |
+| `frontend/src/lib/` | Sound, motion, names, dates, downloads and the worker |
+| `frontend/tests/` | Engine and browser tests |
 
-Build with `npm run build` from `frontend/` and serve the entire `dist/` directory on a static host. The [Vercel project](https://convometricsapp.vercel.app) uses `frontend/` as its root.
+`PRODUCT.md` says what the app is for, and `DESIGN.md` how it should look, move and sound.
 
-The Docker image serves the same static site.
+### Tests
+
+```bash
+npx playwright install chromium   # once
+npm test
+```
+
+- `npm run test:engine` compares the engine's output with recorded results, and checks its speed.
+- `npm run test:browser` builds the app and uses it in Chromium: privacy, offline use, hidden names, phones, big groups, sound and reduced motion.
+
+If you change what the engine puts out, compare the old and new output by hand, then run `node tests/engine.test.mjs --update` and `npm run sample`. The second one refreshes the sample on the start page.
+
+### Hosting
+
+`npm run build` makes a static site in `frontend/dist/`. Any static host will do. On Vercel, set the project's root to `frontend/`. With Docker:
 
 ```bash
 docker build -t convometrics .
 docker run --rm -p 8000:80 convometrics
 ```
 
----
+Then open `http://localhost:8000`.
 
-## How to Export Your Chats
+## Credits
 
-### Telegram (Desktop)
-1. Open the Telegram Desktop app.
-2. Open the desired chat.
-3. Click the three dots (top-right corner) and select **Export chat history**.
-4. Uncheck media files to keep export file lightweight.
-5. Under "Format", select **Machine-readable JSON** (`result.json`).
-6. Open the file in ConvoMetrics.
+The type is [Onest](https://fonts.google.com/specimen/Onest), bundled with the app. The English filler words come from the NLTK stopwords corpus.
 
-### WhatsApp (Mobile)
-1. Open WhatsApp on your phone and open the chat you wish to analyze.
-2. Tap the contact or group name at the top.
-3. Scroll down and tap **Export Chat**.
-4. Choose **Without Media** (creates a `.txt` file).
-5. Open the `.txt` or `.zip` in ConvoMetrics on your device.
+The [launch video](docs/media/convometrics-launch.mp4) shows an earlier design. Its music is "Happy Beats / Business Moves, Vol. 12" by ende.app, its interface sounds are from Kenney (CC0), and its type is Fraunces and Instrument Sans (SIL Open Font License). It was made with HyperFrames and GSAP.
 
----
-
-## Tech Stack
-- **Browser analysis:** Pyodide, pandas, Emoji, and the English stopword list from the NLTK stopwords corpus
-- **Frontend:** React 18, Vite, Tailwind CSS, Motion. The charts are drawn by hand in SVG and canvas.
-- **Deployment:** Static hosting or Nginx in Docker
-
----
-
-## Credits (launch video)
-
-- Music: "Happy Beats / Business Moves, Vol. 12" by ende.app.
-- Interface sounds: Kenney (CC0).
-- Type: Fraunces and Instrument Sans (SIL Open Font License).
-- Made with HyperFrames and GSAP.
-
----
-
-<p align="center">Made by Meet. 100% in-memory and privacy-first.</p>
+<p align="center">Made by Meet.</p>

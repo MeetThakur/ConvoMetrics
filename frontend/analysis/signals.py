@@ -6,13 +6,12 @@ from typing import Any, Dict, List
 
 import pandas as pd
 
-from .parsers import COMBINED_STOPWORDS, say_date
+from .parsers import COMBINED_STOPWORDS, quote, say_date
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 LAUGH_RE = re.compile(r"(?:\b(?:ha(?:ha)+|he(?:he)+|lo+l+|lmao+|lmfao|rofl|jaja+|xd+)\b|😂|🤣|💀)", re.IGNORECASE)
 CAPS_RE = re.compile(r"^[^a-z]*[A-Z][^a-z]*$")  # no lowercase letters at all
-WORD_RE = re.compile(r"[a-z']+")
 TOKEN_STRIP = str.maketrans("", "", "!\"#$%&()*+,-./:;<=>?@[\\]^_`{|}~")
 
 # Reply-time buckets: upper bound in minutes, label. None is "everything else under the reply cutoff".
@@ -65,7 +64,7 @@ def reply_distribution(minutes: pd.Series, senders: pd.Series) -> Dict[str, Any]
         "overall": bucketize(minutes),
         "per_sender": [
             {"name": str(name), "buckets": bucketize(vals),
-             "fastest_share": round(float(((vals > 0) & (vals < 1)).mean()) * 100, 1)}
+             "fastest_share": round(float((vals < 1).mean()) * 100, 1)}
             for name, vals in minutes.groupby(senders)
         ],
     }
@@ -173,7 +172,7 @@ def vocabulary(df: pd.DataFrame, text: pd.Series) -> Dict[str, Any]:
                     "chars": int(own_longest["char_count"]),
                     "words": int(own_longest["word_count"]),
                     "date": say_date(own_longest["timestamp"]),
-                    "preview": str(own_longest["message"])[:160],
+                    "preview": quote(own_longest["message"], 160),
                 }
                 if own_longest is not None and int(own_longest["char_count"]) > 0
                 else None
@@ -189,7 +188,7 @@ def vocabulary(df: pd.DataFrame, text: pd.Series) -> Dict[str, Any]:
                 "chars": int(longest["char_count"]),
                 "words": int(longest["word_count"]),
                 "date": say_date(longest["timestamp"]),
-                "preview": str(longest["message"])[:160],
+                "preview": quote(longest["message"], 160),
             }
             if longest is not None and int(longest["char_count"]) > 0
             else None

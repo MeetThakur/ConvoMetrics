@@ -1,3 +1,5 @@
+import { ReplyBucket } from '../types';
+
 /** 0.4 -> "under a minute", 75 -> "1 h 15 min", 3000 -> "2.1 days" */
 export function formatDuration(minutes: number): string {
   if (minutes < 1) return 'under a minute';
@@ -33,11 +35,11 @@ export const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocal
 /** A share, the same everywhere it is written: 51.52 -> "51.5%", 40 -> "40%". */
 export const pct = (n: number) => `${n.toLocaleString(undefined, { maximumFractionDigits: 1 })}%`;
 
-/** A silence measured in days: 19.6 -> "19.6 days", 0.7 -> "17 hours". */
+/** A silence measured in days: 19.58 -> "19.6 days", 0.7 -> "17 hours", 0.02 -> "29 min". */
 export function formatGap(days: number): string {
   if (days >= 2) return `${days.toLocaleString(undefined, { maximumFractionDigits: 1 })} days`;
-  const h = Math.max(1, Math.round(days * 24));
-  return `${h} ${h === 1 ? 'hour' : 'hours'}`;
+  const min = Math.max(1, Math.round(days * 1440));
+  return min < 60 ? `${min} min` : plural(Math.round(min / 60), 'hour');
 }
 
 /** 700 -> "1 year 11 months", 45 -> "6 weeks", 5 -> "5 days" */
@@ -52,26 +54,44 @@ export function formatSpan(days: number): string {
   return rest ? `${y} ${rest} ${rest === 1 ? 'month' : 'months'}` : y;
 }
 
-/** 12345 -> "12.3k", 1234567 -> "1.2M" */
-export function compact(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
-  if (n >= 10_000) return `${Math.round(n / 1000)}k`;
-  if (n >= 1_000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`;
-  return n.toLocaleString();
-}
+/** 0 -> "12 am", 22 -> "10 pm" */
+export const hourLabel = (h: number) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`;
 
-export const hourLabel = (h: number) => `${String(h).padStart(2, '0')}:00`;
+/** "1–5 min" -> "1 to 5 min" */
+export const band = (text: string) => text.replace('–', ' to ');
 
-/** The hour of the day with the most messages, and its share of all of them. */
+/**
+ * The share of replies known to come within a minute, those with the same timestamp among them. Null when the
+ * file's times have no seconds, because then one that took under a minute can look like it took a whole one.
+ */
+export const withinMinute = (bands: ReplyBucket[]) => {
+  const [same, quick] = ['Same timestamp', 'Under a minute'].map((l) => bands.find((b) => b.label === l)?.count ?? 0);
+  return quick ? ((same + quick) / bands.reduce((n, b) => n + b.count, 0)) * 100 : null;
+};
+
+/** "17:43" -> "5:43 pm" */
+export const clock = (time: string) => {
+  const [h, m] = time.split(':');
+  return `${+h % 12 || 12}:${m} ${+h < 12 ? 'am' : 'pm'}`;
+};
+
+/** The hour of the day with the most messages, its share of all of them, and whether it says anything: no tie, and enough messages. */
 export function busiestHour(hourly: { count: number }[]) {
   const counts = hourly.map((h) => h.count);
   const count = Math.max(...counts, 0);
   const total = counts.reduce((a, b) => a + b, 0);
-  return { hour: Math.max(0, counts.indexOf(count)), share: total ? (count / total) * 100 : 0 };
+  const clear = total >= 10 && counts.filter((c) => c === count).length === 1;
+  return { hour: Math.max(0, counts.indexOf(count)), count, share: total ? (count / total) * 100 : 0, clear };
 }
 
 /** Place in a list sorted from the most down. Equal values share a place. */
-export const rankOf = (values: number[], i: number) => 1 + values.filter((v) => v > values[i]).length;
+export function rankOf<T>(rows: T[], i: number, value: (row: T) => number) {
+  while (i > 0 && value(rows[i - 1]) === value(rows[i])) i--;
+  return i + 1;
+}
+
+/** What an object holds under a name. People can be called anything, "constructor" included, which every object seems to have. */
+export const own = <T,>(o: Record<string, T>, name: string): T | undefined => (Object.prototype.hasOwnProperty.call(o, name) ? o[name] : undefined);
 
 /** "19 Jul", "19 Jul and 17 Nov", "19 Jul, 17 Nov and 19 Nov". */
 export const listOf = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);

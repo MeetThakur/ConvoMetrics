@@ -53,10 +53,11 @@ def _conversations(df: pd.DataFrame, gap: pd.Series) -> Dict[str, Any]:
     multi = sessions[sessions["size"] > 1]
 
     longest = multi.nlargest(5, "minutes")
-    silence_days, silence_end = 0.0, ""
+    silence_days, silence_start, silence_end = 0.0, "", ""
     if gap.notna().any():
         idx = gap.idxmax()
-        silence_days = round(gap[idx].total_seconds() / 86400, 1)
+        silence_days = round(gap[idx].total_seconds() / 86400, 4)  # to within ten seconds, since short ones are shown in minutes
+        silence_start = say_date(df["timestamp"][idx] - gap[idx])
         silence_end = say_date(df["timestamp"][idx])
 
     return {
@@ -70,7 +71,7 @@ def _conversations(df: pd.DataFrame, gap: pd.Series) -> Dict[str, Any]:
             }
             for _, row in longest.iterrows()
         ],
-        "longest_silence": {"days": silence_days, "ended": silence_end},
+        "longest_silence": {"days": silence_days, "began": silence_start, "ended": silence_end},
     }
 
 
@@ -186,16 +187,16 @@ def _chain_summaries(df: pd.DataFrame, link: pd.Series, top_n: int) -> List[Dict
     """Longest runs of consecutive messages where `link[i]` joins message i to the one before it."""
     chain_id = (~link).cumsum().rename("chain")  # a new chain starts at every unlinked message
     sizes = chain_id.value_counts()
-    sizes = sizes[sizes >= RALLY_MIN_MESSAGES]
+    # One person talking to themselves is not an exchange.
+    voices = df["sender"].groupby(chain_id).nunique()
+    sizes = sizes[(sizes >= RALLY_MIN_MESSAGES) & (voices.reindex(sizes.index) >= 2)]
     ranked = sizes.reset_index()
     ranked.columns = ["chain", "size"]
     ranked = ranked.sort_values(["size", "chain"], ascending=[False, True])
 
     out: List[Dict[str, Any]] = []
-    for _, row in ranked.iterrows():
+    for _, row in ranked.head(top_n).iterrows():
         part = df[chain_id == row["chain"]]
-        if part["sender"].nunique() < 2:
-            continue  # one person talking to themselves is not an exchange
         start, end = part["timestamp"].iloc[0], part["timestamp"].iloc[-1]
         out.append({
             "messages": int(row["size"]),
@@ -204,8 +205,6 @@ def _chain_summaries(df: pd.DataFrame, link: pd.Series, top_n: int) -> List[Dict
             "minutes": round((end - start).total_seconds() / 60, 1),
             "people": [str(n) for n in part["sender"].value_counts().index],
         })
-        if len(out) == top_n:
-            break
     return out
 
 

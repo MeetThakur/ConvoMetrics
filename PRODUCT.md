@@ -8,7 +8,7 @@ web
 
 ## Users
 
-People curious about one of their own chats: a partner, a friend, a sibling, a family group. They open ConvoMetrics in a moment of curiosity or nostalgia ("how much do we actually talk?", "who texts first?"), read their results like a story, and share a fun result with the other person or online. The mood is closer to Spotify Wrapped than to an analytics tool. Most chats are one-to-one; group chats also occur and must work.
+People curious about one of their own chats: a partner, a friend, a sibling, a family group. They open ConvoMetrics in a moment of curiosity or nostalgia ("how much do we actually talk?", "who texts first?"), look around their results, and share a fun one with the other person or online. They want a clear, well-made app that gets to the point. Most chats are one-to-one; group chats also occur and must work.
 
 Phone first: many people export the chat on their phone and open it right there. Desktop matters too and adapts from the phone design.
 
@@ -30,11 +30,10 @@ Everything happens on the person's own device. The chat file is read and analyse
 
 ## Capabilities and Constraints
 
-- Report sections today: highlights, people (message share, share over time, who starts and ends conversations), activity (calendar, weekday by hour heatmap, weekday, hour, month, year), conversations (reply speed, longest conversations, rallies, double-texting), writing style, words (top words, signature words, repeated messages), word search, emoji, links and media, a 1080×1350 share card (PNG, copy image, copy text), and exports (JSON, people CSV, messages-per-day CSV).
+- Report pages: Overview, People, Activity, Replies, Words (with a search for any word), Emoji, Links and media, Save and share (a 1080×1350 card, JSON, two CSVs), and Story (up to twelve 1080×1920 cards). Every figure the engine produces is on one of them.
 - Fully client-side: no third-party requests at runtime; fonts and icons are bundled. Content-Security-Policy allows only same-origin connections and workers.
 - Light and dark themes; follows the system until the person chooses.
-- Stack: React 18, Vite, Tailwind CSS 3, Recharts, Pyodide in a Web Worker, deployed as static files on Vercel.
-- Undecided: whether every report section stays, merges or moves behind progressive disclosure.
+- Stack: React 18, Vite, Tailwind CSS 3, hand-drawn SVG and canvas charts, Pyodide in a Web Worker, deployed as static files on Vercel.
 
 ## Brand Commitments
 
@@ -52,10 +51,10 @@ Everything happens on the person's own device. The chat file is read and analyse
 
 1. Private by construction: the chat never leaves the device, and the interface makes that obvious without lecturing.
 2. Results in seconds: opening a file or the sample is one obvious step, on a phone as much as a desktop.
-3. A story first, a tool second: lead with the moments people remember, keep the detailed views one step away.
+3. The report first, the story last: open on the numbers, keep every page one step away, and let the story be something people choose to play.
 4. Made to be shared: every result worth sharing can become a picture, with names hidden when wanted.
 5. Honest numbers: never show a figure the data cannot support (for example, reply times only from measurable gaps).
 
 ## Accessibility & Inclusion
 
-Charts carry text summaries and data tables for screen readers; motion respects reduced-motion preferences; controls are keyboard reachable with visible focus. Keep these.
+Charts carry text summaries and data tables for screen readers; motion respects reduced-motion preferences; sound only follows an action, never carries information on its own, and can be turned off from any page; controls are keyboard reachable with visible focus. Keep these.

@@ -3,104 +3,87 @@
 @tailwind utilities;
 
 /*
- * ConvoMetrics: the Tide Table.
- * A hydrographic chart and harbour almanac. Day chart (light) and night chart (dark).
- * Depth tints step from shallows to deep water; magenta marks lights, the current day and the
- * primary action; sun yellow is kept for high water. Colours are RGB channels for Tailwind opacity.
+ * Colour in the report means a person (--p1 to --p6, checked for colour blindness on both grounds). Everything
+ * else is ink on paper: amounts run through --h1 to --h6, and the thing being read is solid ink.
  */
 :root {
-  /* Day chart */
-  --paper: 236 244 248; /* chart paper, the page ground */
-  --sheet: 247 251 253; /* a raised sheet: dialogs, the dock */
-  --surface: 222 236 244; /* first depth tint, quiet fills */
-  --ink: 11 37 64; /* deep water: text, the strongest lines */
-  --muted: 66 93 120;
-  --rule: 172 202 222; /* depth contours, hairlines */
-  --accent: 196 26 92; /* magenta light */
-  --on-accent: 255 255 255;
-  --sun: 242 183 5; /* high water */
-  --danger: 178 34 52;
-  --d1: 207 231 243; /* depth tints, shallow to deep */
-  --d2: 169 211 234;
-  --d3: 125 186 224;
-  --d4: 78 152 203;
-  --d5: 42 111 166;
-  --d6: 18 66 112;
-  --on-current: 255 255 255; /* text set on a person's colour */
-  --p1: 196 26 92;
-  --p2: 14 124 134;
-  --p3: 148 98 0;
-  --p4: 190 70 26;
-  --p5: 42 111 166;
-  --p6: 92 127 43;
+  --bg: 255 255 255;
+  --side: 246 246 244;
+  --soft: 241 241 238;
+  --ink: 20 22 26;
+  --muted: 95 100 109;
+  --line: 228 229 232;
+  --danger: 178 34 34;
+  --p1: 20 98 74;
+  --p2: 214 108 64;
+  --p3: 63 111 216;
+  --p4: 176 68 156;
+  --p5: 192 138 0;
+  --p6: 0 146 168;
+  --h0: 241 241 238;
+  --h1: 220 222 219;
+  --h2: 187 191 190;
+  --h3: 147 152 154;
+  --h4: 104 110 115;
+  --h5: 63 68 74;
+  --h6: 20 22 26;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-serif: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, serif;
-  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --row: 2.5rem; /* a line of the menu */
   color-scheme: light;
 }
-
 :root[data-theme='dark'] {
-  /* Night chart */
-  --paper: 6 24 43;
-  --sheet: 11 34 58;
-  --surface: 14 42 70;
-  --ink: 232 243 250;
-  --muted: 150 181 206;
-  --rule: 36 70 104;
-  --accent: 255 92 147;
-  --on-accent: 6 24 43;
-  --sun: 255 200 61;
-  --danger: 255 128 128;
-  --d1: 12 40 68;
-  --d2: 16 56 92;
-  --d3: 22 78 124;
-  --d4: 36 108 160;
-  --d5: 70 148 200;
-  --d6: 132 196 232;
-  --on-current: 6 24 43;
-  --p1: 255 92 147;
-  --p2: 60 198 201;
-  --p3: 255 200 61;
-  --p4: 255 138 91;
-  --p5: 125 183 255;
-  --p6: 166 211 107;
+  --bg: 19 20 22;
+  --side: 26 27 30;
+  --soft: 34 36 40;
+  --ink: 242 242 239;
+  --muted: 164 169 177;
+  --line: 48 50 56;
+  --danger: 255 138 128;
+  --p1: 42 168 115;
+  --p2: 232 116 63;
+  --p3: 90 139 240;
+  --p4: 197 102 182;
+  --p5: 185 134 8;
+  --p6: 0 163 187;
+  --h0: 30 32 35;
+  --h1: 48 51 56;
+  --h2: 74 78 84;
+  --h3: 108 113 120;
+  --h4: 146 151 157;
+  --h5: 193 196 198;
+  --h6: 242 242 239;
   color-scheme: dark;
 }
 
 @layer base {
-  #root {
-    display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
-  }
   html {
     scroll-behavior: smooth;
-    -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-paper text-ink antialiased;
-    font-family: var(--font-sans);
+    @apply bg-bg text-ink font-sans antialiased;
+    font-size: 0.9688rem;
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+    font-variant-numeric: lining-nums;
+  }
+  #root {
     min-height: 100dvh;
-    caret-color: rgb(var(--accent));
-    transition: background-color 400ms var(--ease), color 400ms var(--ease);
   }
   ::selection {
-    background: rgb(var(--accent));
-    color: rgb(var(--on-accent));
+    background: rgb(var(--ink));
+    color: rgb(var(--bg));
   }
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-  a {
-    text-underline-offset: 0.2em;
-    text-decoration-thickness: 1px;
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 2px;
+    border-radius: 6px;
   }
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
     text-wrap: balance;
   }
   p,
@@ -108,429 +91,526 @@
   dd {
     text-wrap: pretty;
   }
-  button {
-    font-style: inherit;
-  }
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: rgb(var(--rule)) transparent;
-  }
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgb(var(--rule));
-    border-radius: 10px;
-    border: 3px solid rgb(var(--paper));
-  }
-  input[type='date']::-webkit-calendar-picker-indicator {
-    opacity: 0.6;
-    cursor: pointer;
-  }
-  :root[data-theme='dark'] input[type='date']::-webkit-calendar-picker-indicator {
-    filter: invert(1);
-  }
 }
 
 @layer components {
-  /* One container: the same left and right edges for the bar, every chapter and the footer. */
-  .wrap {
-    width: 100%;
-    max-width: 76rem;
-    margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
-  @media (min-width: 768px) {
-    .wrap {
-      padding-inline: 2.5rem;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .md\:wrap {
-      width: 100%;
-      max-width: 76rem;
-      margin-inline: auto;
-      padding-inline: 2.5rem;
-    }
-  }
-
-  /* A row that scrolls off the screen's edges but starts on the page's text column. */
-  .page-row {
-    --edge: max(1.25rem, calc((100vw - 76rem) / 2 + 2.5rem));
-    padding-inline: var(--edge);
-    scroll-padding-inline: var(--edge);
-  }
-
-  /* A chapter in the shallows: clear blue by day, a lighter deep by night so it doesn't glare. */
-  .ground-shallows {
-    --paper: 158 206 233;
-    --sheet: 214 235 246;
-    --surface: 180 217 238;
-    --ink: 8 32 58;
-    --muted: 24 64 98;
-    --rule: 104 160 196;
-    --accent: 178 16 78;
-    --danger: 140 20 40;
-    --p1: 178 16 78;
-    --p2: 4 96 106;
-    --p3: 140 92 0;
-    --p4: 176 62 20;
-    --p5: 18 66 112;
-    --p6: 66 96 24;
-  }
-  :root[data-theme='dark'] .ground-shallows {
-    --paper: 14 50 84;
-    --sheet: 22 66 106;
-    --surface: 20 60 98;
-    --ink: 232 243 250;
-    --muted: 172 202 224;
-    --rule: 58 104 144;
-    --accent: 255 92 147;
-    --danger: 255 150 150;
-    --p1: 255 92 147;
-    --p2: 60 198 201;
-    --p3: 255 200 61;
-    --p4: 255 138 91;
-    --p5: 125 183 255;
-    --p6: 166 211 107;
-  }
-
-  /* Headings: upright, heavy and tight. */
-  .title {
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.98;
-  }
-  h3.title {
-    letter-spacing: -0.028em;
-    line-height: 1.12;
-  }
-  /*
-   * Water: a chart sets the sea's own names in italic serif. Here it is kept for what comes from the chat:
-   * its name, its figures, its people on the current and words someone wrote.
-   */
-  .water {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-  }
-  /* Figures. Not tabular: this face widens commas and full stops along with its digits. */
-  .num {
-    font-family: var(--font-sans);
-    font-variant-numeric: lining-nums;
-  }
-  /* Small upright type for units, column heads and sources. */
-  .legend {
-    font-size: 0.8125rem;
-    color: rgb(var(--muted));
-  }
-
-  /* Plates: the report's blocks are ruled like chart panels, not floated cards. */
-  .plate {
-    border-top: 1px solid rgb(var(--ink) / 0.85);
-    padding-top: 1rem;
-  }
-  .tile {
-    border-radius: 0.75rem;
-    background: rgb(var(--surface));
-  }
-
-  /* A picture opened over the page. */
-  .lightbox {
-    margin: auto;
-    padding: 0;
-    max-width: none;
-    max-height: none;
-    border: 0;
-    background: transparent;
-  }
-  .lightbox::backdrop {
-    background: rgb(4 16 30 / 0.86);
-  }
-
-  .word-field::-webkit-search-cancel-button {
-    display: none;
-  }
-
-  /* Buttons */
   .btn,
   .btn-solid {
-    @apply inline-flex items-center justify-center gap-2 rounded-full text-[0.9375rem] font-medium select-none;
-    min-height: 2.75rem;
-    padding: 0.5rem 1.15rem;
-    transition: transform 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease),
-      box-shadow 200ms var(--ease), border-color 200ms var(--ease);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 font-semibold whitespace-nowrap select-none;
+    min-height: 2.875rem;
+    transition: background-color 160ms, border-color 160ms, transform 160ms var(--ease);
   }
   .btn {
-    border: 1px solid rgb(var(--ink) / 0.22);
-    color: rgb(var(--ink));
-    background: rgb(var(--sheet) / 0.6);
+    border: 1px solid rgb(var(--ink) / 0.2);
   }
   .btn:hover:not(:disabled) {
-    border-color: rgb(var(--ink) / 0.55);
-    background: rgb(var(--sheet));
+    border-color: rgb(var(--ink) / 0.5);
   }
   .btn-solid {
-    background: rgb(var(--accent));
-    color: rgb(var(--on-accent));
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 18px -10px rgb(var(--accent) / 0.9);
+    background: rgb(var(--ink));
+    color: rgb(var(--bg));
   }
   .btn-solid:hover:not(:disabled) {
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 10px 24px -10px rgb(var(--accent) / 1);
-    transform: translateY(-1px);
+    background: rgb(var(--ink) / 0.86);
   }
   .btn:active:not(:disabled),
   .btn-solid:active:not(:disabled) {
-    transform: translateY(0) scale(0.98);
-    transition-duration: 80ms;
+    transform: scale(0.98);
   }
   .btn:disabled,
   .btn-solid:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
-  .btn-lg {
-    min-height: 3.25rem;
-    padding-inline: 1.05rem;
+
+  /* One choice out of a few, side by side. */
+  .seg {
+    @apply inline-flex rounded-xl bg-soft p-[3px] max-w-full;
   }
-  @media (max-width: 380px) {
-    .btn-lg {
-      padding-inline: 0.7rem;
-    }
+  .seg > * {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-[9px] px-3.5 font-medium text-muted whitespace-nowrap grow;
+    min-height: 2.125rem;
+    font-size: 0.9063rem;
+    transition: color 160ms, background-color 160ms;
   }
-  @media (min-width: 640px) {
-    .btn-lg {
-      padding-inline: 1.5rem;
-      font-size: 1rem;
-    }
+  .seg > *:hover:not(:disabled) {
+    color: rgb(var(--ink));
+  }
+  .seg > [aria-pressed='true'],
+  .seg > .is-on {
+    background: rgb(var(--bg));
+    color: rgb(var(--ink));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
+  }
+  :root[data-theme='dark'] .seg > [aria-pressed='true'],
+  :root[data-theme='dark'] .seg > .is-on {
+    background: rgb(var(--h1));
   }
 
-  /* Chips: a segmented row. */
-  .chip {
-    @apply inline-flex items-center rounded-full px-3.5 text-sm;
-    min-height: 2.25rem;
-    color: rgb(var(--muted));
-    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  .nav-link {
+    @apply flex w-full items-center gap-3 rounded-[10px] px-3 font-medium text-left;
+    min-height: var(--row);
+    color: rgb(var(--ink) / 0.74);
+    transition: background-color 140ms, color 140ms;
   }
-  .chip:hover:not(:disabled) {
+  .nav-link:hover {
+    background: rgb(var(--ink) / 0.05);
     color: rgb(var(--ink));
-    background: rgb(var(--ink) / 0.06);
   }
-  .chip[aria-pressed='true'],
-  .chip.is-active {
-    background: rgb(var(--ink));
-    color: rgb(var(--paper));
+  .nav-link[aria-current='page'],
+  .nav-pill {
+    background: rgb(var(--bg));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
   }
-  .chip:disabled {
-    opacity: 0.5;
-  }
-  .field {
-    @apply rounded-full px-3.5 text-sm;
-    min-height: 2.5rem;
-    border: 1px solid rgb(var(--ink) / 0.2);
-    background: rgb(var(--sheet));
+  .nav-link[aria-current='page'] {
     color: rgb(var(--ink));
-    transition: border-color 180ms var(--ease);
+    font-weight: 620;
   }
-  @media (pointer: coarse), (max-width: 767px) {
-    .chip,
-    .field {
-      min-height: 2.75rem;
-    }
+  :root[data-theme='dark'] .nav-link[aria-current='page'],
+  :root[data-theme='dark'] .nav-pill {
+    background: rgb(var(--h1));
   }
-  .field:hover {
-    border-color: rgb(var(--ink) / 0.45);
+  /* In the sidebar one highlight slides from page to page, so the links don't carry their own. */
+  .nav-pill {
+    @apply absolute inset-x-0 top-0 rounded-[10px];
+    height: var(--row);
+    transition: transform 340ms var(--ease);
   }
-  .field:focus {
-    outline: none;
-    border-color: rgb(var(--accent));
-    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.18);
+  .rail .nav-link {
+    position: relative;
   }
-  .field::placeholder {
-    color: rgb(var(--muted) / 0.8);
-  }
-
-  /* A checkbox drawn to match. */
-  .tick {
-    appearance: none;
-    flex: none;
-    width: 1.375rem;
-    height: 1.375rem;
-    border: 1.5px solid rgb(var(--ink) / 0.55);
-    border-radius: 5px;
-    background: rgb(var(--sheet));
-    cursor: inherit;
-    transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
-  }
-  .tick:checked {
-    border-color: rgb(var(--accent));
-    background: rgb(var(--accent)) center / 0.95rem no-repeat;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3 5 8.7l4.5-5.2'/%3E%3C/svg%3E");
-  }
-
-  /* Controls that sit on the story's water keep a solid ground of their own. */
-  .story-btn {
-    background: rgb(var(--paper));
-    border-color: rgb(var(--ink) / 0.3);
-  }
-  .story-chip,
-  .story-chip[aria-pressed='true'] {
-    color: rgb(var(--ink));
-    background: transparent;
-  }
-  /* Yellow is kept for high water, so on the magenta ground Next is a white button. */
-  [data-tone='light'] .story-next {
-    background: rgb(var(--ink));
-    color: rgb(var(--paper));
+  .rail .nav-link[aria-current='page'] {
+    background: none;
     box-shadow: none;
   }
-  .column-in {
-    transform-origin: bottom;
-    animation: column 700ms var(--ease) both;
+  :root[data-theme='dark'] .rail .nav-link[aria-current='page'] {
+    background: none;
   }
-
-  /* Chapter bar: plain words, a magenta line under the one being read. */
-  .chapter-link {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 3.25rem;
-    padding-inline: 0.4375rem;
-    color: rgb(var(--muted));
-    transition: color 180ms var(--ease);
+  .tab-mark {
+    @apply absolute left-0;
+    top: -1px;
+    width: 20%;
+    transition: transform 340ms var(--ease);
   }
-  .chapter-link::after {
+  .tab-mark::after {
     content: '';
-    position: absolute;
-    inset: auto 0.4375rem 0;
-    height: 3px;
-    background: rgb(var(--accent));
-    transform: scaleX(0);
-    transition: transform 260ms var(--ease);
-  }
-  .chapter-link:hover,
-  .chapter-link[aria-current] {
-    color: rgb(var(--ink));
-  }
-  .chapter-link[aria-current]::after {
-    transform: none;
+    display: block;
+    margin: 0 auto;
+    width: 2.25rem;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: rgb(var(--ink));
   }
 
-  /* One day of the picked week. */
-  .week-day {
-    min-height: 3.25rem;
-    border-radius: 6px;
-    color: rgb(var(--ink));
-    transition: box-shadow 160ms var(--ease);
+  .field {
+    @apply rounded-[10px] bg-bg px-3 text-ink;
+    border: 1px solid rgb(var(--ink) / 0.2);
+    min-height: 2.625rem;
   }
-  .week-day.is-deep {
-    color: rgb(var(--paper));
+  .field:hover:not(:disabled) {
+    border-color: rgb(var(--ink) / 0.45);
   }
-  .week-day:hover:not(:disabled) {
-    box-shadow: inset 0 0 0 1.5px rgb(var(--ink) / 0.6);
-  }
-  .week-day[aria-pressed='true'] {
-    color: rgb(var(--on-accent));
-    background: rgb(var(--accent));
-  }
-
-  /* Small type over the water keeps a sliver of paper behind it, as chart lettering does. */
-  .tide-label {
-    padding: 1px 4px 2px;
-    margin-inline: -4px;
-    border-radius: 3px;
+  .field::placeholder {
     color: rgb(var(--muted));
-    background: rgb(var(--paper) / 0.82);
+    opacity: 1;
+  }
+  .field:disabled {
+    opacity: 0.55;
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
   }
 
   .link {
     text-decoration: underline;
     text-decoration-color: rgb(var(--ink) / 0.3);
-    transition: text-decoration-color 180ms var(--ease), color 180ms var(--ease);
+    text-underline-offset: 0.2em;
   }
   .link:hover {
-    text-decoration-color: rgb(var(--accent));
+    text-decoration-color: currentColor;
   }
-
-  /* Bars and columns grow from the datum once in view. */
-  .grow-x {
-    transform-origin: left center;
-    transform: scaleX(0);
-    transition: transform 900ms var(--ease);
+  .wrap {
+    @apply mx-auto w-full max-w-[77.5rem] px-[1.125rem] md:px-8;
   }
-  .is-in .grow-x,
-  .grow-x.is-in {
-    transform: scaleX(1);
+  .figure {
+    font-weight: 620;
+    letter-spacing: -0.045em;
+    line-height: 1;
   }
-  .grow-y {
-    transform-origin: center bottom;
-    transform: scaleY(0);
-    transition: transform 800ms var(--ease);
+  @media (pointer: coarse) {
+    :root {
+      --row: 2.75rem;
+    }
   }
-  .is-in .grow-y {
-    transform: scaleY(1);
-  }
-
-  .fade-in {
-    animation: fade 400ms var(--ease) both;
-  }
-  .shimmer {
-    background: linear-gradient(90deg, rgb(var(--d4)) 0%, rgb(var(--d2)) 50%, rgb(var(--d4)) 100%);
-    background-size: 200% 100%;
-    animation: shimmer 1.6s linear infinite;
+  @media (pointer: coarse), (max-width: 767px) {
+    .seg > *,
+    .field {
+      min-height: 2.75rem;
+    }
+    .field {
+      font-size: 1rem; /* smaller text makes iOS zoom in */
+    }
   }
 }
 
+/* Charts draw themselves once, when they first come into view. */
+.grow-x,
+.grow-y {
+  transition: transform 700ms var(--ease);
+}
+.grow-x {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.grow-y {
+  transform: scaleY(0);
+  transform-origin: center bottom;
+}
+.is-in .grow-x,
+.is-in .grow-y {
+  transform: none;
+}
+.bar-in {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: rise 620ms var(--ease) both;
+}
+.chart-cursor {
+  transition: transform 180ms var(--ease), opacity 160ms;
+}
+/* Charts made of many small tiles are uncovered from the left, the way time runs. */
+.wipe {
+  clip-path: inset(-40px 100% -40px -40px);
+  transition: clip-path 1100ms cubic-bezier(0.5, 0, 0.15, 1);
+}
+.wipe.is-seen {
+  clip-path: inset(-40px);
+}
+
+/* Parts of a page settle into place as they are scrolled to. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms ease-out, transform 720ms var(--ease);
+}
+.reveal.is-seen {
+  opacity: 1;
+  transform: none;
+}
+
+/* The main figures: the rule is drawn, then the figure comes up from behind it. */
+.stat {
+  position: relative;
+}
+.stat::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgb(var(--ink));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 800ms var(--ease) calc(var(--i) * 70ms);
+}
+.stat .figure {
+  clip-path: inset(-0.15em -100vw -0.28em -0.2em);
+}
+.stat-figure {
+  display: inline-block;
+  transform: translateY(140%);
+  transition: transform 800ms var(--ease) calc(120ms + var(--i) * 70ms);
+}
+.stats.is-seen .stat::before,
+.stats.is-seen .stat-figure {
+  transform: none;
+}
+
+/* Digits that roll to their new places. */
+.roll {
+  position: relative;
+  display: inline-block;
+  transition: width 420ms var(--ease);
+}
+.roll-window {
+  position: absolute;
+  inset: 0 -0.06em;
+  padding: 0 0.06em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 11%, #000 88%, transparent);
+  mask-image: linear-gradient(transparent, #000 11%, #000 88%, transparent);
+}
+.roll-strip,
+.roll-strip > * {
+  display: block;
+}
+.roll-strip {
+  transition: transform 520ms var(--ease);
+}
+.is-quick .roll,
+.is-quick .roll-strip {
+  transition-duration: 110ms;
+}
+
+/* A hairline that darkens along its length under the pointer. */
+.ruled {
+  position: relative;
+}
+.ruled::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: rgb(var(--ink));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 460ms var(--ease);
+}
+@media (hover: hover) {
+  .ruled:hover::before {
+    transform: none;
+  }
+}
+
+/* The start page comes in once: words from behind their line, then the buttons, then the preview. */
+.rising {
+  display: inline-block;
+  clip-path: inset(-0.1em -0.1em -0.2em);
+}
+.rising > span {
+  display: inline-block;
+  animation: rising 900ms var(--ease) calc(var(--i) * 45ms) backwards;
+}
+.settle {
+  --drop: 14px;
+  animation: settle 900ms var(--ease) var(--after, 0ms) backwards;
+}
+.settle-far {
+  --drop: 40px;
+}
+.dealt {
+  animation: deal 720ms var(--ease) calc(80ms + var(--i) * 45ms) backwards;
+}
+
+/* The sound switch: bars, moving while something is ringing and flat when sound is off. */
+.eq rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 240ms var(--ease);
+}
+.eq.is-off rect {
+  transform: scaleY(0.16);
+}
+[data-sounding] .eq:not(.is-off) rect {
+  animation: ring 420ms ease-in-out infinite alternate;
+}
+[data-sounding] .eq:not(.is-off) rect:nth-child(2) {
+  animation-delay: -260ms;
+}
+[data-sounding] .eq:not(.is-off) rect:nth-child(3) {
+  animation-delay: -130ms;
+}
+[data-sounding] .eq:not(.is-off) rect:nth-child(4) {
+  animation-delay: -340ms;
+}
+
+/* Between the start page and the report, the preview's frame becomes the app's frame. */
+[data-glide='open'] .app-frame {
+  view-transition-name: app;
+}
+[data-glide='open']::view-transition-group(app) {
+  animation-duration: 640ms;
+  animation-timing-function: var(--ease);
+  overflow: clip;
+}
+/* The new picture fades in fast over the old one, which stays put, so the two are hardly seen together. */
+[data-glide='open']::view-transition-old(app) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+[data-glide='open']::view-transition-new(app) {
+  mix-blend-mode: normal;
+  animation: fade 130ms ease-out both;
+}
+[data-glide='open']::view-transition-old(root) {
+  animation-duration: 200ms;
+}
+[data-glide='theme']::view-transition-old(root),
+[data-glide='theme']::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+
+.page-in {
+  animation: fade 200ms ease-out both;
+}
+.fade-in {
+  animation: fade 220ms ease-out both;
+}
+.sheet-in {
+  animation: sheet 280ms var(--ease) both;
+}
+.card-in {
+  animation: card 420ms var(--ease) both;
+}
+.timer {
+  transform-origin: left;
+  animation: timer 6500ms linear both;
+}
+/* A card is 9 by 16. It takes the height that is left after the controls, or the width of the phone. */
+.viewer :focus-visible {
+  outline-color: #fff;
+}
+.viewer-stage {
+  display: flex;
+  flex-direction: column;
+  width: min(calc(100vw - 1.75rem), calc((100dvh - 11.25rem) * 0.5625));
+}
+/* On a phone a tap on the card moves along, so these are only for screen readers, and for a keyboard when it gets to them. */
+@media (max-width: 767px) {
+  .viewer-step {
+    position: absolute;
+    top: 45%;
+    z-index: 2;
+  }
+  .viewer-step:not(:focus-visible) {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .viewer-step:focus-visible {
+    background: #14161a;
+  }
+}
+/* A phone on its side: the card takes the whole height and the controls sit beside it. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .viewer-stage {
+    display: grid;
+    grid-template-columns: auto 17.5rem;
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    column-gap: 1.75rem;
+    width: auto;
+  }
+  .viewer-stage > * {
+    grid-column: 2;
+  }
+  .viewer-stage > :first-child {
+    grid-row: 2;
+  }
+  .viewer-stage > .viewer-card {
+    grid-area: 1 / 1 / -1 / 2;
+    width: calc((100dvh - 1.75rem) * 0.5625);
+  }
+}
+.sweep {
+  animation: sweep 1.3s ease-in-out infinite;
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes rising {
+  from {
+    transform: translateY(130%);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(var(--drop));
+  }
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes ring {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1.15);
+  }
+}
 @keyframes fade {
   from {
     opacity: 0;
   }
-  to {
-    opacity: 1;
-  }
 }
-@keyframes column {
+@keyframes sheet {
   from {
-    transform: scaleY(0);
+    transform: translateY(100%);
   }
 }
-@keyframes shimmer {
+@keyframes card {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.985);
+  }
+}
+@keyframes timer {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
   to {
-    background-position: -200% 0;
+    transform: translateX(250%);
   }
-}
-@keyframes blink {
-  50% {
-    opacity: 0.3;
-  }
-}
-.blink {
-  animation: blink 1.2s var(--ease) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .grow-x,
-  .grow-y {
-    transform: none !important;
-    transition: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
   }
-  .fade-in,
-  .shimmer,
-  .blink,
-  .column-in {
+  .timer {
+    animation-duration: 6500ms !important; /* only runs when asked to play */
+  }
+  .sweep {
+    animation: none !important;
+    width: 100% !important;
+  }
+  [data-sounding] .eq rect {
     animation: none !important;
   }
-  .btn,
-  .btn-solid,
-  .chip,
-  .chapter-link::after,
-  .fade-calm {
-    transition: none !important;
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .stat-figure,
+  .stat::before,
+  .grow-x,
+  .grow-y {
+    transform: none;
+  }
+  .wipe,
+  .wipe.is-seen {
+    clip-path: none;
+  }
+}
+@media print {
+  .reveal,
+  .stat-figure,
+  .stat::before,
+  .grow-x,
+  .grow-y {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .wipe {
+    clip-path: none !important;
   }
 }

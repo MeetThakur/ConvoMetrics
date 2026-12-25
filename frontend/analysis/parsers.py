@@ -1,7 +1,6 @@
 import io
 import json
 import re
-import string
 import zipfile
 from pathlib import Path
 from typing import Optional, Tuple
@@ -37,6 +36,15 @@ DELETED_RE = re.compile(r"^(?:this message was deleted|you deleted this message)
 def say_date(when) -> str:
     """A date as people write it: 5 Mar 2024."""
     return f"{when.day} {when:%b} {when.year}"
+
+
+def quote(text, most: int) -> str:
+    """The start of a message, cut between words: hiding names looks for whole ones, so none may be left in part."""
+    text = str(text)
+    if len(text) <= most:
+        return text
+    cut = max((i for i, c in enumerate(text[: most + 1]) if c.isspace()), default=0)
+    return (text[:cut] or text[:most]).rstrip(" ,.\n\t") + "…"
 
 
 def parse_telegram(file_bytes: bytes) -> pd.DataFrame:
@@ -261,6 +269,14 @@ def preprocess_messages(df: pd.DataFrame) -> pd.DataFrame:
     df.attrs["deleted"] = int(deleted.sum())
     if df.empty:
         return df
+
+    # "Others" is what a big group's charts call everyone past the fifth person.
+    senders = set(df["sender"])
+    if "Others" in senders:
+        spare = "Others (one person)"
+        while spare in senders:
+            spare += "'"
+        df["sender"] = df["sender"].replace("Others", spare)
 
     df["date"] = df["timestamp"].dt.strftime("%Y-%m-%d")
     df["hour"] = df["timestamp"].dt.hour

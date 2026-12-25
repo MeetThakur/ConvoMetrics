@@ -1,9 +1,7 @@
 export interface Award {
   title: string;
-  emoji: string;
   recipient: string;
   description: string;
-  color: string;
 }
 
 export interface WrappedData {
@@ -114,7 +112,7 @@ export interface Insights {
     total: number;
     avg_minutes: number;
     longest: { date: string; minutes: number; messages: number }[];
-    longest_silence: { days: number; ended: string };
+    longest_silence: { days: number; began: string; ended: string };
   };
   double_texting: { name: string; run: number; date: string }[];
   responsiveness: {

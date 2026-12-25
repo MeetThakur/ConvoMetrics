@@ -3,7 +3,7 @@ import string
 from typing import Any, Dict, List
 import pandas as pd
 from .insights import compute_insights
-from .parsers import COMBINED_STOPWORDS, say_date
+from .parsers import COMBINED_STOPWORDS, quote, say_date
 from .signals import balance_score
 
 
@@ -168,7 +168,7 @@ def calculate_chat_analytics(df: pd.DataFrame, platform: str) -> Dict[str, Any]:
 
     first_date_str = say_date(df["timestamp"].iloc[0])
     first_sender = str(df["sender"].iloc[0])
-    first_msg = str(df["message"].iloc[0])[:140]
+    first_msg = quote(df["message"].iloc[0], 140)
 
     # Busiest day of all time
     daily_grouped = df.groupby("date").size()

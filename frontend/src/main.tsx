@@ -1,8 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import '@fontsource-variable/source-serif-4/opsz-italic.css';
-import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/onest';
 import './index.css';
 
 // Caches the app and its analysis engine so it opens and works offline. Production builds only.
