@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/InstrumentSans-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #f5f1ea; overflow: hidden; }
+    #dr-cam { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+    #dr-cam img { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; opacity: 0; }
+    #dr-idle { opacity: 1 !important; }
+    #dr-band { position: absolute; left: 0; bottom: 0; width: 1920px; height: 210px; background: #17150f; }
+    #dr-big { position: absolute; left: 80px; top: 18px; margin: 0; font: 600 150px/1.2 "Fraunces", serif; letter-spacing: -0.02em; color: #f5f1ea; white-space: nowrap; }
+    #dr-small { position: absolute; right: 80px; top: 76px; margin: 0; font: 400 38px/1.3 "Instrument Sans", sans-serif; color: #f5f1ea; text-align: right; }
+  </style>
+  <div id="root" data-composition-id="drop" data-width="1920" data-height="1080">
+    <div id="dr-cam" data-layout-allow-overflow>
+      <img id="dr-idle" src="assets/ui/u-idle.png" alt="Upload screen" />
+      <img id="dr-p1" src="assets/ui/u-p1.png" alt="Reading 14%" />
+      <img id="dr-p2" src="assets/ui/u-p2.png" alt="Reading 48%" />
+      <img id="dr-p3" src="assets/ui/u-p3.png" alt="Reading 85%" />
+      <img id="dr-count" src="assets/ui/u-count.png" alt="Counting messages" />
+    </div>
+    <div id="dr-band">
+      <p id="dr-big">Drop in a chat.</p>
+      <p id="dr-small">WhatsApp, Telegram,<br />or a zip of either.</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // camera: the headline and dropzone at 2.2x (the real 14 px text lands at 31 px)
+    const S = 2.2, FX = 496, FY = 400;
+    gsap.set("#dr-cam", { x: 960 - FX * S, y: 540 - FY * S, scale: S });
+    // the app's own progress states, one after another
+    const seq = [["p1", 0.75], ["p2", 1.3], ["p3", 1.85], ["count", 2.4]];
+    seq.forEach(([id, t], i) => {
+      tl.set("#dr-" + id, { opacity: 1 }, t);
+      tl.set(i === 0 ? "#dr-idle" : "#dr-" + seq[i - 1][0], { opacity: 0 }, t);
+    });
+    tl.fromTo("#dr-band", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.4, ease: "power3.out" }, 0.1);
+    window.__timelines["drop"] = tl;
+  </script>
+</template>

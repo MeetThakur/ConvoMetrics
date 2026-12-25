@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #f5f1ea; overflow: hidden; }
+    #pv-cam { position: absolute; left: 0; top: 0; width: 1280px; height: 960px; transform-origin: 0 0; }
+    #pv-cam img { position: absolute; left: 0; top: 0; width: 1280px; height: 960px; }
+    #pv-b, #pv-c { opacity: 0; }
+    #pv-cursor { position: absolute; left: 0; top: 0; width: 52px; height: 72px; }
+    .pv-ring { position: absolute; left: 0; top: 0; width: 64px; height: 64px; border: 4px solid #c8401f; border-radius: 50%; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="privacy" data-width="1920" data-height="1080">
+    <div id="pv-cam" data-layout-allow-overflow>
+      <img id="pv-a" src="assets/ui/tall.png" alt="Results with names shown" />
+      <img id="pv-b" src="assets/ui/tall-hidden.png" alt="Results with names hidden" />
+      <img id="pv-c" src="assets/ui/tall-hidden-dark.png" alt="Results with names hidden, dark mode" />
+    </div>
+    <div id="pv-ring1" class="pv-ring"></div>
+    <div id="pv-ring2" class="pv-ring"></div>
+    <svg id="pv-cursor" viewBox="0 0 26 36" aria-hidden="true">
+      <path d="M2 2 L2 29 L9 23 L14 34 L19 32 L14 21 L23 21 Z" fill="#17150f" stroke="#f5f1ea" stroke-width="2.5" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const S = 1.69, FX = 640, FY = 325;
+    gsap.set("#pv-cam", { x: 960 - FX * S, y: 540 - FY * S, scale: S });
+    const sx = (cx) => 960 - FX * S + cx * S, sy = (cy) => 540 - FY * S + cy * S;
+    const H = { x: sx(962), y: sy(26) };   // "Hide names"
+    const D = { x: sx(1103), y: sy(26) };  // "Dark"
+    const tip = 4;
+    gsap.set("#pv-cursor", { x: 1700, y: 760, transformOrigin: "4px 4px" });
+    gsap.set("#pv-ring1", { x: H.x - 32, y: H.y - 32, scale: 0.4 });
+    gsap.set("#pv-ring2", { x: D.x - 32, y: D.y - 32, scale: 0.4 });
+    tl.to("#pv-cursor", { x: H.x - tip, duration: 0.95, ease: "power2.inOut" }, 0.1);
+    tl.to("#pv-cursor", { y: H.y - tip, duration: 0.95, ease: "power3.out" }, 0.1);
+    // click 1: Hide names (local 1.09)
+    tl.to("#pv-cursor", { scale: 0.85, duration: 0.08 }, 1.09);
+    tl.to("#pv-cursor", { scale: 1, duration: 0.12 }, 1.17);
+    tl.fromTo("#pv-ring1", { opacity: 0.85, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.4, ease: "power2.out" }, 1.09);
+    tl.set("#pv-b", { opacity: 1 }, 1.11);
+    // glide to Dark, click 2 (local 2.18)
+    tl.to("#pv-cursor", { x: D.x - tip, duration: 0.8, ease: "power2.inOut" }, 1.25);
+    tl.to("#pv-cursor", { scale: 0.85, duration: 0.08 }, 2.18);
+    tl.to("#pv-cursor", { scale: 1, duration: 0.12 }, 2.26);
+    tl.fromTo("#pv-ring2", { opacity: 0.85, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.4, ease: "power2.out" }, 2.18);
+    tl.set("#pv-c", { opacity: 1 }, 2.2);
+    tl.to("#pv-cursor", { opacity: 0, duration: 0.25, ease: "power1.out" }, 2.85);
+    window.__timelines["privacy"] = tl;
+  </script>
+</template>

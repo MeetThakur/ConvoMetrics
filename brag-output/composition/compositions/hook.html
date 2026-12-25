@@ -1,0 +1,22 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/InstrumentSans-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #c8401f; overflow: hidden; }
+    .hk { position: absolute; left: 120px; margin: 0; font: 600 270px/1 "Fraunces", serif; letter-spacing: -0.03em; color: #f5f1ea; white-space: nowrap; }
+    #hk-l3 { color: #17150f; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <h1 id="hk-l1" class="hk" style="top: 70px">Who really</h1>
+    <h1 id="hk-l2" class="hk" style="top: 330px">does the</h1>
+    <h1 id="hk-l3" class="hk" style="top: 590px">talking?</h1>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const hide = "inset(-10% 100% -10% 0%)", show = "inset(-10% -3% -10% -3%)";
+    // line 1 is on screen at frame 0 (the thumbnail); the others are printed on the beat
+    tl.fromTo("#hk-l2", { clipPath: hide }, { clipPath: show, duration: 0.4, ease: "power3.out" }, 0.56);
+    tl.fromTo("#hk-l3", { clipPath: hide }, { clipPath: show, duration: 0.4, ease: "power3.out" }, 1.09);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

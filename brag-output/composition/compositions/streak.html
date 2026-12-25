@@ -1,0 +1,21 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/InstrumentSans-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #f5f1ea; overflow: hidden; }
+    #sk-big { position: absolute; left: 110px; top: 30px; margin: 0; font: 600 210px/1.05 "Fraunces", serif; letter-spacing: -0.03em; color: #17150f; white-space: nowrap; }
+    #sk-big span { color: #c8401f; }
+    #sk-img { position: absolute; left: -2px; top: 360px; width: 1924px; height: 653px; }
+  </style>
+  <div id="root" data-composition-id="streak" data-width="1920" data-height="1080">
+    <h1 id="sk-big"><span>97 days</span> in a row.</h1>
+    <img id="sk-img" src="assets/ui/overtime.png" alt="Messages per day across the chat" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const hide = "inset(-10% 100% -10% 0%)", show = "inset(-10% -3% -10% -3%)";
+    tl.fromTo("#sk-big", { clipPath: hide }, { clipPath: show, duration: 0.4, ease: "power4.out" }, 0.0);
+    tl.fromTo("#sk-img", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power3.out" }, 0.45);
+    window.__timelines["streak"] = tl;
+  </script>
+</template>

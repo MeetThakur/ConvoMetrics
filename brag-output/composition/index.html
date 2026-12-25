@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f5f1ea; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1920" data-height="1080">
+      <div id="ground" style="position: absolute; inset: 0; background: #f5f1ea"></div>
+
+      <div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="2.73" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="drop" class="clip" data-composition-id="drop" data-composition-src="compositions/drop.html" data-start="2.73" data-duration="3.27" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="count" class="clip" data-composition-id="count" data-composition-src="compositions/count.html" data-start="6.0" data-duration="2.73" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="answer" class="clip" data-composition-id="answer" data-composition-src="compositions/answer.html" data-start="8.73" data-duration="3.27" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="streak" class="clip" data-composition-id="streak" data-composition-src="compositions/streak.html" data-start="12.0" data-duration="2.18" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="search" class="clip" data-composition-id="search" data-composition-src="compositions/search.html" data-start="14.18" data-duration="3.82" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="privacy" class="clip" data-composition-id="privacy" data-composition-src="compositions/privacy.html" data-start="18.0" data-duration="3.27" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="end" class="clip" data-composition-id="end" data-composition-src="compositions/end.html" data-start="21.27" data-duration="2.73" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- music: vol-12, 109.96 BPM (0.546 s per beat); strong cues 8.74 / 13.11 / 17.47 -->
+      <audio id="bg-music" data-start="0" data-duration="24" data-track-index="10" data-volume="0.28" data-fade-in="0.4" data-fade-out="1.3" src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"></audio>
+
+      <!-- sfx: sparse, matched to what is on screen -->
+      <audio id="sfx-hook" data-start="0.55" data-track-index="11" data-volume="0.45" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-count" data-start="6.0" data-track-index="12" data-volume="0.4" src="assets/sfx/impact/impactSoft_medium_002.ogg"></audio>
+      <audio id="sfx-sam" data-start="8.74" data-track-index="13" data-volume="0.6" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-streak" data-start="12.0" data-track-index="14" data-volume="0.4" src="assets/sfx/impact/impactSoft_medium_002.ogg"></audio>
+      <audio id="sfx-k1" data-start="14.73" data-track-index="15" data-volume="0.45" src="assets/sfx/keyboard/keypress-004.wav"></audio>
+      <audio id="sfx-k2" data-start="14.90" data-track-index="16" data-volume="0.45" src="assets/sfx/keyboard/keypress-011.wav"></audio>
+      <audio id="sfx-k3" data-start="15.07" data-track-index="17" data-volume="0.45" src="assets/sfx/keyboard/keypress-017.wav"></audio>
+      <audio id="sfx-k4" data-start="15.24" data-track-index="18" data-volume="0.45" src="assets/sfx/keyboard/keypress-023.wav"></audio>
+      <audio id="sfx-k5" data-start="15.41" data-track-index="19" data-volume="0.45" src="assets/sfx/keyboard/keypress-009.wav"></audio>
+      <audio id="sfx-enter" data-start="15.82" data-track-index="20" data-volume="0.7" src="assets/sfx/ui/click2.ogg"></audio>
+      <audio id="sfx-answer" data-start="15.84" data-track-index="21" data-volume="0.4" src="assets/sfx/impact/impactSoft_medium_003.ogg"></audio>
+      <audio id="sfx-hide" data-start="19.09" data-track-index="22" data-volume="0.7" src="assets/sfx/ui/click2.ogg"></audio>
+      <audio id="sfx-dark" data-start="20.18" data-track-index="23" data-volume="0.7" src="assets/sfx/ui/click2.ogg"></audio>
+      <audio id="sfx-bell" data-start="21.27" data-track-index="24" data-volume="0.55" src="assets/sfx/interface/bong_001.ogg"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

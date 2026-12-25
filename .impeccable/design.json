@@ -1,0 +1,1102 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T15:17:06Z",
+  "title": "Design System: ConvoMetrics",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Magenta light",
+        "canonical": "rgb(196 26 92)",
+        "tonalRamp": [
+          "oklch(15% 0.0606 5.8)",
+          "oklch(26% 0.1172 5.8)",
+          "oklch(38% 0.1718 5.8)",
+          "oklch(49% 0.2021 5.8)",
+          "oklch(61% 0.2021 5.8)",
+          "oklch(72% 0.1678 5.8)",
+          "oklch(84% 0.1092 5.8)",
+          "oklch(95% 0.0364 5.8)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Action lettering",
+        "canonical": "rgb(255 255 255)",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "sun": {
+        "role": "secondary",
+        "displayName": "High water yellow",
+        "canonical": "rgb(242 183 5)",
+        "tonalRamp": [
+          "oklch(15% 0.0497 85.0)",
+          "oklch(26% 0.0961 85.0)",
+          "oklch(38% 0.1408 85.0)",
+          "oklch(49% 0.1656 85.0)",
+          "oklch(61% 0.1656 85.0)",
+          "oklch(72% 0.1375 85.0)",
+          "oklch(84% 0.0894 85.0)",
+          "oklch(95% 0.0298 85.0)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Error red",
+        "canonical": "rgb(178 34 52)",
+        "tonalRamp": [
+          "oklch(15% 0.0534 20.7)",
+          "oklch(26% 0.1033 20.7)",
+          "oklch(38% 0.1514 20.7)",
+          "oklch(49% 0.1781 20.7)",
+          "oklch(61% 0.1781 20.7)",
+          "oklch(72% 0.1478 20.7)",
+          "oklch(84% 0.0962 20.7)",
+          "oklch(95% 0.0321 20.7)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Chart paper",
+        "canonical": "rgb(236 244 248)",
+        "tonalRamp": [
+          "oklch(15% 0.0030 228.9)",
+          "oklch(26% 0.0058 228.9)",
+          "oklch(38% 0.0086 228.9)",
+          "oklch(49% 0.0101 228.9)",
+          "oklch(61% 0.0101 228.9)",
+          "oklch(72% 0.0084 228.9)",
+          "oklch(84% 0.0054 228.9)",
+          "oklch(95% 0.0018 228.9)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Cloud white",
+        "canonical": "rgb(247 251 253)",
+        "tonalRamp": [
+          "oklch(15% 0.0015 228.8)",
+          "oklch(26% 0.0029 228.8)",
+          "oklch(38% 0.0043 228.8)",
+          "oklch(49% 0.0050 228.8)",
+          "oklch(61% 0.0050 228.8)",
+          "oklch(72% 0.0042 228.8)",
+          "oklch(84% 0.0027 228.8)",
+          "oklch(95% 0.0009 228.8)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Quiet blue",
+        "canonical": "rgb(222 236 244)",
+        "tonalRamp": [
+          "oklch(15% 0.0055 232.5)",
+          "oklch(26% 0.0107 232.5)",
+          "oklch(38% 0.0157 232.5)",
+          "oklch(49% 0.0185 232.5)",
+          "oklch(61% 0.0185 232.5)",
+          "oklch(72% 0.0153 232.5)",
+          "oklch(84% 0.0100 232.5)",
+          "oklch(95% 0.0033 232.5)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep navy ink",
+        "canonical": "rgb(11 37 64)",
+        "tonalRamp": [
+          "oklch(15% 0.0180 251.9)",
+          "oklch(26% 0.0348 251.9)",
+          "oklch(38% 0.0510 251.9)",
+          "oklch(49% 0.0600 251.9)",
+          "oklch(61% 0.0600 251.9)",
+          "oklch(72% 0.0498 251.9)",
+          "oklch(84% 0.0324 251.9)",
+          "oklch(95% 0.0108 251.9)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate blue",
+        "canonical": "rgb(66 93 120)",
+        "tonalRamp": [
+          "oklch(15% 0.0164 249.1)",
+          "oklch(26% 0.0317 249.1)",
+          "oklch(38% 0.0465 249.1)",
+          "oklch(49% 0.0547 249.1)",
+          "oklch(61% 0.0547 249.1)",
+          "oklch(72% 0.0454 249.1)",
+          "oklch(84% 0.0295 249.1)",
+          "oklch(95% 0.0098 249.1)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Contour blue",
+        "canonical": "rgb(172 202 222)",
+        "tonalRamp": [
+          "oklch(15% 0.0129 237.3)",
+          "oklch(26% 0.0248 237.3)",
+          "oklch(38% 0.0364 237.3)",
+          "oklch(49% 0.0428 237.3)",
+          "oklch(61% 0.0428 237.3)",
+          "oklch(72% 0.0356 237.3)",
+          "oklch(84% 0.0231 237.3)",
+          "oklch(95% 0.0077 237.3)"
+        ]
+      },
+      "on-current": {
+        "role": "tertiary",
+        "displayName": "Current lettering",
+        "canonical": "rgb(255 255 255)",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "p1": {
+        "role": "tertiary",
+        "displayName": "First current",
+        "canonical": "rgb(196 26 92)",
+        "tonalRamp": [
+          "oklch(15% 0.0606 5.8)",
+          "oklch(26% 0.1172 5.8)",
+          "oklch(38% 0.1718 5.8)",
+          "oklch(49% 0.2021 5.8)",
+          "oklch(61% 0.2021 5.8)",
+          "oklch(72% 0.1678 5.8)",
+          "oklch(84% 0.1092 5.8)",
+          "oklch(95% 0.0364 5.8)"
+        ]
+      },
+      "p2": {
+        "role": "tertiary",
+        "displayName": "Teal current",
+        "canonical": "rgb(14 124 134)",
+        "tonalRamp": [
+          "oklch(15% 0.0266 205.0)",
+          "oklch(26% 0.0515 205.0)",
+          "oklch(38% 0.0754 205.0)",
+          "oklch(49% 0.0888 205.0)",
+          "oklch(61% 0.0888 205.0)",
+          "oklch(72% 0.0737 205.0)",
+          "oklch(84% 0.0479 205.0)",
+          "oklch(95% 0.0160 205.0)"
+        ]
+      },
+      "p3": {
+        "role": "tertiary",
+        "displayName": "Ochre current",
+        "canonical": "rgb(148 98 0)",
+        "tonalRamp": [
+          "oklch(15% 0.0341 74.3)",
+          "oklch(26% 0.0659 74.3)",
+          "oklch(38% 0.0965 74.3)",
+          "oklch(49% 0.1136 74.3)",
+          "oklch(61% 0.1136 74.3)",
+          "oklch(72% 0.0943 74.3)",
+          "oklch(84% 0.0613 74.3)",
+          "oklch(95% 0.0204 74.3)"
+        ]
+      },
+      "p4": {
+        "role": "tertiary",
+        "displayName": "Burnt orange current",
+        "canonical": "rgb(190 70 26)",
+        "tonalRamp": [
+          "oklch(15% 0.0491 38.5)",
+          "oklch(26% 0.0948 38.5)",
+          "oklch(38% 0.1390 38.5)",
+          "oklch(49% 0.1635 38.5)",
+          "oklch(61% 0.1635 38.5)",
+          "oklch(72% 0.1357 38.5)",
+          "oklch(84% 0.0883 38.5)",
+          "oklch(95% 0.0294 38.5)"
+        ]
+      },
+      "p5": {
+        "role": "tertiary",
+        "displayName": "Blue current",
+        "canonical": "rgb(42 111 166)",
+        "tonalRamp": [
+          "oklch(15% 0.0332 246.3)",
+          "oklch(26% 0.0641 246.3)",
+          "oklch(38% 0.0940 246.3)",
+          "oklch(49% 0.1106 246.3)",
+          "oklch(61% 0.1106 246.3)",
+          "oklch(72% 0.0918 246.3)",
+          "oklch(84% 0.0597 246.3)",
+          "oklch(95% 0.0199 246.3)"
+        ]
+      },
+      "p6": {
+        "role": "tertiary",
+        "displayName": "Green current",
+        "canonical": "rgb(92 127 43)",
+        "tonalRamp": [
+          "oklch(15% 0.0358 129.0)",
+          "oklch(26% 0.0691 129.0)",
+          "oklch(38% 0.1013 129.0)",
+          "oklch(49% 0.1192 129.0)",
+          "oklch(61% 0.1192 129.0)",
+          "oklch(72% 0.0989 129.0)",
+          "oklch(84% 0.0644 129.0)",
+          "oklch(95% 0.0215 129.0)"
+        ]
+      },
+      "d1": {
+        "role": "tertiary",
+        "displayName": "Depth 1",
+        "canonical": "rgb(207 231 243)",
+        "tonalRamp": [
+          "rgb(11 37 64)",
+          "rgb(18 66 112)",
+          "rgb(42 111 166)",
+          "rgb(78 152 203)",
+          "rgb(125 186 224)",
+          "rgb(169 211 234)",
+          "rgb(207 231 243)",
+          "rgb(236 244 248)"
+        ]
+      },
+      "d2": {
+        "role": "tertiary",
+        "displayName": "Depth 2",
+        "canonical": "rgb(169 211 234)",
+        "tonalRamp": [
+          "rgb(11 37 64)",
+          "rgb(18 66 112)",
+          "rgb(42 111 166)",
+          "rgb(78 152 203)",
+          "rgb(125 186 224)",
+          "rgb(169 211 234)",
+          "rgb(207 231 243)",
+          "rgb(236 244 248)"
+        ]
+      },
+      "d3": {
+        "role": "tertiary",
+        "displayName": "Depth 3",
+        "canonical": "rgb(125 186 224)",
+        "tonalRamp": [
+          "rgb(11 37 64)",
+          "rgb(18 66 112)",
+          "rgb(42 111 166)",
+          "rgb(78 152 203)",
+          "rgb(125 186 224)",
+          "rgb(169 211 234)",
+          "rgb(207 231 243)",
+          "rgb(236 244 248)"
+        ]
+      },
+      "d4": {
+        "role": "tertiary",
+        "displayName": "Depth 4",
+        "canonical": "rgb(78 152 203)",
+        "tonalRamp": [
+          "rgb(11 37 64)",
+          "rgb(18 66 112)",
+          "rgb(42 111 166)",
+          "rgb(78 152 203)",
+          "rgb(125 186 224)",
+          "rgb(169 211 234)",
+          "rgb(207 231 243)",
+          "rgb(236 244 248)"
+        ]
+      },
+      "d5": {
+        "role": "tertiary",
+        "displayName": "Depth 5",
+        "canonical": "rgb(42 111 166)",
+        "tonalRamp": [
+          "rgb(11 37 64)",
+          "rgb(18 66 112)",
+          "rgb(42 111 166)",
+          "rgb(78 152 203)",
+          "rgb(125 186 224)",
+          "rgb(169 211 234)",
+          "rgb(207 231 243)",
+          "rgb(236 244 248)"
+        ]
+      },
+      "d6": {
+        "role": "tertiary",
+        "displayName": "Depth 6",
+        "canonical": "rgb(18 66 112)",
+        "tonalRamp": [
+          "rgb(11 37 64)",
+          "rgb(18 66 112)",
+          "rgb(42 111 166)",
+          "rgb(78 152 203)",
+          "rgb(125 186 224)",
+          "rgb(169 211 234)",
+          "rgb(207 231 243)",
+          "rgb(236 244 248)"
+        ]
+      },
+      "night-accent": {
+        "role": "primary",
+        "displayName": "Night Magenta light",
+        "canonical": "rgb(255 92 147)",
+        "tonalRamp": [
+          "oklch(15% 0.0606 3.1)",
+          "oklch(26% 0.1172 3.1)",
+          "oklch(38% 0.1717 3.1)",
+          "oklch(49% 0.2020 3.1)",
+          "oklch(61% 0.2020 3.1)",
+          "oklch(72% 0.1677 3.1)",
+          "oklch(84% 0.1091 3.1)",
+          "oklch(95% 0.0364 3.1)"
+        ]
+      },
+      "night-on-accent": {
+        "role": "primary",
+        "displayName": "Night Action lettering",
+        "canonical": "rgb(6 24 43)",
+        "tonalRamp": [
+          "oklch(15% 0.0136 251.4)",
+          "oklch(26% 0.0262 251.4)",
+          "oklch(38% 0.0384 251.4)",
+          "oklch(49% 0.0452 251.4)",
+          "oklch(61% 0.0452 251.4)",
+          "oklch(72% 0.0375 251.4)",
+          "oklch(84% 0.0244 251.4)",
+          "oklch(95% 0.0081 251.4)"
+        ]
+      },
+      "night-sun": {
+        "role": "secondary",
+        "displayName": "Night High water yellow",
+        "canonical": "rgb(255 200 61)",
+        "tonalRamp": [
+          "oklch(15% 0.0475 85.8)",
+          "oklch(26% 0.0918 85.8)",
+          "oklch(38% 0.1345 85.8)",
+          "oklch(49% 0.1583 85.8)",
+          "oklch(61% 0.1583 85.8)",
+          "oklch(72% 0.1314 85.8)",
+          "oklch(84% 0.0855 85.8)",
+          "oklch(95% 0.0285 85.8)"
+        ]
+      },
+      "night-danger": {
+        "role": "secondary",
+        "displayName": "Night Error red",
+        "canonical": "rgb(255 128 128)",
+        "tonalRamp": [
+          "oklch(15% 0.0465 21.5)",
+          "oklch(26% 0.0899 21.5)",
+          "oklch(38% 0.1318 21.5)",
+          "oklch(49% 0.1550 21.5)",
+          "oklch(61% 0.1550 21.5)",
+          "oklch(72% 0.1287 21.5)",
+          "oklch(84% 0.0837 21.5)",
+          "oklch(95% 0.0279 21.5)"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Chart paper",
+        "canonical": "rgb(6 24 43)",
+        "tonalRamp": [
+          "oklch(15% 0.0136 251.4)",
+          "oklch(26% 0.0262 251.4)",
+          "oklch(38% 0.0384 251.4)",
+          "oklch(49% 0.0452 251.4)",
+          "oklch(61% 0.0452 251.4)",
+          "oklch(72% 0.0375 251.4)",
+          "oklch(84% 0.0244 251.4)",
+          "oklch(95% 0.0081 251.4)"
+        ]
+      },
+      "night-sheet": {
+        "role": "neutral",
+        "displayName": "Night Cloud white",
+        "canonical": "rgb(11 34 58)",
+        "tonalRamp": [
+          "oklch(15% 0.0163 251.7)",
+          "oklch(26% 0.0315 251.7)",
+          "oklch(38% 0.0461 251.7)",
+          "oklch(49% 0.0542 251.7)",
+          "oklch(61% 0.0542 251.7)",
+          "oklch(72% 0.0450 251.7)",
+          "oklch(84% 0.0293 251.7)",
+          "oklch(95% 0.0098 251.7)"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Quiet blue",
+        "canonical": "rgb(14 42 70)",
+        "tonalRamp": [
+          "oklch(15% 0.0186 251.0)",
+          "oklch(26% 0.0359 251.0)",
+          "oklch(38% 0.0526 251.0)",
+          "oklch(49% 0.0619 251.0)",
+          "oklch(61% 0.0619 251.0)",
+          "oklch(72% 0.0514 251.0)",
+          "oklch(84% 0.0334 251.0)",
+          "oklch(95% 0.0111 251.0)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Deep navy ink",
+        "canonical": "rgb(232 243 250)",
+        "tonalRamp": [
+          "oklch(15% 0.0045 235.4)",
+          "oklch(26% 0.0087 235.4)",
+          "oklch(38% 0.0128 235.4)",
+          "oklch(49% 0.0150 235.4)",
+          "oklch(61% 0.0150 235.4)",
+          "oklch(72% 0.0125 235.4)",
+          "oklch(84% 0.0081 235.4)",
+          "oklch(95% 0.0027 235.4)"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Slate blue",
+        "canonical": "rgb(150 181 206)",
+        "tonalRamp": [
+          "oklch(15% 0.0148 242.7)",
+          "oklch(26% 0.0287 242.7)",
+          "oklch(38% 0.0420 242.7)",
+          "oklch(49% 0.0494 242.7)",
+          "oklch(61% 0.0494 242.7)",
+          "oklch(72% 0.0410 242.7)",
+          "oklch(84% 0.0267 242.7)",
+          "oklch(95% 0.0089 242.7)"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Contour blue",
+        "canonical": "rgb(36 70 104)",
+        "tonalRamp": [
+          "oklch(15% 0.0212 250.1)",
+          "oklch(26% 0.0410 250.1)",
+          "oklch(38% 0.0600 250.1)",
+          "oklch(49% 0.0706 250.1)",
+          "oklch(61% 0.0706 250.1)",
+          "oklch(72% 0.0586 250.1)",
+          "oklch(84% 0.0381 250.1)",
+          "oklch(95% 0.0127 250.1)"
+        ]
+      },
+      "night-on-current": {
+        "role": "tertiary",
+        "displayName": "Night Current lettering",
+        "canonical": "rgb(6 24 43)",
+        "tonalRamp": [
+          "oklch(15% 0.0136 251.4)",
+          "oklch(26% 0.0262 251.4)",
+          "oklch(38% 0.0384 251.4)",
+          "oklch(49% 0.0452 251.4)",
+          "oklch(61% 0.0452 251.4)",
+          "oklch(72% 0.0375 251.4)",
+          "oklch(84% 0.0244 251.4)",
+          "oklch(95% 0.0081 251.4)"
+        ]
+      },
+      "night-p1": {
+        "role": "tertiary",
+        "displayName": "Night First current",
+        "canonical": "rgb(255 92 147)",
+        "tonalRamp": [
+          "oklch(15% 0.0606 3.1)",
+          "oklch(26% 0.1172 3.1)",
+          "oklch(38% 0.1717 3.1)",
+          "oklch(49% 0.2020 3.1)",
+          "oklch(61% 0.2020 3.1)",
+          "oklch(72% 0.1677 3.1)",
+          "oklch(84% 0.1091 3.1)",
+          "oklch(95% 0.0364 3.1)"
+        ]
+      },
+      "night-p2": {
+        "role": "tertiary",
+        "displayName": "Night Teal current",
+        "canonical": "rgb(60 198 201)",
+        "tonalRamp": [
+          "oklch(15% 0.0343 197.2)",
+          "oklch(26% 0.0664 197.2)",
+          "oklch(38% 0.0973 197.2)",
+          "oklch(49% 0.1144 197.2)",
+          "oklch(61% 0.1144 197.2)",
+          "oklch(72% 0.0950 197.2)",
+          "oklch(84% 0.0618 197.2)",
+          "oklch(95% 0.0206 197.2)"
+        ]
+      },
+      "night-p3": {
+        "role": "tertiary",
+        "displayName": "Night Ochre current",
+        "canonical": "rgb(255 200 61)",
+        "tonalRamp": [
+          "oklch(15% 0.0475 85.8)",
+          "oklch(26% 0.0918 85.8)",
+          "oklch(38% 0.1345 85.8)",
+          "oklch(49% 0.1583 85.8)",
+          "oklch(61% 0.1583 85.8)",
+          "oklch(72% 0.1314 85.8)",
+          "oklch(84% 0.0855 85.8)",
+          "oklch(95% 0.0285 85.8)"
+        ]
+      },
+      "night-p4": {
+        "role": "tertiary",
+        "displayName": "Night Burnt orange current",
+        "canonical": "rgb(255 138 91)",
+        "tonalRamp": [
+          "oklch(15% 0.0465 42.0)",
+          "oklch(26% 0.0899 42.0)",
+          "oklch(38% 0.1318 42.0)",
+          "oklch(49% 0.1550 42.0)",
+          "oklch(61% 0.1550 42.0)",
+          "oklch(72% 0.1287 42.0)",
+          "oklch(84% 0.0837 42.0)",
+          "oklch(95% 0.0279 42.0)"
+        ]
+      },
+      "night-p5": {
+        "role": "tertiary",
+        "displayName": "Night Blue current",
+        "canonical": "rgb(125 183 255)",
+        "tonalRamp": [
+          "oklch(15% 0.0361 254.4)",
+          "oklch(26% 0.0698 254.4)",
+          "oklch(38% 0.1023 254.4)",
+          "oklch(49% 0.1204 254.4)",
+          "oklch(61% 0.1204 254.4)",
+          "oklch(72% 0.0999 254.4)",
+          "oklch(84% 0.0650 254.4)",
+          "oklch(95% 0.0217 254.4)"
+        ]
+      },
+      "night-p6": {
+        "role": "tertiary",
+        "displayName": "Night Green current",
+        "canonical": "rgb(166 211 107)",
+        "tonalRamp": [
+          "oklch(15% 0.0425 128.5)",
+          "oklch(26% 0.0822 128.5)",
+          "oklch(38% 0.1205 128.5)",
+          "oklch(49% 0.1418 128.5)",
+          "oklch(61% 0.1418 128.5)",
+          "oklch(72% 0.1177 128.5)",
+          "oklch(84% 0.0766 128.5)",
+          "oklch(95% 0.0255 128.5)"
+        ]
+      },
+      "night-d1": {
+        "role": "tertiary",
+        "displayName": "Night Depth 1",
+        "canonical": "rgb(12 40 68)",
+        "tonalRamp": [
+          "rgb(6 24 43)",
+          "rgb(12 40 68)",
+          "rgb(16 56 92)",
+          "rgb(22 78 124)",
+          "rgb(36 108 160)",
+          "rgb(70 148 200)",
+          "rgb(132 196 232)",
+          "rgb(232 243 250)"
+        ]
+      },
+      "night-d2": {
+        "role": "tertiary",
+        "displayName": "Night Depth 2",
+        "canonical": "rgb(16 56 92)",
+        "tonalRamp": [
+          "rgb(6 24 43)",
+          "rgb(12 40 68)",
+          "rgb(16 56 92)",
+          "rgb(22 78 124)",
+          "rgb(36 108 160)",
+          "rgb(70 148 200)",
+          "rgb(132 196 232)",
+          "rgb(232 243 250)"
+        ]
+      },
+      "night-d3": {
+        "role": "tertiary",
+        "displayName": "Night Depth 3",
+        "canonical": "rgb(22 78 124)",
+        "tonalRamp": [
+          "rgb(6 24 43)",
+          "rgb(12 40 68)",
+          "rgb(16 56 92)",
+          "rgb(22 78 124)",
+          "rgb(36 108 160)",
+          "rgb(70 148 200)",
+          "rgb(132 196 232)",
+          "rgb(232 243 250)"
+        ]
+      },
+      "night-d4": {
+        "role": "tertiary",
+        "displayName": "Night Depth 4",
+        "canonical": "rgb(36 108 160)",
+        "tonalRamp": [
+          "rgb(6 24 43)",
+          "rgb(12 40 68)",
+          "rgb(16 56 92)",
+          "rgb(22 78 124)",
+          "rgb(36 108 160)",
+          "rgb(70 148 200)",
+          "rgb(132 196 232)",
+          "rgb(232 243 250)"
+        ]
+      },
+      "night-d5": {
+        "role": "tertiary",
+        "displayName": "Night Depth 5",
+        "canonical": "rgb(70 148 200)",
+        "tonalRamp": [
+          "rgb(6 24 43)",
+          "rgb(12 40 68)",
+          "rgb(16 56 92)",
+          "rgb(22 78 124)",
+          "rgb(36 108 160)",
+          "rgb(70 148 200)",
+          "rgb(132 196 232)",
+          "rgb(232 243 250)"
+        ]
+      },
+      "night-d6": {
+        "role": "tertiary",
+        "displayName": "Night Depth 6",
+        "canonical": "rgb(132 196 232)",
+        "tonalRamp": [
+          "rgb(6 24 43)",
+          "rgb(12 40 68)",
+          "rgb(16 56 92)",
+          "rgb(22 78 124)",
+          "rgb(36 108 160)",
+          "rgb(70 148 200)",
+          "rgb(132 196 232)",
+          "rgb(232 243 250)"
+        ]
+      },
+      "dock-accent": {
+        "role": "primary",
+        "displayName": "Dock magenta",
+        "canonical": "rgb(214 36 104)",
+        "tonalRamp": [
+          "oklch(15% 0.0637 5.2)",
+          "oklch(26% 0.1232 5.2)",
+          "oklch(38% 0.1805 5.2)",
+          "oklch(49% 0.2123 5.2)",
+          "oklch(61% 0.2123 5.2)",
+          "oklch(72% 0.1762 5.2)",
+          "oklch(84% 0.1147 5.2)",
+          "oklch(95% 0.0382 5.2)"
+        ]
+      },
+      "deep-paper": {
+        "role": "neutral",
+        "displayName": "Deep water",
+        "canonical": "rgb(8 28 50)",
+        "tonalRamp": [
+          "oklch(15% 0.0151 252.7)",
+          "oklch(26% 0.0292 252.7)",
+          "oklch(38% 0.0428 252.7)",
+          "oklch(49% 0.0504 252.7)",
+          "oklch(61% 0.0504 252.7)",
+          "oklch(72% 0.0418 252.7)",
+          "oklch(84% 0.0272 252.7)",
+          "oklch(95% 0.0091 252.7)"
+        ]
+      },
+      "shallow-paper": {
+        "role": "neutral",
+        "displayName": "Shallows",
+        "canonical": "rgb(158 206 233)",
+        "tonalRamp": [
+          "oklch(15% 0.0189 233.2)",
+          "oklch(26% 0.0365 233.2)",
+          "oklch(38% 0.0535 233.2)",
+          "oklch(49% 0.0629 233.2)",
+          "oklch(61% 0.0629 233.2)",
+          "oklch(72% 0.0522 233.2)",
+          "oklch(84% 0.0340 233.2)",
+          "oklch(95% 0.0113 233.2)"
+        ]
+      },
+      "light-paper": {
+        "role": "primary",
+        "displayName": "Magenta ground",
+        "canonical": "rgb(184 20 84)",
+        "tonalRamp": [
+          "oklch(15% 0.0584 6.3)",
+          "oklch(26% 0.1128 6.3)",
+          "oklch(38% 0.1653 6.3)",
+          "oklch(49% 0.1945 6.3)",
+          "oklch(61% 0.1945 6.3)",
+          "oklch(72% 0.1614 6.3)",
+          "oklch(84% 0.1050 6.3)",
+          "oklch(95% 0.0350 6.3)"
+        ]
+      },
+      "high-water-paper": {
+        "role": "secondary",
+        "displayName": "High water ground",
+        "canonical": "rgb(246 190 22)",
+        "tonalRamp": [
+          "oklch(15% 0.0499 86.5)",
+          "oklch(26% 0.0965 86.5)",
+          "oklch(38% 0.1414 86.5)",
+          "oklch(49% 0.1663 86.5)",
+          "oklch(61% 0.1663 86.5)",
+          "oklch(72% 0.1380 86.5)",
+          "oklch(84% 0.0898 86.5)",
+          "oklch(95% 0.0299 86.5)"
+        ]
+      },
+      "shallow-accent": {
+        "role": "primary",
+        "displayName": "Shallows magenta",
+        "canonical": "rgb(178 16 78)",
+        "tonalRamp": [
+          "oklch(15% 0.0572 7.4)",
+          "oklch(26% 0.1106 7.4)",
+          "oklch(38% 0.1620 7.4)",
+          "oklch(49% 0.1906 7.4)",
+          "oklch(61% 0.1906 7.4)",
+          "oklch(72% 0.1582 7.4)",
+          "oklch(84% 0.1029 7.4)",
+          "oklch(95% 0.0343 7.4)"
+        ]
+      },
+      "night-shallows": {
+        "role": "neutral",
+        "displayName": "Night shallows",
+        "canonical": "rgb(14 50 84)",
+        "tonalRamp": [
+          "oklch(15% 0.0220 250.4)",
+          "oklch(26% 0.0426 250.4)",
+          "oklch(38% 0.0624 250.4)",
+          "oklch(49% 0.0734 250.4)",
+          "oklch(61% 0.0734 250.4)",
+          "oklch(72% 0.0609 250.4)",
+          "oklch(84% 0.0396 250.4)",
+          "oklch(95% 0.0132 250.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Opening headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Chapter heading on a phone."
+      },
+      "headline-wide": {
+        "displayName": "Headline wide",
+        "purpose": "Chapter heading from 768px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Heading for a ruled panel."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations and navigation."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening sentence of a chapter."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Units, column heads and sources."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Action labels."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Filters, fields and explanatory notes."
+      },
+      "word": {
+        "displayName": "Word",
+        "purpose": "Italic word search."
+      },
+      "water": {
+        "displayName": "Water",
+        "purpose": "Italic High water and Low water marks."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Italic figure in a reading row."
+      },
+      "reading-wide": {
+        "displayName": "Reading wide",
+        "purpose": "Italic figure from 768px."
+      },
+      "chat-name": {
+        "displayName": "Chat name",
+        "purpose": "Italic report title for a name of up to 20 characters."
+      }
+    },
+    "shadows": [
+      {
+        "name": "action",
+        "value": "0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 18px -10px rgb(var(--accent) / 0.9)",
+        "purpose": "Highlight the main action on its ground."
+      },
+      {
+        "name": "action-hover",
+        "value": "0 1px 0 rgb(255 255 255 / 0.25) inset, 0 10px 24px -10px rgb(var(--accent) / 1)",
+        "purpose": "Lift the action under a pointer."
+      },
+      {
+        "name": "reading",
+        "value": "0 10px 24px -12px rgb(0 0 0 / 0.55)",
+        "purpose": "Separate the reading from the drawing."
+      },
+      {
+        "name": "moment",
+        "value": "0 24px 40px -28px rgb(4 16 30 / 0.75)",
+        "purpose": "Edge of a story preview."
+      },
+      {
+        "name": "share-card",
+        "value": "0 24px 48px -28px rgb(4 16 30 / 0.7)",
+        "purpose": "Edge of the share picture."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px rgb(var(--accent) / 0.18)",
+        "purpose": "Soft ring around a focused field."
+      },
+      {
+        "name": "day-hover",
+        "value": "inset 0 0 0 1.5px rgb(var(--ink) / 0.6)",
+        "purpose": "Mark the day under the pointer."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Shared easing for controls and chart entrances."
+      },
+      {
+        "name": "button",
+        "value": "200ms var(--ease)",
+        "purpose": "Button colour, border, shadow and lift."
+      },
+      {
+        "name": "press",
+        "value": "80ms",
+        "purpose": "Compress a pressed action to 98%."
+      },
+      {
+        "name": "filter",
+        "value": "180ms var(--ease)",
+        "purpose": "Chip colours and field border."
+      },
+      {
+        "name": "chapter",
+        "value": "260ms var(--ease)",
+        "purpose": "Extend the active chapter underline."
+      },
+      {
+        "name": "columns",
+        "value": "800ms var(--ease)",
+        "purpose": "Grow columns from the datum."
+      },
+      {
+        "name": "bars",
+        "value": "900ms var(--ease)",
+        "purpose": "Extend horizontal bars from the left."
+      },
+      {
+        "name": "water-rise",
+        "value": "1400ms",
+        "purpose": "Bring the surface up to its full height."
+      },
+      {
+        "name": "ground",
+        "value": "400ms var(--ease)",
+        "purpose": "Change the page ground and ink together."
+      },
+      {
+        "name": "moment",
+        "value": "500ms",
+        "purpose": "Change the story colours between moments."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "380px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "tide-width",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Run the main action in a ruled panel.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Search<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-5-5 5 5-5 5\"/></svg></button>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border: 0; border-radius: 9999px; min-height: 2.75rem; padding: 0.5rem 1.15rem; font: 500 0.9375rem/1.5 var(--font-sans); user-select: none; cursor: pointer; background: rgb(var(--accent)); color: rgb(var(--on-accent)); box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 18px -10px rgb(var(--accent) / 0.9); transition: transform 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease); } .ds-primary:hover:not(:disabled) { box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 10px 24px -10px rgb(var(--accent) / 1); transform: translateY(-1px); } .ds-primary:active:not(:disabled) { transform: translateY(0) scale(0.98); transition-duration: 80ms; } .ds-primary:disabled { opacity: 0.45; cursor: not-allowed; } .ds-primary:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; } @media (prefers-reduced-motion: reduce) { .ds-primary { transition: none; } }"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Download a file from a report row.",
+      "html": "<button type=\"button\" class=\"ds-secondary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11m-4-4 4 4 4-4M5 20h14\"/></svg>Download</button>",
+      "css": ".ds-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border: 0; border-radius: 9999px; min-height: 2.75rem; padding: 0.5rem 1.15rem; font: 500 0.9375rem/1.5 var(--font-sans); user-select: none; cursor: pointer; border: 1px solid rgb(var(--ink) / 0.22); color: rgb(var(--ink)); background: rgb(var(--sheet) / 0.6); transition: transform 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease); } .ds-secondary:hover:not(:disabled) { border-color: rgb(var(--ink) / 0.55); background: rgb(var(--sheet)); } .ds-secondary:active:not(:disabled) { transform: translateY(0) scale(0.98); transition-duration: 80ms; } .ds-secondary:disabled { opacity: 0.45; cursor: not-allowed; } .ds-secondary:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; } @media (prefers-reduced-motion: reduce) { .ds-secondary { transition: none; } }"
+    },
+    {
+      "name": "Next on magenta",
+      "kind": "button",
+      "refersTo": "button-story-next",
+      "description": "Advance from the streak moment on a magenta ground.",
+      "html": "<button type=\"button\" class=\"ds-next\">Next<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-5-5 5 5-5 5\"/></svg></button>",
+      "css": ".ds-next { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border: 0; border-radius: 9999px; min-height: 2.75rem; padding: 0.5rem 1.15rem; font: 500 0.9375rem/1.5 var(--font-sans); user-select: none; cursor: pointer; background: rgb(var(--ink)); color: rgb(var(--paper)); box-shadow: none; transition: transform 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease); } .ds-next:hover:not(:disabled) { transform: translateY(-1px); } .ds-next:active:not(:disabled) { transform: translateY(0) scale(0.98); transition-duration: 80ms; } .ds-next:disabled { opacity: 0.45; cursor: not-allowed; } .ds-next:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; } @media (prefers-reduced-motion: reduce) { .ds-next { transition: none; } } .ds-next { min-height: 3.25rem; padding-inline: 1.05rem; } @media (max-width: 380px) { .ds-next { padding-inline: 0.7rem; } } @media (min-width: 640px) { .ds-next { padding-inline: 1.5rem; font-size: 1rem; } } .ds-next { --paper: 184 20 84; --ink: 255 255 255; --accent: 255 214 92; }"
+    },
+    {
+      "name": "Date filter",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Choose the full span or one year.",
+      "html": "<div class=\"ds-filters\"><button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">All time</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">2024</button></div>",
+      "css": " .ds-filters { display: flex; gap: 0.25rem; } .ds-chip { display: inline-flex; align-items: center; border: 0; border-radius: 9999px; min-height: 2.25rem; padding: 0 0.875rem; font: 400 0.875rem/1.25rem var(--font-sans); color: rgb(var(--muted)); background: transparent; cursor: pointer; transition: background-color 180ms var(--ease), color 180ms var(--ease); } .ds-chip:hover:not(:disabled) { color: rgb(var(--ink)); background: rgb(var(--ink) / 0.06); } .ds-chip[aria-pressed=\"true\"] { color: rgb(var(--paper)); background: rgb(var(--ink)); } .ds-chip:disabled { opacity: 0.5; } .ds-chip:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; } @media (pointer: coarse), (max-width: 767px) { .ds-chip { min-height: 2.75rem; } } @media (prefers-reduced-motion: reduce) { .ds-chip { transition: none; } }"
+    },
+    {
+      "name": "Name field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Enter a name to use throughout the report.",
+      "html": "<input class=\"ds-field\" type=\"text\" aria-label=\"Show Sam as\" placeholder=\"Show as\">",
+      "css": ".ds-field { width: 100%; min-width: 0; box-sizing: border-box; min-height: 2.5rem; padding: 0 0.875rem; font: 400 0.875rem/1.25rem var(--font-sans); color: rgb(var(--ink)); background: rgb(var(--sheet)); border-radius: 9999px; border: 1px solid rgb(var(--ink) / 0.2); caret-color: rgb(var(--accent)); transition: border-color 180ms var(--ease); } .ds-field::placeholder { color: rgb(var(--muted) / 0.8); } .ds-field:hover { border-color: rgb(var(--ink) / 0.45); } .ds-field:focus { outline: none; border-color: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--accent) / 0.18); } @media (pointer: coarse), (max-width: 767px) { .ds-field { min-height: 2.75rem; } }"
+    },
+    {
+      "name": "Word search",
+      "kind": "input",
+      "refersTo": "word-search",
+      "description": "Look up a word on a single ruled line.",
+      "html": "<label class=\"ds-lookup\">Look up any word<input type=\"search\" class=\"ds-word\" placeholder=\"Type a word\" aria-label=\"Word to search for\"></label>",
+      "css": ".ds-lookup { display: block; color: rgb(var(--muted)); font: 400 1rem/1.5 var(--font-sans); } .ds-word { display: block; box-sizing: border-box; margin-top: 0.25rem; width: 100%; background: transparent; color: rgb(var(--ink)); border: 0; border-bottom: 1px solid rgb(var(--ink) / 0.8); padding: 0 0 0.5rem; font: italic 400 1.875rem/1.25 var(--font-serif); letter-spacing: -0.015em; caret-color: rgb(var(--accent)); } .ds-word::placeholder { color: rgb(var(--muted)); } .ds-word::-webkit-search-cancel-button { display: none; } .ds-word:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; } @media (min-width: 768px) { .ds-word { font-size: 2.25rem; } }"
+    },
+    {
+      "name": "Chapter bar",
+      "kind": "nav",
+      "refersTo": "chapter-link",
+      "description": "Follow the current chapter along a scrollable line.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Chapters\"><a class=\"ds-chapter\" href=\"#tides\" aria-current=\"location\">Days</a><a class=\"ds-chapter\" href=\"#currents\">People</a><a class=\"ds-chapter\" href=\"#clock\">Hours</a><a class=\"ds-chapter\" href=\"#soundings\">Words</a><a class=\"ds-chapter\" href=\"#flotsam\">Media</a><a class=\"ds-chapter\" href=\"#harbour\">Share</a></nav>",
+      "css": ".ds-nav { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; overflow-x: auto; scrollbar-width: none; background: rgb(var(--paper) / 0.95); backdrop-filter: blur(4px); border-bottom: 1px solid rgb(var(--rule)); } .ds-chapter { display: flex; align-items: center; position: relative; flex-shrink: 0; padding-inline: 0.4375rem; min-height: 3.25rem; color: rgb(var(--muted)); font: 400 1rem/1.5 var(--font-sans); text-decoration: none; transition: color 180ms var(--ease); } .ds-chapter::after { content: \"\"; position: absolute; inset: auto 0.4375rem 0; height: 3px; background: rgb(var(--accent)); transform: scaleX(0); transition: transform 260ms var(--ease); } .ds-chapter:hover, .ds-chapter[aria-current] { color: rgb(var(--ink)); } .ds-chapter[aria-current]::after { transform: none; } .ds-chapter:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; } @media (min-width: 768px) { .ds-nav { justify-content: flex-start; gap: 0.5rem; } } @media (prefers-reduced-motion: reduce) { .ds-chapter::after { transition: none; } }"
+    },
+    {
+      "name": "Ruled panel",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Rank the busiest days beneath a single top rule.",
+      "html": "<section class=\"ds-plate\"><header class=\"ds-header\"><h3 class=\"ds-heading\">Busiest days</h3><p class=\"ds-note\">Most messages in one day</p></header><ol class=\"ds-list\"><li class=\"ds-row\"><span class=\"ds-rank\">1</span><span>16 Nov 2024</span><span class=\"ds-number\">96</span></li></ol></section>",
+      "css": ".ds-plate { padding-top: 1rem; border-top: 1px solid rgb(var(--ink) / 0.85); color: rgb(var(--ink)); font: 400 1rem/1.5 var(--font-sans); } .ds-header { margin-bottom: 1.5rem; } .ds-heading { font: 700 1.375rem/1.12 var(--font-sans); letter-spacing: -0.028em; margin: 0; } .ds-note { margin: 0.25rem 0 0; color: rgb(var(--muted)); font-size: 0.875rem; line-height: 1.25rem; } .ds-list { padding: 0; margin: 0; border-bottom: 1px solid rgb(var(--rule)); } .ds-row { display: grid; grid-template-columns: 1.5rem minmax(0,1fr) auto; align-items: baseline; gap: 0.75rem; padding: 0.625rem 0; } .ds-rank { color: rgb(var(--muted)); } .ds-number { font: italic 400 1.25rem/1.75rem var(--font-serif); letter-spacing: -0.015em; }"
+    },
+    {
+      "name": "Selected day",
+      "kind": "custom",
+      "refersTo": "week-day-selected",
+      "description": "Show the chosen day beside a neighbouring count.",
+      "html": "<div class=\"ds-week\" role=\"group\" aria-label=\"That week\"><button class=\"ds-day\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-weekday\">Sat</span><span class=\"ds-figure\">96</span></button><button class=\"ds-day ds-deep\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-weekday\">Sun</span><span class=\"ds-figure\">64</span></button></div>",
+      "css": ".ds-week { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 0.25rem; } .ds-day { border: 0; padding: 0; min-height: 3.25rem; border-radius: 6px; background: rgb(var(--ink) / 0.05); color: rgb(var(--ink)); cursor: pointer; transition: box-shadow 160ms var(--ease); } .ds-day.ds-deep { background: rgb(var(--d5)); color: rgb(var(--paper)); } .ds-day:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgb(var(--ink) / 0.6); } .ds-day[aria-pressed=\"true\"] { color: rgb(var(--on-accent)); background: rgb(var(--accent)); } .ds-weekday { display: block; font: 400 0.75rem/1rem var(--font-sans); } .ds-figure { display: block; margin-top: 0.125rem; font: italic 400 1.125rem/1 var(--font-serif); letter-spacing: -0.015em; } .ds-day:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Day reading",
+      "kind": "custom",
+      "refersTo": "day-reading",
+      "description": "Read the date and exact count above the selected point.",
+      "html": "<div class=\"ds-reading\"><div class=\"ds-date\">Saturday 16 Nov 2024</div><div class=\"ds-count\">96 messages</div></div>",
+      "css": ".ds-reading { box-sizing: border-box; width: 182px; border-radius: 0.375rem; background: rgb(var(--ink)); color: rgb(var(--paper)); padding: 0.5rem 0.75rem; pointer-events: none; box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.55); } .ds-date { font: 400 0.75rem/1rem var(--font-sans); opacity: 0.75; } .ds-count { font: italic 400 1.25rem/1.25 var(--font-serif); letter-spacing: -0.015em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tide Table",
+    "overview": "A conversation has tides. A smooth surface shows the rhythm of a chat across months. Under a fingertip, one day comes into focus with its date and exact count. The busiest day carries a flag. A bracket spans the longest silence.\n\nThe harbour almanac gives each finding room to breathe. A few large figures tell the story, then fine rules lead the eye through denser rows of evidence. The page feels like a chart someone can read at arm’s length or study up close.",
+    "keyCharacteristics": [
+      "Cool chart paper by day and deep navy by night.",
+      "Upright headings and italic readings from the chat.",
+      "Full-width water, fine contours and a shared datum.",
+      "Ruled panels with detail one tap away."
+    ],
+    "rules": [
+      {
+        "name": "The High Water Rule",
+        "body": "Reserve yellow as a scene colour for high water. Keep the record’s flag magenta on the chart.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Rule",
+        "body": "Use magenta to locate the active value. Keep the person’s colour beside their name when the reading changes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Water Rule",
+        "body": "Set the chat’s name, its figures, quoted words, names on the current and the High water and Low water chart labels in italic Source Serif 4. Use bold upright Schibsted Grotesk for headings, including the headings of story moments.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lining Figures Rule",
+        "body": "Use lining numerals for upright counts. Align columns by their edges and let the punctuation keep its natural width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Panel Rule",
+        "body": "Give a report panel a single top rule and let its chapter ground show through. Keep the corners square and the panel flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give every interactive chart a reading by touch, mouse and keyboard, a text summary and a captioned data table for screen readers.",
+      "**Do** let the arrow keys step through readings and Home and End reach the bounds. Keep the exact value available even when the drawing is smoothed.",
+      "**Do** keep the sample identified and the words and figures faithful to the chat."
+    ],
+    "donts": [
+      "**Don't** float report panels or surround each chart with a rounded border.",
+      "**Don't** draw a partial set of day lines or hide a value cut off by the scale.",
+      "**Don't** use yellow for ordinary actions or set chapter headings in italic serif."
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #f5f1ea; overflow: hidden; }
+    #sr-cam { position: absolute; left: 0; top: 0; width: 1040px; height: 535px; transform-origin: 0 0; }
+    #sr-cam img { position: absolute; }
+    #sr-base { left: 0; top: 0; width: 1040px; height: 114px; }
+    #sr-result { left: 0; top: 0; width: 1040px; height: 535px; opacity: 0; }
+    .sr-type { left: 40px; top: 65px; width: 576px; height: 49px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="search" data-width="1920" data-height="1080">
+    <div id="sr-cam" data-layout-allow-overflow>
+      <img id="sr-base" src="assets/ui/search-base.png" alt="Word search, empty" />
+      <img id="sr-result" src="assets/ui/search-result.png" alt="Word search result for pizza" />
+      <img id="sr-t1" class="sr-type" src="assets/ui/type-1.png" alt="" />
+      <img id="sr-t2" class="sr-type" src="assets/ui/type-2.png" alt="" />
+      <img id="sr-t3" class="sr-type" src="assets/ui/type-3.png" alt="" />
+      <img id="sr-t4" class="sr-type" src="assets/ui/type-4.png" alt="" />
+      <img id="sr-t5" class="sr-type" src="assets/ui/type-5.png" alt="" />
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cam = (fx, fy, s) => ({ x: 960 - fx * s, y: 540 - fy * s, scale: s });
+    gsap.set("#sr-cam", { ...cam(330, 100, 2.8) });
+    const T0 = 0.55, STEP = 0.17; // "pizza", one real keystroke state at a time
+    for (let k = 1; k <= 5; k++) {
+      const t = T0 + (k - 1) * STEP;
+      tl.set("#sr-t" + k, { opacity: 1 }, t);
+      if (k > 1) tl.set("#sr-t" + (k - 1), { opacity: 0 }, t);
+    }
+    // Enter on the third beat: the answer appears and the camera pulls back to take it all in
+    tl.set("#sr-result", { opacity: 1 }, 1.66);
+    tl.to("#sr-cam", { ...cam(520, 268, 1.85), duration: 0.7, ease: "power3.inOut" }, 1.64);
+    window.__timelines["search"] = tl;
+  </script>
+</template>

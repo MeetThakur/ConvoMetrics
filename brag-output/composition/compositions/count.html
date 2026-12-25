@@ -1,0 +1,26 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/InstrumentSans-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #17150f; overflow: hidden; }
+    #ct-num { position: absolute; left: 110px; top: 40px; margin: 0; font: 600 430px/1 "Fraunces", serif; letter-spacing: -0.03em; color: #f5f1ea; white-space: nowrap; }
+    #ct-lab { position: absolute; left: 120px; top: 500px; margin: 0; font: 600 170px/1 "Fraunces", serif; letter-spacing: -0.02em; color: #c8401f; white-space: nowrap; }
+    #ct-sub { position: absolute; left: 124px; top: 740px; margin: 0; font: 400 76px/1.1 "Instrument Sans", sans-serif; color: #f5f1ea; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="count" data-width="1920" data-height="1080">
+    <h1 id="ct-num">12,251</h1>
+    <p id="ct-lab">messages.</p>
+    <p id="ct-sub">235 days. 2 people.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const hide = "inset(-10% 100% -10% 0%)", show = "inset(-10% -3% -10% -3%)";
+    const n = { v: 0 };
+    const el = document.getElementById("ct-num");
+    el.textContent = "0";
+    tl.to(n, { v: 12251, duration: 1.2, ease: "power3.out", onUpdate: () => { el.textContent = Math.round(n.v).toLocaleString("en-US"); } }, 0.05);
+    tl.fromTo("#ct-lab", { clipPath: hide }, { clipPath: show, duration: 0.4, ease: "power3.out" }, 0.55);
+    tl.fromTo("#ct-sub", { clipPath: hide }, { clipPath: show, duration: 0.4, ease: "power3.out" }, 1.0);
+    window.__timelines["count"] = tl;
+  </script>
+</template>
